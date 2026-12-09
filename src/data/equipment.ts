@@ -8,7 +8,9 @@ export const technologies: Technology[] = [
     name: "콘크리트 커팅",
     summary: "다이아몬드 블레이드로 콘크리트를 정밀하게 절단해, 남겨야 할 구조물은 지키고 필요한 부분만 해체합니다.",
     points: ["보존 구간과 해체 구간의 정밀한 분리", "타격식 해체 대비 진동·소음 저감", "개구부 신설, 슬래브·벽체 부분 철거"],
-    image: images.technologyCutting,
+    image: images.cuttingDetail,
+    previewImage: images.cuttingPreview,
+    relatedCase: "precision-cutting",
     signature: true,
   },
   {
@@ -16,14 +18,18 @@ export const technologies: Technology[] = [
     name: "와이어쏘 절단",
     summary: "다이아몬드 와이어로 두꺼운 기초와 대형 구조물을 블록 단위로 절단해 안전하게 반출합니다.",
     points: ["두꺼운 기초·대형 단면 절단", "장비 접근이 어려운 구간 대응", "블록 단위 절단 후 반출"],
-    image: images.technologyWireSaw,
+    image: images.wireSawDetail,
+    previewImage: images.wireSawPreview,
+    relatedCase: "wire-saw",
   },
   {
     id: "structure",
     name: "구조물 해체",
     summary: "구조 안정성을 확인하며 정해진 순서에 따라 건축물과 구조물을 단계적으로 해체합니다.",
     points: ["현장 조건에 맞춘 해체 순서 계획", "굴삭기 및 어태치먼트 활용", "폐기물 분리·반출 동선 계획"],
-    image: images.technologyStructure,
+    image: images.structureDetail,
+    previewImage: images.structurePreview,
+    relatedCase: "steel-structure",
   },
 ];
 

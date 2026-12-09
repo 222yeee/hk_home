@@ -1,7 +1,8 @@
 /** 이미지 출처 유형 — docs/06, docs/07 */
 export type ImageSourceType = "real" | "ai" | "placeholder";
 
-export type ImageRatio = "16/9" | "4/3" | "3/2" | "3/4";
+/** 표시 비율 — 컴포넌트는 고정 비율 + object-cover, 또는 부모 크기를 채운다(fill) */
+export type ImageRatio = "21/9" | "16/9" | "3/2" | "4/3" | "1/1" | "4/5" | "3/4";
 
 export interface ImageAsset {
   src: string;
@@ -16,6 +17,8 @@ export interface ImageAsset {
   prompt?: string;
   /** 문서형 샘플(등록증·면허 수첩) 여부 — 공개 모드에서 숨김 */
   isDocumentSample?: boolean;
+  /** 피사체 위치 (CSS object-position). 모바일 크롭 시 주요 피사체 유지 */
+  position?: string;
 }
 
 /** 공개 전 확인이 필요한 정보 — verified=false면 공개 모드에서 숨김 */
@@ -47,7 +50,10 @@ export interface CustomerType {
   name: string;
   /** HOME-03 카드 보조 문구 */
   cardSummary: string;
+  /** HOME-03 카드 이미지 */
   image: ImageAsset;
+  /** 철거서비스 허브(PG-003) 이미지 */
+  hubImage: ImageAsset;
   /** HOME-03 선택 시 변경되는 콘텐츠 */
   select: {
     headline: string;
@@ -61,6 +67,7 @@ export interface CustomerType {
     eyebrow: string;
     title: string;
     lead: string;
+    heroImage: ImageAsset;
     metaDescription: string;
     concerns: string[];
     scope: { heading: string; items: TitledText[] };
@@ -85,24 +92,58 @@ export interface Strength extends Verifiable {
   description: string;
 }
 
-export interface Project extends Verifiable {
-  id: string;
+/**
+ * 시공실적 포트폴리오 — 게시판이 아닌 "대표 시공 유형" 단위의 정적 편집 콘텐츠.
+ * 사례는 누적·등록을 전제로 하지 않는다. 실제 자료가 준비되면 이 데이터의 문안·이미지만 교체한다.
+ */
+export type PortfolioLayout =
+  /** 전면 이미지 + 단계별 공정 이미지 (대표 기술 사례) */
+  | "feature"
+  /** 세로 이미지 중심의 비대칭 구성 */
+  | "split"
+  /** 어두운 배경의 기술 사양 중심 구성 */
+  | "technical"
+  /** 공정 단계 전환 뷰어 (해체 전 → 중 → 정리) */
+  | "sequence"
+  /** 모자이크 갤러리 + 확대 보기 */
+  | "gallery";
+
+export interface PortfolioStep {
+  label: string;
   title: string;
-  customer: CustomerSlug;
-  workType: string;
-  /** 지역 — 미확인 시 null(“확인 후 공개”) */
-  region: string | null;
-  period: string | null;
-  /** 수행 주체 — 철거특공대 | (주)현경건설, 미확인 시 null */
-  performer: string | null;
-  /** 참여 형태 — 직접 시공 | 협력 시공, 미확인 시 null */
-  participation: string | null;
-  scope: string;
+  description: string;
+  image?: ImageAsset;
+}
+
+export interface PortfolioCase extends Verifiable {
+  /** 페이지 내 앵커 (#id) */
+  id: string;
+  layout: PortfolioLayout;
+  /** 공종 — 예: 콘크리트 커팅 부분 해체 */
+  discipline: string;
+  /** 영문 보조 표기 */
+  disciplineEn: string;
+  title: string;
+  summary: string;
+  customers: CustomerSlug[];
+  /** 현장 조건 (정성적 설명만 — 수치·발주처·주소 창작 금지) */
+  conditions: TitledText[];
   challenge: string;
-  solution: string;
+  steps: PortfolioStep[];
+  outcome: string;
+  techniques: string[];
   equipment: string[];
-  images: { before: ImageAsset; after: ImageAsset };
-  featured?: boolean;
+  /** 실제 사례로 교체 시 입력. null이면 표시하지 않는다 */
+  record: {
+    performer: string | null;
+    participation: string | null;
+    region: string | null;
+    period: string | null;
+  };
+  cover: ImageAsset;
+  /** HOME-05 미리보기 전용 이미지 (페이지 내 이미지와 중복 방지) */
+  teaser: ImageAsset;
+  gallery: ImageAsset[];
 }
 
 export interface Technology {
@@ -110,7 +151,12 @@ export interface Technology {
   name: string;
   summary: string;
   points: string[];
+  /** 기술·장비 페이지(PG-008) 이미지 */
   image: ImageAsset;
+  /** 메인 HOME-06 미리보기 이미지 */
+  previewImage: ImageAsset;
+  /** 관련 포트폴리오 장 id (/projects#id) */
+  relatedCase?: string;
   signature?: boolean;
 }
 

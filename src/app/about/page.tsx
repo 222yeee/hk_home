@@ -2,6 +2,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { LicenseSamples } from "@/components/sections/about/LicenseSamples";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { VerifyNote } from "@/components/ui/VerifyNote";
 import { ceoMessage, history, principles } from "@/data/company";
 import { images } from "@/data/images";
@@ -30,7 +31,7 @@ export default function AboutPage() {
         eyebrow="ABOUT US"
         title={`${company.subBrand}의 기술을 잇는\n${company.name}`}
         lead={`${company.subBrand}에서 이어온 ${company.experience}의 철거 현장 경험 위에 법인의 전문 시공 역량을 더했습니다. 건설사 협력 현장에서 검증한 기술로, 이제 고객과 직접 만나 책임 시공을 약속합니다.`}
-        image={images.aboutField}
+        image={images.aboutHero}
       />
 
       {/* ABOUT-02 대표 메시지 (초안 — 승인 전 공개 모드에서 숨김) */}
@@ -75,7 +76,8 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <ol className="relative mt-16 border-l border-primary/15 md:mt-20 md:ml-40">
+          <div className="mt-16 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-16">
+          <ol className="relative border-l border-primary/15 md:ml-40 lg:col-span-8">
             {timeline.map((h) => (
               <li key={h.title} data-reveal className="relative pb-10 pl-8 last:pb-0 md:pl-12">
                 <span className="absolute -left-[5px] top-2 size-2.5 rounded-full bg-accent" aria-hidden />
@@ -88,6 +90,11 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+          <figure className="lg:col-span-4 lg:self-start lg:sticky lg:top-28" data-reveal>
+            <SiteImage image={images.aboutGear} sizes="(min-width: 1024px) 380px, 100vw" aspectClassName="aspect-[16/10] lg:aspect-[4/5]" />
+            <figcaption className="mt-4 text-sm leading-relaxed text-muted">현장에서 배운 것을 기업의 기준으로 — {company.subBrand}의 경험이 {company.name}의 시공 원칙이 되었습니다.</figcaption>
+          </figure>
+          </div>
         </div>
       </section>
 
@@ -102,7 +109,7 @@ export default function AboutPage() {
                 description="철거·해체 전문건설업 면허를 갖추고 있습니다. 공식 업종명과 등록일, 유효 상태는 건설업 등록증 확인 후 이곳에 공개합니다."
               />
               <p className="mt-6 border-l-2 border-notice bg-notice-soft px-4 py-3 text-sm leading-relaxed text-notice">
-                현재 이미지는 SAMPLE 자리표시 이미지이며 실제 증명서가 아닙니다. 사업자등록증은 면허 증빙으로 사용하지 않습니다.
+                현재 이미지는 SAMPLE 표시가 들어간 문서형 예시 이미지이며 실제 증명서가 아닙니다. 사업자등록증은 면허 증빙으로 사용하지 않습니다.
               </p>
             </div>
             <LicenseSamples items={licenseItems} />

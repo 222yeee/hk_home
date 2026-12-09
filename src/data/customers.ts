@@ -10,7 +10,8 @@ export const customers: CustomerType[] = [
     slug: "business",
     name: "건설사·기업",
     cardSummary: "건축물·구조물·특수 철거까지, 공정에 맞춘 전문 시공",
-    image: images.serviceBusiness,
+    image: images.cardBusiness,
+    hubImage: images.hubBusiness,
     select: {
       headline: "공정과 안전을 함께 관리하는 철거 협력 파트너",
       description:
@@ -25,6 +26,7 @@ export const customers: CustomerType[] = [
     },
     page: {
       eyebrow: "FOR CONSTRUCTION & ENTERPRISE",
+      heroImage: images.heroBusiness,
       title: "공정에 맞춘 전문 철거,\n현장과 함께 움직입니다",
       lead: "철거는 전체 공사의 첫 공정입니다. 현경건설은 건설사 협력 시공 경험을 바탕으로 일정·안전·품질 기준에 맞춰 철거 공정을 책임 있게 수행합니다.",
       metaDescription:
@@ -42,7 +44,7 @@ export const customers: CustomerType[] = [
         heading: "협력 현장에서 검증한 공정 협업 역량",
         description:
           "다양한 건설사 협력 현장에서 담당 공종을 수행하며 공정 회의, 안전 기준, 인접 공정과의 간섭 관리에 익숙합니다. 콘크리트 커팅과 구조물 해체는 현경건설의 주특기입니다.",
-        image: images.technologyStructure,
+        image: images.expertiseBusiness,
         items: [
           { title: "공정 연계 계획", description: "전체 공정표에 맞춰 철거 범위와 순서, 장비 투입 시점을 계획합니다." },
           { title: "현장 안전 관리", description: "작업 구역 통제, 비산·소음 관리 등 현장 기준에 맞춘 안전 조치를 협의합니다." },
@@ -75,7 +77,8 @@ export const customers: CustomerType[] = [
     slug: "property",
     name: "건물주·개인",
     cardSummary: "상가·식당·내부부터 건축물까지, 처음이어도 부담 없이",
-    image: images.serviceProperty,
+    image: images.cardProperty,
+    hubImage: images.hubProperty,
     select: {
       headline: "처음 하는 철거도, 비용과 절차를 투명하게",
       description:
@@ -90,6 +93,7 @@ export const customers: CustomerType[] = [
     },
     page: {
       eyebrow: "FOR PROPERTY OWNERS",
+      heroImage: images.heroProperty,
       title: "철거가 처음이어도,\n비용과 절차를 분명하게",
       lead: "얼마가 드는지, 추가 비용은 없는지, 어떤 서류가 필요한지. 건물주와 개인 고객이 가장 궁금해하는 것부터 투명하게 안내합니다.",
       metaDescription:
@@ -107,7 +111,7 @@ export const customers: CustomerType[] = [
         heading: "견적부터 마무리까지 원스톱",
         description:
           "현장 실사, 견적, 필요한 행정 절차, 철거, 폐기물 처리를 따로 알아보지 않아도 됩니다. 각 단계의 담당과 비용을 처음부터 분명히 안내합니다.",
-        image: images.serviceProperty,
+        image: images.expertiseProperty,
         items: [
           { title: "현장 실사 기반 견적", description: "현장을 직접 확인한 뒤 철거 범위와 비용 항목을 구분해 견적을 드립니다." },
           { title: "행정 절차 안내", description: "허가·신고 필요 여부를 검토하고 필요하면 전문가 연계와 신청 대행을 지원합니다." },
@@ -171,7 +175,8 @@ export const customers: CustomerType[] = [
     slug: "industrial",
     name: "공장·산업시설",
     cardSummary: "공장·창고·설비·철골 구조물 등 복잡한 산업 현장",
-    image: images.serviceIndustrial,
+    image: images.cardIndustrial,
+    hubImage: images.hubIndustrial,
     select: {
       headline: "고난도 산업 현장, 기술과 장비로 대응합니다",
       description:
@@ -186,6 +191,7 @@ export const customers: CustomerType[] = [
     },
     page: {
       eyebrow: "FOR FACTORIES & INDUSTRIAL SITES",
+      heroImage: images.heroIndustrial,
       title: "복잡한 산업 현장일수록\n기술이 차이를 만듭니다",
       lead: "가동 중인 설비, 대형 기초, 철골 구조물. 산업시설 철거는 순서와 방법이 중요합니다. 현장 조건을 먼저 분석하고 가장 안전한 방법을 제안합니다.",
       metaDescription:
@@ -203,7 +209,7 @@ export const customers: CustomerType[] = [
         heading: "현장 조건별 기술 대응",
         description:
           "진동과 소음을 줄여야 하는 구간, 인접 설비를 보존해야 하는 구간, 장비 접근이 어려운 구간마다 적합한 공법이 다릅니다. 콘크리트 커팅과 와이어쏘를 활용해 현장 조건에 맞게 대응합니다.",
-        image: images.technologyWireSaw,
+        image: images.expertiseIndustrial,
         items: [
           { title: "콘크리트 커팅", description: "보존 구간과 해체 구간을 정밀하게 분리해 인접 구조물 손상을 줄입니다." },
           { title: "와이어쏘 절단", description: "두꺼운 기초·대형 구조물을 블록 단위로 절단해 반출합니다." },

@@ -2,15 +2,18 @@ import Image from "next/image";
 import type { ImageAsset } from "@/types/content";
 
 const ratioClass: Record<ImageAsset["ratio"], string> = {
+  "21/9": "aspect-[21/9]",
   "16/9": "aspect-[16/9]",
-  "4/3": "aspect-[4/3]",
   "3/2": "aspect-[3/2]",
+  "4/3": "aspect-[4/3]",
+  "1/1": "aspect-square",
+  "4/5": "aspect-[4/5]",
   "3/4": "aspect-[3/4]",
 };
 
 const sourceLabel: Record<ImageAsset["sourceType"], string | null> = {
   real: null,
-  ai: "AI 생성 예시 이미지",
+  ai: "AI 생성 예시",
   placeholder: "임시 이미지",
 };
 
@@ -23,6 +26,8 @@ interface Props {
   imgClassName?: string;
   /** 고정 비율 대신 부모 크기를 채움 */
   fill?: boolean;
+  /** 레지스트리 비율 대신 사용할 비율 클래스 (예: "aspect-[4/5] md:aspect-[3/2]") */
+  aspectClassName?: string;
   /** 예시 이미지 표시 배지 숨김 (배경 이미지 등) */
   hideBadge?: boolean;
   badgePosition?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -40,6 +45,7 @@ export function SiteImage({
   className = "",
   imgClassName = "",
   fill,
+  aspectClassName,
   hideBadge,
   badgePosition = "bottom-left",
 }: Props) {
@@ -52,7 +58,7 @@ export function SiteImage({
   }[badgePosition];
 
   return (
-    <div className={`relative overflow-hidden bg-surface-strong ${fill ? "h-full w-full" : ratioClass[image.ratio]} ${className}`}>
+    <div className={`relative overflow-hidden bg-surface-strong ${fill ? "h-full w-full" : (aspectClassName ?? ratioClass[image.ratio])} ${className}`}>
       <Image
         src={image.src}
         alt={image.alt}
@@ -60,10 +66,11 @@ export function SiteImage({
         sizes={sizes}
         priority={priority}
         className={`object-cover ${imgClassName}`}
+        style={image.position ? { objectPosition: image.position } : undefined}
       />
       {label && !hideBadge && (
         <span
-          className={`pointer-events-none absolute ${pos} bg-primary-deep/70 px-2 py-1 text-[0.6875rem] font-medium tracking-wide text-white/90 backdrop-blur-sm`}
+          className={`pointer-events-none absolute ${pos} bg-primary-deep/55 px-1.5 py-0.5 text-[0.625rem] font-medium tracking-wide text-white/85 backdrop-blur-sm`}
         >
           {label}
         </span>

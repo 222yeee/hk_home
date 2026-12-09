@@ -1,6 +1,6 @@
 import { CtaBand } from "@/components/CtaBand";
 import { CustomerSelector } from "@/components/sections/home/CustomerSelector";
-import { FeaturedProjects } from "@/components/sections/home/FeaturedProjects";
+import { FeaturedPortfolio } from "@/components/sections/home/FeaturedPortfolio";
 import { Hero } from "@/components/sections/home/Hero";
 import { ServiceArea } from "@/components/sections/home/ServiceArea";
 import { Strengths } from "@/components/sections/home/Strengths";
@@ -18,7 +18,7 @@ export default function HomePage() {
       {/* 기본 선택: 건설사·기업 (기획 미정 → 첫 번째 유형) */}
       <CustomerSelector customers={customers} defaultSlug="business" />
       <Strengths />
-      <FeaturedProjects />
+      <FeaturedPortfolio />
       <TechnologyPreview />
       <ServiceArea />
       <CtaBand id="home-contact" />

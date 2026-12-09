@@ -45,32 +45,42 @@ npx tsc --noEmit     # 타입 검사
 | 고객 유형 3종 (HOME-03, 상세 페이지 문구, FAQ) | `src/data/customers.ts` |
 | 핵심 경쟁력, 연혁, 시공 과정, 대표 메시지, 시공 지역 | `src/data/company.ts` |
 | 기술, 장비 | `src/data/equipment.ts` |
-| 시공 사례 | `src/data/projects.ts` |
+| 시공실적 포트폴리오 (대표 시공 유형, 대응 공종) | `src/data/portfolio.ts` |
 | 이미지 경로, 대체텍스트, 출처 유형 | `src/data/images.ts` |
 
 **공개 전 확인이 끝난 정보는** 해당 데이터의 `verified`를 `true`로 바꿉니다. 그러면 공개 모드에서도 노출됩니다.
 
 ## 이미지 교체
 
-지금의 이미지는 모두 `scripts/generate-placeholders.mjs`로 만든 **임시 SVG**입니다. 실제 사진이 아니며, 실적이나 장비 보유의 증빙이 아닙니다.
+지금의 사진은 화면 디자인에 맞춰 **AI로 생성한 개발·디자인 검수용 예시**입니다(`public/images/ai/`). 실제 현장·실적·보유 장비·면허의 증빙이 아니며, 화면에 "AI 생성 예시" 배지가 표시됩니다.
 
-1. 실제 사진 또는 AI 생성 사진을 `public/images/<targetFile>` 경로에 저장합니다. `targetFile` 값은 `src/data/images.ts`의 각 항목에 있습니다.
-2. 같은 항목에서 `src`를 새 경로로 바꾸고, `sourceType`을 `"real"` 또는 `"ai"`로, `needsReplacement`를 `false`로 바꿉니다.
-3. 이미지 영역은 비율이 고정되어 있고 `object-cover`로 채우므로, 레이아웃은 그대로 유지됩니다.
+1. 실제 사진을 `public/images/` 아래에 저장합니다(권장 경로는 `src/data/images.ts` 각 항목의 `targetFile`).
+2. 같은 항목에서 `src`를 새 경로로, `sourceType`을 `"real"`로, `needsReplacement`를 `false`로 바꿉니다. 그러면 배지가 사라집니다.
+3. 이미지 영역은 비율이 고정되어 있고 `object-cover`로 채우므로 레이아웃은 그대로입니다. 피사체가 잘리면 `position`(CSS object-position)만 조정합니다.
 
-| 키 | 권장 파일 | 비율 |
-| --- | --- | --- |
-| heroPoster | `hero/hero-poster.webp` | 16:9 이상 와이드 (좌측 1/3은 문구용 여백) |
-| ctaBackground, aboutField | `common/cta-background.webp`, `about/about-field.webp` | 16:9 |
-| serviceBusiness / serviceProperty / serviceIndustrial | `services/service-*.webp` | 4:3 |
-| technologyCutting / WireSaw / Structure | `technology/technology-*.webp` | 4:3 |
-| equipmentExcavator / Cutter / WireSaw / Truck | `equipment/equipment-*.webp` | 4:3 |
-| 시공 사례 001~006 전후 | `projects/project-00N-before/after.webp` | 3:2, 전·후 같은 구도 |
-| licenseRegistration / licenseBooklet | `license/license-*.webp` | 3:4 세로 |
+- 이미지는 영역마다 다른 파일을 씁니다. 같은 사진을 여러 곳에 재사용하지 않습니다.
+- 메인 비주얼: 영상이 없을 때는 `heroVisual.slides`의 장면 4개가 천천히 전환됩니다. 실제 영상을 `public/videos/`에 넣고 `heroVisual.video`에 경로를 적으면 영상이 우선 재생됩니다.
+- 시공실적: `src/data/portfolio.ts`의 사례별 문안·이미지만 교체합니다. 사례마다 `layout`이 정해져 있어 전체 UI를 다시 만들 필요가 없습니다. 실제 사례는 `record`(수행 주체·참여 형태·지역·기간)를 확인된 범위만 채우고 `verified: true`로 바꿉니다.
+- 등록증·면허 수첩: 지금은 SAMPLE 표시가 들어간 문서형 예시입니다. 실제 문서 스캔본으로 교체합니다.
 
-AI 이미지 생성 프롬프트는 `src/data/images.ts`의 각 항목 `prompt` 필드에 있습니다.
+### AI 이미지 다시 만들기
 
-- 메인 영상: `public/videos/hero-demolition.mp4`에 넣고 `src/data/images.ts`의 `heroVideo.src`에 경로를 적습니다. 자동재생이 실패하면 포스터 이미지가 대신 보입니다.
+생성 목록과 프롬프트는 `scripts/ai-images/manifest.json`에 있습니다.
+
+```bash
+# A) 로컬 GPU (현재 이미지 대부분): RealVisXL V5.0 Lightning, 계정·API 키 불필요
+pip install torch --index-url https://download.pytorch.org/whl/cu126
+pip install diffusers transformers accelerate safetensors truststore
+python scripts/ai-images/generate_local.py --only hero-02-cutting --force
+
+# B) FLUX.1-schnell (Hugging Face 공개 Space). 익명은 실행 횟수가 매우 적어, 무료 계정 토큰(HF_TOKEN)이 있으면 수월합니다
+pip install gradio_client truststore
+python scripts/ai-images/generate.py --only hero-02-cutting --force
+
+# 최적화본 생성 → public/images/ai/
+node scripts/ai-images/optimize.mjs
+```
+
 - 로고: 공식 `logo.svg`를 받으면 `src/components/layout/Logo.tsx`를 교체합니다. 지금은 임시 워드마크입니다.
 
 ## 견적문의

@@ -6,8 +6,8 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { getCustomer } from "@/data/customers";
-import { projects } from "@/data/projects";
-import { visibleOnly } from "@/lib/site-mode";
+import { portfolio } from "@/data/portfolio";
+import { isPreviewMode, visibleOnly } from "@/lib/site-mode";
 import type { CustomerSlug } from "@/types/content";
 import Link from "next/link";
 
@@ -20,7 +20,7 @@ export function CustomerServicePage({ slug }: { slug: CustomerSlug }) {
   if (!c) return null;
   const p = c.page;
   const quoteHref = `/contact?type=${c.slug}`;
-  const related = visibleOnly(projects).filter((x) => x.customer === c.slug).slice(0, 3);
+  const related = visibleOnly(portfolio).filter((x) => x.customers.includes(c.slug));
 
   return (
     <>
@@ -29,7 +29,7 @@ export function CustomerServicePage({ slug }: { slug: CustomerSlug }) {
         eyebrow={p.eyebrow}
         title={p.title}
         lead={p.lead}
-        image={c.image}
+        image={p.heroImage}
         actions={
           <ButtonLink href={quoteHref} variant="primary" arrow>
             {c.name} 견적문의
@@ -113,26 +113,35 @@ export function CustomerServicePage({ slug }: { slug: CustomerSlug }) {
         </section>
       ))}
 
-      {/* 관련 실적 */}
+      {/* 관련 시공 유형 — 포트폴리오의 해당 장으로 연결 (이미지 중복 없이 텍스트 인덱스) */}
       {related.length > 0 && (
         <section className="border-t border-line py-20 md:py-28">
-          <div className="container-site">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-              <SectionHeading eyebrow="PROJECTS" title="관련 시공 분야" description="공종 이해를 돕기 위한 예시를 포함합니다. 실제 사례는 확인 후 공개합니다." />
-              <Link href="/projects" className="group inline-flex shrink-0 items-center gap-2 font-semibold text-primary">
-                시공실적 전체 보기
-                <Icon name="arrowRight" className="size-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+          <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4" data-reveal>
+              <SectionHeading
+                eyebrow="PORTFOLIO"
+                title="관련 시공 유형"
+                description={
+                  related.some((r) => !r.verified) && isPreviewMode
+                    ? "현재는 공종 예시입니다. 실제 사례는 확인 후 교체합니다."
+                    : "비슷한 조건의 현장을 어떻게 풀어냈는지 확인해 보세요."
+                }
+              />
             </div>
-            <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="border-b border-line lg:col-span-8" data-reveal>
               {related.map((r) => (
-                <li key={r.id} data-reveal>
-                  <SiteImage image={r.images.after} sizes="(min-width: 1024px) 380px, 50vw" />
-                  <p className="mt-4 text-sm font-semibold text-accent">{r.workType}</p>
-                  <h3 className="mt-1.5 text-lg font-bold">{r.title}</h3>
+                <li key={r.id} className="border-t border-line">
+                  <Link href={`/projects#${r.id}`} className="group grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-8">
+                    <span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{r.disciplineEn}</span>
+                      <span className="mt-1.5 block text-xl font-bold group-hover:underline group-hover:underline-offset-4">{r.discipline}</span>
+                      <span className="mt-1.5 block leading-relaxed text-muted">{r.summary}</span>
+                    </span>
+                    <Icon name="arrowRight" className="size-5 text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
+                  </Link>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
       )}

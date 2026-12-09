@@ -24,6 +24,9 @@ const paths = {
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   expand: <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />,
+  arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
+  pause: <path d="M9 5.5v13M15 5.5v13" />,
+  play: <path d="M8 5.5v13l10-6.5Z" />,
   alert: (
     <>
       <path d="M12 4 21 19.5H3Z" />

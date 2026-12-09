@@ -26,7 +26,7 @@ export default function EquipmentPage() {
         eyebrow="TECHNOLOGY & EQUIPMENT"
         title={"정밀하게 자르고,\n안전하게 해체합니다"}
         lead="콘크리트 커팅은 현경건설의 주특기입니다. 와이어쏘와 자체 장비를 함께 운용해 일반 장비로 접근하기 어려운 현장까지 대응합니다."
-        image={images.technologyCutting}
+        image={images.equipmentHero}
       />
 
       {/* EQ-01 기술 소개 */}
@@ -54,7 +54,7 @@ export default function EquipmentPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/projects" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
+                  <Link href={t.relatedCase ? `/projects#${t.relatedCase}` : "/projects"} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
                     관련 시공 분야 보기
                     <Icon name="arrowRight" className="size-4" />
                   </Link>

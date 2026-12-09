@@ -132,6 +132,85 @@
     transform: scale(1);
   }
 }
+/* HOME-02 장면 전환 — 천천히 확대·이동(Ken Burns). 장면마다 방향을 바꿔 단조로움을 피한다 */
+@keyframes hero-drift-a {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+@keyframes hero-drift-b {
+  from {
+    transform: scale(1.12) translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: scale(1.03) translate3d(0.5%, -0.5%, 0);
+  }
+}
+@keyframes hero-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.hero-drift-a {
+  animation: hero-drift-a 9s linear both;
+}
+.hero-drift-b {
+  animation: hero-drift-b 9s linear both;
+}
+.hero-progress {
+  animation: hero-progress linear both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift-a,
+  .hero-drift-b,
+  .hero-progress {
+    animation: none;
+  }
+}
+
+/* 포트폴리오 이미지 전환 */
+@keyframes image-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility animate-image-in {
+  animation: image-in 700ms var(--ease-out-soft) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* 스크롤에 따라 이미지가 천천히 드러나는 효과 (CSS scroll-driven, 미지원 브라우저는 정지 이미지) */
+@keyframes scroll-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-scroll-zoom] img {
+      animation: scroll-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 60%;
+    }
+  }
+}
+
 @utility animate-hero-zoom {
   animation: hero-zoom 2.4s var(--ease-out-soft) both;
   @media (prefers-reduced-motion: reduce) {

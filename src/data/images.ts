@@ -1,173 +1,132 @@
-import type { ImageAsset } from "@/types/content";
+import type { ImageAsset, ImageRatio } from "@/types/content";
 
 /**
- * 이미지 레지스트리 — 모든 이미지의 경로·대체텍스트·출처 유형·교체 여부를 관리한다.
+ * 이미지 레지스트리 — 사이트의 모든 이미지 경로·대체텍스트·출처 유형을 한곳에서 관리한다.
  *
- * 교체 방법
- * 1) 실제 사진(또는 AI 생성 사진)을 public/images/ 아래 targetFile 이름으로 저장
- * 2) 해당 항목의 src를 새 경로로, sourceType을 "real"(또는 "ai")로, needsReplacement를 false로 수정
- * 컴포넌트는 ratio 고정 + object-cover 이므로 레이아웃은 바뀌지 않는다.
+ * 현재 사진은 화면 디자인에 맞춰 AI로 생성한 "개발·디자인 검수용 예시"다.
+ *   - 생성 목록·프롬프트: scripts/ai-images/manifest.json
+ *   - 재생성: python scripts/ai-images/generate.py → node scripts/ai-images/optimize.mjs
+ *   - AI 이미지는 실제 시공 실적·보유 장비·면허의 증빙이 아니다(화면에 "AI 생성 예시" 배지 표시).
  *
- * 현재 src는 scripts/generate-placeholders.mjs 로 만든 임시 SVG다.
+ * 실제 사진으로 교체하는 방법
+ *   1) 사진을 public/images/ 아래(권장: targetFile 경로)에 저장
+ *   2) 해당 항목의 src를 새 경로로, sourceType을 "real"로, needsReplacement를 false로 수정
+ *   3) 필요하면 position(피사체 위치)만 조정 — 컴포넌트는 고정 비율 + object-cover라 레이아웃은 그대로다.
  */
-const ph = (name: string) => `/images/placeholder/${name}.svg`;
-
-const STYLE =
-  "photorealistic industrial site photography, natural daylight, muted desaturated color grade, safe and orderly work zone, workers in proper PPE if visible, no company logos, no readable text, no brand names";
+function ai(path: string, alt: string, ratio: ImageRatio, position?: string): ImageAsset {
+  return {
+    src: `/images/ai/${path}.webp`,
+    alt: `${alt} (AI 생성 예시 이미지)`,
+    sourceType: "ai",
+    needsReplacement: true,
+    targetFile: `real/${path}.webp`,
+    ratio,
+    position,
+  };
+}
 
 export const images = {
-  heroPoster: {
-    src: ph("hero-poster"),
-    alt: "굴삭기가 콘크리트 건축물을 해체하고 있는 철거 현장 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "hero/hero-poster.webp",
-    ratio: "16/9",
-    prompt: `Wide 21:9 shot of a large hydraulic excavator demolishing a multi-storey reinforced concrete building, dust lightly in the air, rubble neatly piled, empty negative space on the left third for headline text, ${STYLE}`,
-  },
-  ctaBackground: {
-    src: ph("cta-background"),
-    alt: "해 질 무렵 철거 현장의 굴삭기 실루엣 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "common/cta-background.webp",
-    ratio: "16/9",
-    prompt: `Low-light dusk shot of a demolition site with an excavator silhouette, deep navy sky, calm mood, large dark area for overlay text, ${STYLE}`,
-  },
-  aboutField: {
-    src: ph("about-field"),
-    alt: "철골 구조물 해체가 진행 중인 산업 현장 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "about/about-field.webp",
-    ratio: "16/9",
-    prompt: `Wide shot of a partially dismantled steel-frame industrial building with an excavator working, early morning haze, ${STYLE}`,
-  },
-  serviceBusiness: {
-    src: ph("service-business"),
-    alt: "건설 현장에서 굴삭기로 구조물을 해체하는 모습 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "services/service-business.webp",
-    ratio: "4/3",
-    prompt: `Construction site structural demolition coordinated with ongoing construction work, excavator and safety fencing, ${STYLE}`,
-  },
-  serviceProperty: {
-    src: ph("service-property"),
-    alt: "정돈된 상가 내부 철거 현장 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "services/service-property.webp",
-    ratio: "4/3",
-    prompt: `Clean, well-organized interior strip-out of a small commercial space, exposed ceiling and walls, debris bagged and stacked, soft window light, ${STYLE}`,
-  },
-  serviceIndustrial: {
-    src: ph("service-industrial"),
-    alt: "공장 철골 구조물 해체 현장 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "services/service-industrial.webp",
-    ratio: "4/3",
-    prompt: `Factory steel structure and equipment dismantling, tall steel columns, storage tank in background, excavator with shear attachment, ${STYLE}`,
-  },
-  technologyCutting: {
-    src: ph("technology-cutting"),
-    alt: "콘크리트 벽체를 습식 커팅하는 장비 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "technology/technology-cutting.webp",
-    ratio: "4/3",
-    prompt: `Close-up of a rail-mounted wall saw cutting a thick reinforced concrete wall, water spray cooling the diamond blade, clean straight cut line, ${STYLE}`,
-  },
-  technologyWireSaw: {
-    src: ph("technology-wire-saw"),
-    alt: "와이어쏘로 대형 콘크리트 구조물을 절단하는 모습 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "technology/technology-wire-saw.webp",
-    ratio: "4/3",
-    prompt: `Diamond wire saw machine with pulleys cutting through a massive reinforced concrete block, wire loop visible, ${STYLE}`,
-  },
-  technologyStructure: {
-    src: ph("technology-structure"),
-    alt: "굴삭기를 이용한 구조물 단계별 해체 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "technology/technology-structure.webp",
-    ratio: "4/3",
-    prompt: `Excavator with hydraulic crusher dismantling a concrete structure floor by floor in a controlled manner, ${STYLE}`,
-  },
-  equipmentExcavator: {
-    src: ph("equipment-excavator-01"),
-    alt: "철거 현장의 굴삭기 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "equipment/equipment-excavator-01.webp",
-    ratio: "4/3",
-    prompt: `Side view of a mid-size crawler excavator parked on a cleared demolition site, unbranded, ${STYLE}`,
-  },
-  equipmentCutter: {
-    src: ph("equipment-cutter-01"),
-    alt: "콘크리트 커팅 장비 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "equipment/equipment-cutter-01.webp",
-    ratio: "4/3",
-    prompt: `Concrete wall saw / floor saw equipment set up on site, diamond blade, unbranded, ${STYLE}`,
-  },
-  equipmentWireSaw: {
-    src: ph("equipment-wire-saw-01"),
-    alt: "와이어쏘 장비 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "equipment/equipment-wire-saw-01.webp",
-    ratio: "4/3",
-    prompt: `Hydraulic diamond wire saw unit with guide pulleys on a concrete demolition site, unbranded, ${STYLE}`,
-  },
-  equipmentTruck: {
-    src: ph("equipment-truck-01"),
-    alt: "폐기물 운반 차량 (임시 이미지)",
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: "equipment/equipment-truck-01.webp",
-    ratio: "4/3",
-    prompt: `Dump truck for construction waste transport parked at a demolition site, covered load, unbranded, no license plate visible, ${STYLE}`,
-  },
+  /* ---------- HOME-02 메인 비주얼 ---------- */
+  heroStructure: ai("hero/hero-01-structure", "새벽 도심에서 롱리치 굴삭기가 고층 콘크리트 건물을 상부부터 해체하는 장면", "16/9", "65% 50%"),
+  heroCutting: ai("hero/hero-02-cutting", "레일식 다이아몬드 월쏘가 두꺼운 콘크리트 벽체를 습식 절단하는 장면", "16/9", "70% 50%"),
+  heroFactory: ai("hero/hero-03-factory", "햇빛이 드는 대형 공장 내부에서 굴삭기 커터로 철골 기둥을 해체하는 장면", "16/9", "70% 50%"),
+  heroDusk: ai("hero/hero-04-dusk", "해 질 무렵 정리가 끝난 철거 부지와 정돈된 굴삭기", "16/9", "70% 50%"),
+
+  /* ---------- HOME-04 ---------- */
+  strengthSiteReview: ai("home/strength-site-review", "비계 위에서 해체 중인 건물을 살피는 현장 관리자의 뒷모습", "4/5", "50% 40%"),
+
+  /* ---------- 고객 유형 (HOME-03 카드 / PG-003 허브 / PG-004~006) ---------- */
+  cardBusiness: ai("customers/card-business", "타워크레인이 있는 도심 건설 현장에서 기존 구조물을 부분 해체하는 모습", "4/3"),
+  cardProperty: ai("customers/card-property", "철거를 앞두고 비계와 분진망을 설치한 노후 상가 건물", "4/3"),
+  cardIndustrial: ai("customers/card-industrial", "공장 내부 철골 트러스를 굴삭기 커터로 해체하는 모습", "4/3"),
+  hubBusiness: ai("customers/hub-business", "신축 철근 배근 옆에서 기존 콘크리트 슬래브를 브레이커로 해체하는 모습", "3/2"),
+  hubProperty: ai("customers/hub-property", "방진 펜스를 두른 주택가에서 굴삭기로 노후 주택을 해체하는 모습", "3/2"),
+  hubIndustrial: ai("customers/hub-industrial", "해체한 철골 트러스와 H빔을 종류별로 정리해 둔 산업시설 부지", "3/2"),
+  heroBusiness: ai("customers/hero-business", "재개발 현장의 구역별 부분 해체 작업을 내려다본 항공 사진", "21/9"),
+  heroProperty: ai("customers/hero-property", "천장재를 걷어 내고 폐기물을 정리한 상가 내부 철거 현장", "21/9"),
+  heroIndustrial: ai("customers/hero-industrial", "철골 구조물과 저장 탱크를 해체 중인 노후 산업 플랜트", "21/9"),
+  expertiseBusiness: ai("customers/expertise-business", "해체 순서 도면과 안전모가 놓인 현장 작업대", "4/3"),
+  expertiseProperty: ai("customers/expertise-property", "내부 철거 중 설치한 비닐 분진 차단벽과 공기 정화 장비", "4/3"),
+  expertiseIndustrial: ai("customers/expertise-industrial", "블록 단위로 절단한 공장 설비 기초를 크레인으로 인양하는 모습", "4/3"),
+
+  /* ---------- 기술 (HOME-06 미리보기 / PG-008 상세) ---------- */
+  cuttingPreview: ai("technology/cutting-a", "다이아몬드 블레이드가 물을 분사하며 철근콘크리트를 절단하는 근접 장면", "4/3"),
+  cuttingDetail: ai("technology/cutting-b", "두꺼운 콘크리트 벽체에 매끈한 절단면으로 새로 낸 개구부", "4/3"),
+  wireSawPreview: ai("technology/wiresaw-b", "물에 젖은 콘크리트 절단면 근접 장면", "4/3"),
+  wireSawDetail: ai("technology/wiresaw-a", "대형 콘크리트 교각 옆에 설치한 유압식 와이어쏘 장비", "4/3"),
+  structurePreview: ai("technology/structure-a", "굴삭기 크러셔로 콘크리트 건물을 상부층부터 단계 해체하는 모습", "4/3"),
+  structureDetail: ai("technology/structure-b", "해체한 콘크리트와 철근을 굴삭기로 분리 선별하는 모습", "4/3"),
+
+  /* ---------- PG-008 장비 ---------- */
+  equipmentHero: ai("equipment/equipment-hero", "정리된 부지에 나란히 선 굴삭기와 덤프트럭", "21/9"),
+  equipmentExcavator: ai("equipment/excavator", "철거 부지에 정차한 크롤러 굴삭기 측면", "4/3"),
+  equipmentCutter: ai("equipment/cutter", "콘크리트 슬래브 위의 습식 플로어 커팅기", "4/3"),
+  equipmentWireSaw: ai("equipment/wiresaw", "구동 휠과 풀리를 갖춘 유압 와이어쏘 장비", "4/3"),
+  equipmentTruck: ai("equipment/truck", "적재함을 덮개로 덮은 건설 폐기물 운반 차량", "4/3"),
+
+  /* ---------- PG-002 회사소개 ---------- */
+  aboutHero: ai("about/about-hero", "해체 작업을 지켜보는 현장 반장의 뒷모습과 새벽 철거 현장", "21/9", "50% 45%"),
+  aboutGear: ai("about/about-gear", "콘크리트 잔해 위에 놓인 낡은 작업 장갑과 안전모", "4/5"),
+
+  /* ---------- 공통 CTA 배경 ---------- */
+  ctaDefault: ai("common/cta-default", "어두운 하늘을 배경으로 한 굴삭기 붐 실루엣", "21/9"),
+  ctaProjects: ai("common/cta-projects", "조명 아래 쌓인 절단 콘크리트 블록과 야간 현장", "21/9"),
+
+  /* ---------- ABOUT-04 문서형 샘플 (실제 증명서 아님 · scripts/ai-images/optimize.mjs 에서 코드로 그림) ---------- */
   licenseRegistration: {
-    src: ph("license-registration"),
-    alt: "건설업 등록증 샘플 자리표시 이미지 — 실제 등록증 아님",
+    src: "/images/ai/license/license-registration.webp",
+    alt: "건설업 등록증 SAMPLE 예시 이미지 — 실제 등록증 아님",
     sourceType: "placeholder",
     needsReplacement: true,
-    targetFile: "license/license-registration.webp",
+    targetFile: "real/license/license-registration.webp",
     ratio: "3/4",
     isDocumentSample: true,
   },
   licenseBooklet: {
-    src: ph("license-booklet"),
-    alt: "면허 수첩 샘플 자리표시 이미지 — 실제 면허 수첩 아님",
+    src: "/images/ai/license/license-booklet.webp",
+    alt: "건설업 면허 수첩 SAMPLE 예시 이미지 — 실제 면허 수첩 아님",
     sourceType: "placeholder",
     needsReplacement: true,
-    targetFile: "license/license-booklet.webp",
+    targetFile: "real/license/license-booklet.webp",
     ratio: "3/4",
     isDocumentSample: true,
   },
+
+  /* ---------- PG-007 시공실적 포트폴리오 ---------- */
+  portfolioHero: ai("portfolio/portfolio-hero", "층별 슬래브와 기둥 단면이 드러난 해체 중 콘크리트 건물", "16/9"),
+  c1Cover: ai("portfolio/c1-cover", "콘크리트 슬래브에 커팅으로 정확하게 낸 사각 개구부", "16/9"),
+  c1Step1: ai("portfolio/c1-step1", "절단 전 콘크리트 벽체에 표시한 먹선과 코어 천공", "4/5"),
+  c1Step2: ai("portfolio/c1-step2", "원격으로 레일식 월쏘를 조작해 벽체를 절단하는 작업자", "4/5"),
+  c1Step3: ai("portfolio/c1-step3", "체인 호이스트로 절단 블록을 들어내 생긴 사각 개구부", "4/5"),
+  c2Cover: ai("portfolio/c2-cover", "지붕을 걷어 낸 공장 철골 프레임을 굴삭기 커터로 해체하는 모습", "4/5"),
+  c2Detail: ai("portfolio/c2-detail", "굴삭기 유압 커터가 H빔 기둥을 절단하는 근접 장면", "3/2"),
+  c2Wide: ai("portfolio/c2-wide", "철골 공장 해체 후 고철을 분류해 둔 부지 항공 사진", "21/9"),
+  c3Cover: ai("portfolio/c3-cover", "어두운 설비실에서 절단한 콘크리트 블록을 체인으로 인양하는 장면", "16/9"),
+  c3Block: ai("portfolio/c3-block", "매끈한 절단면이 드러난 콘크리트 블록 적재", "1/1"),
+  c4Before: ai("portfolio/c4-before", "가설 펜스와 분진망을 설치한 노후 3층 건물 — 해체 전", "3/2"),
+  c4During: ai("portfolio/c4-during", "굴삭기로 상부층부터 해체 중인 노후 건물 — 해체 중", "3/2"),
+  c4After: ai("portfolio/c4-after", "철거와 부지 정리를 마친 빈 대지 — 정리 완료", "3/2"),
+  c5A: ai("portfolio/c5-a", "내부 철거를 마치고 골조만 남긴 상가 공간", "3/2"),
+  c5B: ai("portfolio/c5-b", "천장 마감재와 M바를 철거하는 작업자", "4/5"),
+  c5C: ai("portfolio/c5-c", "목재·석고보드·금속으로 분리 포장한 철거 폐기물", "4/5"),
+  teaserCutting: ai("portfolio/teaser-1", "매끈하게 절단된 콘크리트 슬래브 단부", "3/2"),
+  teaserSteel: ai("portfolio/teaser-2", "노을을 배경으로 해체 중인 철골 구조물 실루엣", "3/2"),
+  teaserWireSaw: ai("portfolio/teaser-3", "와이어가 걸린 풀리 근접 장면", "3/2"),
+  teaserBuilding: ai("portfolio/teaser-4", "주택가에서 살수하며 저층 건물을 해체하는 굴삭기", "3/2"),
+  teaserInterior: ai("portfolio/teaser-5", "철거 후 골조가 드러난 넓은 상가 내부", "3/2"),
 } satisfies Record<string, ImageAsset>;
 
-/** 시공 사례 예시 이미지 (전후 비교 동일 구도) */
-export function projectImage(id: string, stage: "before" | "after", subject: string): ImageAsset {
-  return {
-    src: ph(`project-${id}-${stage}`),
-    alt: `${subject} ${stage === "before" ? "시공 전" : "시공 후"} 예시 (임시 이미지)`,
-    sourceType: "placeholder",
-    needsReplacement: true,
-    targetFile: `projects/project-${id}-${stage}.webp`,
-    ratio: "3/2",
-    prompt: `${subject}, ${stage === "before" ? "before demolition" : "after demolition, cleared and tidy"}, same camera position for before/after pair, ${STYLE}`,
-  };
-}
-
-/** HOME-02 메인 영상 — 영상 확보 전 src=null, 포스터 이미지로 대체 (public/videos/hero-demolition.mp4) */
-export const heroVideo: { src: string | null; poster: ImageAsset } = {
-  src: null,
-  poster: images.heroPoster,
+/**
+ * HOME-02 메인 비주얼
+ * - video: 실제 현장 영상 확보 시 경로 입력(예: /videos/hero.mp4). 입력되면 영상이 우선 재생된다.
+ * - slides: 영상이 없을 때의 장면 전환 비주얼(천천히 확대되며 교차 전환 + 스크롤 패럴랙스).
+ */
+export const heroVisual: { video: string | null; slides: { image: ImageAsset; label: string }[] } = {
+  video: null,
+  slides: [
+    { image: images.heroStructure, label: "구조물 해체" },
+    { image: images.heroCutting, label: "콘크리트 커팅" },
+    { image: images.heroFactory, label: "산업시설 해체" },
+    { image: images.heroDusk, label: "정리·반출" },
+  ],
 };

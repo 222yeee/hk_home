@@ -23,7 +23,7 @@ export function TechnologyPreview() {
         <ul className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
           {technologies.map((t, i) => (
             <li key={t.id} data-reveal className={i === 1 ? "md:mt-12" : i === 2 ? "md:mt-24" : ""}>
-              <SiteImage image={t.image} sizes="(min-width: 768px) 33vw, 100vw" />
+              <SiteImage image={t.previewImage} sizes="(min-width: 768px) 33vw, 100vw" />
               <div className="mt-5 flex items-center gap-3">
                 <h3 className="text-xl font-bold">{t.name}</h3>
                 {t.signature && <span className="bg-accent px-2 py-0.5 text-xs font-semibold">주특기</span>}

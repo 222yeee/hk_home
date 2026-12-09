@@ -39,7 +39,7 @@ export default function ServicesPage() {
                   className="group grid items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20"
                 >
                   <div className={`overflow-hidden ${i % 2 === 1 ? "md:order-2" : ""}`}>
-                    <SiteImage image={c.image} sizes="(min-width: 768px) 50vw, 100vw" imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <SiteImage image={c.hubImage} sizes="(min-width: 768px) 50vw, 100vw" imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</p>

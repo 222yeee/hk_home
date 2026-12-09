@@ -1,7 +1,9 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { VerifyNote } from "@/components/ui/VerifyNote";
 import { strengths } from "@/data/company";
+import { images } from "@/data/images";
 import { visibleOnly } from "@/lib/site-mode";
 
 /** HOME-04 핵심 경쟁력 — 텍스트 중심, 번호 목록 */
@@ -19,6 +21,12 @@ export function Strengths() {
           <ButtonLink href="/about" variant="outline" className="mt-9" arrow>
             회사소개
           </ButtonLink>
+          <SiteImage
+            image={images.strengthSiteReview}
+            sizes="(min-width: 1024px) 440px, 100vw"
+            className="mt-12 lg:max-w-[22rem]"
+            aspectClassName="aspect-[16/10] lg:aspect-[4/5]"
+          />
         </div>
         <ol className="border-b border-line">
           {items.map((s, i) => (
