@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "기술·장비",
-  description: `주특기 콘크리트 커팅과 와이어쏘 절단, 구조물 해체 기술. 굴삭기·커팅 장비·폐기물 운반 차량을 직접 운용하는 ${company.name}.`,
+  description: `건축물·구조물 해체, 철골·산업시설 해체, 절단 해체까지 현장 조건에 맞춘 철거 공법. 굴삭기·절단 장비·폐기물 운반 차량을 직접 운용하는 ${company.name}.`,
   path: "/equipment",
 });
 
@@ -24,15 +24,19 @@ export default function EquipmentPage() {
     <>
       <PageHero
         eyebrow="TECHNOLOGY & EQUIPMENT"
-        title={"정밀하게 자르고,\n안전하게 해체합니다"}
-        lead="콘크리트 커팅은 현경건설의 주특기입니다. 와이어쏘와 자체 장비를 함께 운용해 일반 장비로 접근하기 어려운 현장까지 대응합니다."
+        title={"현장을 읽는 기술,\n직접 운용하는 장비"}
+        lead="철거에 정해진 한 가지 방법은 없습니다. 구조와 규모, 주변 여건에 맞춰 공법을 조합하고 자체 장비로 시공해 규모가 크거나 조건이 까다로운 현장까지 대응합니다."
         image={images.equipmentHero}
       />
 
       {/* EQ-01 기술 소개 */}
       <section className="py-20 md:py-28">
         <div className="container-site">
-          <SectionHeading eyebrow="TECHNOLOGY" title="핵심 기술" />
+          <SectionHeading
+            eyebrow="TECHNOLOGY"
+            title="철거 공법"
+            description="현장마다 한 가지 공법만 쓰지 않습니다. 대상과 조건에 따라 아래 공법을 조합해 가장 안전한 순서를 정합니다."
+          />
           <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">
             {technologies.map((t, i) => (
               <article key={t.id} id={t.id} className="grid items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20" data-reveal>
@@ -40,10 +44,7 @@ export default function EquipmentPage() {
                   <SiteImage image={t.image} sizes="(min-width: 768px) 50vw, 100vw" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-3">
-                    <p className="text-sm font-semibold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</p>
-                    {t.signature && <span className="bg-accent px-2 py-0.5 text-xs font-semibold text-white">주특기</span>}
-                  </div>
+                  <p className="text-sm font-semibold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-3 text-heading-sm font-bold md:text-heading">{t.name}</h3>
                   <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">{t.summary}</p>
                   <ul className="mt-7 space-y-3 border-t border-line pt-6">
@@ -73,12 +74,12 @@ export default function EquipmentPage() {
             title="운용 장비"
             description="현장 규모와 조건에 맞춰 장비를 선정합니다. 장비 사진은 실제 보유 장비 사진으로 교체될 예정입니다."
           />
-          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
             {equipment.map((e) => {
               const showSpec = isVisible(e);
               return (
                 <li key={e.id} data-reveal>
-                  <SiteImage image={e.image} sizes="(min-width: 1024px) 280px, 50vw" />
+                  <SiteImage image={e.image} sizes="(min-width: 1024px) 380px, 50vw" />
                   <h3 className="mt-5 text-xl font-bold">{e.name}</h3>
                   <dl className="mt-3 space-y-1.5 text-sm">
                     <div className="flex gap-3">

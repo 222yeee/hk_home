@@ -28,7 +28,7 @@ function ai(path: string, alt: string, ratio: ImageRatio, position?: string): Im
 export const images = {
   /* ---------- HOME-02 메인 비주얼 ---------- */
   heroStructure: ai("hero/hero-01-structure", "새벽 도심에서 롱리치 굴삭기가 고층 콘크리트 건물을 상부부터 해체하는 장면", "16/9", "65% 50%"),
-  heroCutting: ai("hero/hero-02-cutting", "레일식 다이아몬드 월쏘가 두꺼운 콘크리트 벽체를 습식 절단하는 장면", "16/9", "70% 50%"),
+  heroSite: ai("hero/hero-02-site", "여러 대의 굴삭기가 노후 공동주택 단지를 동시에 해체하는 대규모 철거 현장", "16/9", "70% 50%"),
   heroFactory: ai("hero/hero-03-factory", "햇빛이 드는 대형 공장 내부에서 굴삭기 커터로 철골 기둥을 해체하는 장면", "16/9", "70% 50%"),
   heroDusk: ai("hero/hero-04-dusk", "해 질 무렵 정리가 끝난 철거 부지와 정돈된 굴삭기", "16/9", "70% 50%"),
 
@@ -47,21 +47,20 @@ export const images = {
   heroIndustrial: ai("customers/hero-industrial", "철골 구조물과 저장 탱크를 해체 중인 노후 산업 플랜트", "21/9"),
   expertiseBusiness: ai("customers/expertise-business", "해체 순서 도면과 안전모가 놓인 현장 작업대", "4/3"),
   expertiseProperty: ai("customers/expertise-property", "내부 철거 중 설치한 비닐 분진 차단벽과 공기 정화 장비", "4/3"),
-  expertiseIndustrial: ai("customers/expertise-industrial", "블록 단위로 절단한 공장 설비 기초를 크레인으로 인양하는 모습", "4/3"),
+  expertiseIndustrial: ai("customers/expertise-industrial", "철골 프레임만 남은 산업시설 내부에서 굴삭기들이 단계적으로 해체 작업을 하는 모습", "4/3"),
 
   /* ---------- 기술 (HOME-06 미리보기 / PG-008 상세) ---------- */
-  cuttingPreview: ai("technology/cutting-a", "다이아몬드 블레이드가 물을 분사하며 철근콘크리트를 절단하는 근접 장면", "4/3"),
-  cuttingDetail: ai("technology/cutting-b", "두꺼운 콘크리트 벽체에 매끈한 절단면으로 새로 낸 개구부", "4/3"),
-  wireSawPreview: ai("technology/wiresaw-b", "물에 젖은 콘크리트 절단면 근접 장면", "4/3"),
-  wireSawDetail: ai("technology/wiresaw-a", "대형 콘크리트 교각 옆에 설치한 유압식 와이어쏘 장비", "4/3"),
   structurePreview: ai("technology/structure-a", "굴삭기 크러셔로 콘크리트 건물을 상부층부터 단계 해체하는 모습", "4/3"),
   structureDetail: ai("technology/structure-b", "해체한 콘크리트와 철근을 굴삭기로 분리 선별하는 모습", "4/3"),
+  steelPreview: ai("technology/steel-a", "외장재를 걷어 낸 대형 창고의 철골 프레임을 굴삭기 커터로 해체하는 모습", "4/3"),
+  steelDetail: ai("technology/steel-b", "산업 플랜트의 고가 배관 브리지와 철골 플랫폼을 굴삭기로 해체하는 모습", "4/3"),
+  cuttingPreview: ai("technology/cutting-a", "다이아몬드 블레이드가 물을 분사하며 철근콘크리트를 절단하는 근접 장면", "4/3"),
+  cuttingDetail: ai("technology/cutting-b", "두꺼운 콘크리트 벽체에 매끈한 절단면으로 새로 낸 개구부", "4/3"),
 
   /* ---------- PG-008 장비 ---------- */
   equipmentHero: ai("equipment/equipment-hero", "정리된 부지에 나란히 선 굴삭기와 덤프트럭", "21/9"),
   equipmentExcavator: ai("equipment/excavator", "철거 부지에 정차한 크롤러 굴삭기 측면", "4/3"),
   equipmentCutter: ai("equipment/cutter", "콘크리트 슬래브 위의 습식 플로어 커팅기", "4/3"),
-  equipmentWireSaw: ai("equipment/wiresaw", "구동 휠과 풀리를 갖춘 유압 와이어쏘 장비", "4/3"),
   equipmentTruck: ai("equipment/truck", "적재함을 덮개로 덮은 건설 폐기물 운반 차량", "4/3"),
 
   /* ---------- PG-002 회사소개 ---------- */
@@ -70,7 +69,7 @@ export const images = {
 
   /* ---------- 공통 CTA 배경 ---------- */
   ctaDefault: ai("common/cta-default", "어두운 하늘을 배경으로 한 굴삭기 붐 실루엣", "21/9"),
-  ctaProjects: ai("common/cta-projects", "조명 아래 쌓인 절단 콘크리트 블록과 야간 현장", "21/9"),
+  ctaProjects: ai("common/cta-projects", "투광등 아래에서 굴삭기 두 대가 콘크리트 건물을 해체하는 야간 철거 현장", "21/9"),
 
   /* ---------- ABOUT-04 문서형 샘플 (실제 증명서 아님 · scripts/ai-images/optimize.mjs 에서 코드로 그림) ---------- */
   licenseRegistration: {
@@ -94,14 +93,14 @@ export const images = {
 
   /* ---------- PG-007 시공실적 포트폴리오 ---------- */
   portfolioHero: ai("portfolio/portfolio-hero", "층별 슬래브와 기둥 단면이 드러난 해체 중 콘크리트 건물", "16/9"),
+  c0Cover: ai("portfolio/c0-cover", "비계와 분진망으로 감싼 10층 규모 콘크리트 건물을 상부층부터 해체하는 모습", "16/9"),
+  c0Step1: ai("portfolio/c0-step1", "해체 전 건물 외곽에 비계와 분진망을 설치하는 작업자들", "4/5"),
+  c0Step2: ai("portfolio/c0-step2", "건물 옥상 슬래브에 올린 소형 굴삭기가 상부층을 해체하는 모습", "4/5"),
+  c0Step3: ai("portfolio/c0-step3", "살수로 분진을 억제하며 해체 잔재를 정리하는 굴삭기", "4/5"),
   c1Cover: ai("portfolio/c1-cover", "콘크리트 슬래브에 커팅으로 정확하게 낸 사각 개구부", "16/9"),
-  c1Step1: ai("portfolio/c1-step1", "절단 전 콘크리트 벽체에 표시한 먹선과 코어 천공", "4/5"),
-  c1Step2: ai("portfolio/c1-step2", "원격으로 레일식 월쏘를 조작해 벽체를 절단하는 작업자", "4/5"),
-  c1Step3: ai("portfolio/c1-step3", "체인 호이스트로 절단 블록을 들어내 생긴 사각 개구부", "4/5"),
   c2Cover: ai("portfolio/c2-cover", "지붕을 걷어 낸 공장 철골 프레임을 굴삭기 커터로 해체하는 모습", "4/5"),
   c2Detail: ai("portfolio/c2-detail", "굴삭기 유압 커터가 H빔 기둥을 절단하는 근접 장면", "3/2"),
   c2Wide: ai("portfolio/c2-wide", "철골 공장 해체 후 고철을 분류해 둔 부지 항공 사진", "21/9"),
-  c3Cover: ai("portfolio/c3-cover", "어두운 설비실에서 절단한 콘크리트 블록을 체인으로 인양하는 장면", "16/9"),
   c3Block: ai("portfolio/c3-block", "매끈한 절단면이 드러난 콘크리트 블록 적재", "1/1"),
   c4Before: ai("portfolio/c4-before", "가설 펜스와 분진망을 설치한 노후 3층 건물 — 해체 전", "3/2"),
   c4During: ai("portfolio/c4-during", "굴삭기로 상부층부터 해체 중인 노후 건물 — 해체 중", "3/2"),
@@ -109,9 +108,9 @@ export const images = {
   c5A: ai("portfolio/c5-a", "내부 철거를 마치고 골조만 남긴 상가 공간", "3/2"),
   c5B: ai("portfolio/c5-b", "천장 마감재와 M바를 철거하는 작업자", "4/5"),
   c5C: ai("portfolio/c5-c", "목재·석고보드·금속으로 분리 포장한 철거 폐기물", "4/5"),
-  teaserCutting: ai("portfolio/teaser-1", "매끈하게 절단된 콘크리트 슬래브 단부", "3/2"),
+  teaserLarge: ai("portfolio/teaser-0", "분진망을 두르고 상부층 해체가 진행 중인 중층 콘크리트 건물", "3/2"),
+  teaserPartial: ai("portfolio/teaser-1", "매끈하게 절단된 콘크리트 슬래브 단부", "3/2"),
   teaserSteel: ai("portfolio/teaser-2", "노을을 배경으로 해체 중인 철골 구조물 실루엣", "3/2"),
-  teaserWireSaw: ai("portfolio/teaser-3", "와이어가 걸린 풀리 근접 장면", "3/2"),
   teaserBuilding: ai("portfolio/teaser-4", "주택가에서 살수하며 저층 건물을 해체하는 굴삭기", "3/2"),
   teaserInterior: ai("portfolio/teaser-5", "철거 후 골조가 드러난 넓은 상가 내부", "3/2"),
 } satisfies Record<string, ImageAsset>;
@@ -124,8 +123,8 @@ export const images = {
 export const heroVisual: { video: string | null; slides: { image: ImageAsset; label: string }[] } = {
   video: null,
   slides: [
-    { image: images.heroStructure, label: "구조물 해체" },
-    { image: images.heroCutting, label: "콘크리트 커팅" },
+    { image: images.heroStructure, label: "건축물 해체" },
+    { image: images.heroSite, label: "대규모 단지 철거" },
     { image: images.heroFactory, label: "산업시설 해체" },
     { image: images.heroDusk, label: "정리·반출" },
   ],

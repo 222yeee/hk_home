@@ -24,7 +24,7 @@ export function Hero() {
         <div className="max-w-2xl animate-fade-in">
           <p className="mb-6 flex items-center gap-3 text-sm font-medium text-white/75">
             <span className="h-px w-8 bg-accent" aria-hidden />
-            철거·해체 전문 {company.name}
+            종합 철거 전문기업 {company.name}
           </p>
           <h1 className="text-display-sm font-bold md:text-display">
             철거의 시작부터
@@ -32,8 +32,8 @@ export function Hero() {
             마무리까지, 책임 있게.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
-            {company.subBrand}에서 이어온 {company.experience}의 현장 경험으로, 현장에 맞는 철거 계획부터 인허가 지원,
-            폐기물 처리까지 {company.shortName}이 책임집니다.
+            {company.subBrand}에서 이어온 {company.experience}의 현장 경험과 자체 보유 장비로, 건축물부터 산업시설까지 규모와 난이도가
+            다른 철거 현장을 책임 시공합니다. 철거 계획부터 인허가 지원, 폐기물 처리까지 {company.shortName}에 맡기세요.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/contact" variant="accent" size="lg" arrow>

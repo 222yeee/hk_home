@@ -4,7 +4,7 @@ import { CaseHeader, CaseMeta, CaseOutcome } from "./CaseParts";
 
 /**
  * layout: "technical" — 어두운 배경의 기술 사양서형 구성
- * 대형 이미지 → 조건 사양 그리드 → 연결선이 있는 공정 흐름 + 절단면 근접 이미지
+ * 대형 이미지 → 조건 사양 그리드 → 연결선이 있는 공정 흐름 + 상세 근접 이미지
  */
 export function CaseTechnical({ c, index }: { c: PortfolioCase; index: number }) {
   const [detail] = c.gallery;
@@ -62,9 +62,7 @@ export function CaseTechnical({ c, index }: { c: PortfolioCase; index: number })
           {detail && (
             <figure className="lg:col-span-5" data-reveal>
               <SiteImage image={detail} sizes="(min-width: 1024px) 440px, 100vw" aspectClassName="aspect-[4/3] lg:aspect-square" />
-              <figcaption className="mt-4 text-sm leading-relaxed text-white/55">
-                타격 없이 절단한 단면 — 블록 단위로 나눠 반출하므로 주변 바닥과 설비를 보존할 수 있습니다.
-              </figcaption>
+              {c.detailCaption && <figcaption className="mt-4 text-sm leading-relaxed text-white/55">{c.detailCaption}</figcaption>}
             </figure>
           )}
         </div>

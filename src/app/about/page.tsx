@@ -65,7 +65,7 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-px bg-line md:mt-16 md:grid-cols-2">
             {[
               { name: company.subBrand, type: "개인사업자 · 현재 운영 중", since: `${company.subBrandOpened} 개업`, desc: "철거 현장 경험을 이어온 철거 전문 개인사업자. 건설사 협력 현장 중심의 철거·해체 시공." },
-              { name: company.name, type: "법인사업자 · 주 브랜드", since: `${company.corporationOpened} 개업`, desc: "철거특공대의 기술을 이어 전문 시공 역량을 강화하고 직접 수주를 확대." },
+              { name: company.name, type: "법인사업자 · 주 브랜드", since: `${company.corporationOpened} 개업`, desc: "철거특공대의 기술을 이어 전문 시공 역량과 자체 장비를 갖추고, 다양한 규모의 철거 공사를 직접 수주·시공." },
             ].map((b) => (
               <div key={b.name} className="bg-surface py-6 md:px-10 md:first:pl-0">
                 <p className="text-sm text-muted">{b.type}</p>

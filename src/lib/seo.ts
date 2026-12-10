@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { company, contact, siteUrl } from "@/data/site";
 import { isVisible } from "./site-mode";
 
-export const defaultDescription = `${company.subBrand}에서 이어온 ${company.experience} 철거 현장 경험, ${company.name}의 책임 시공. 콘크리트 커팅·와이어쏘·구조물 해체부터 인허가 대행, 폐기물 처리까지.`;
+export const defaultDescription = `${company.subBrand}에서 이어온 ${company.experience} 철거 현장 경험, ${company.name}의 책임 시공. 건축물·구조물·산업시설·내부 철거를 자체 장비로 수행하고, 인허가 지원과 폐기물 처리까지 책임집니다.`;
 
 /** 페이지별 metadata — title/description/canonical/OG */
 export function pageMetadata({ title, description, path }: { title?: string; description: string; path: string }): Metadata {

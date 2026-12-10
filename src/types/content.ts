@@ -119,7 +119,7 @@ export interface PortfolioCase extends Verifiable {
   /** 페이지 내 앵커 (#id) */
   id: string;
   layout: PortfolioLayout;
-  /** 공종 — 예: 콘크리트 커팅 부분 해체 */
+  /** 공종 — 예: 구조물 부분 해체 */
   discipline: string;
   /** 영문 보조 표기 */
   disciplineEn: string;
@@ -144,6 +144,8 @@ export interface PortfolioCase extends Verifiable {
   /** HOME-05 미리보기 전용 이미지 (페이지 내 이미지와 중복 방지) */
   teaser: ImageAsset;
   gallery: ImageAsset[];
+  /** technical 레이아웃의 상세 이미지(gallery[0]) 설명 */
+  detailCaption?: string;
 }
 
 export interface Technology {
@@ -157,7 +159,6 @@ export interface Technology {
   previewImage: ImageAsset;
   /** 관련 포트폴리오 장 id (/projects#id) */
   relatedCase?: string;
-  signature?: boolean;
 }
 
 export interface Equipment extends Verifiable {

@@ -12,8 +12,8 @@ export function TechnologyPreview() {
           <SectionHeading
             tone="light"
             eyebrow="TECHNOLOGY & EQUIPMENT"
-            title={"콘크리트 커팅,\n현경건설의 주특기입니다"}
-            description="남겨야 할 구조물은 지키고 필요한 부분만 정확하게. 콘크리트 커팅과 와이어쏘, 자체 장비로 고난도 현장에 대응합니다."
+            title={"현장에 맞는 공법,\n직접 운용하는 장비"}
+            description="건축물 해체부터 철골·산업시설, 보존 구조가 맞닿은 부분 해체까지. 현장 조건에 맞춰 공법을 조합하고, 자체 장비로 안정적으로 시공합니다."
           />
           <ButtonLink href="/equipment" variant="outline-light" arrow className="justify-self-start">
             기술·장비 자세히
@@ -24,10 +24,7 @@ export function TechnologyPreview() {
           {technologies.map((t, i) => (
             <li key={t.id} data-reveal className={i === 1 ? "md:mt-12" : i === 2 ? "md:mt-24" : ""}>
               <SiteImage image={t.previewImage} sizes="(min-width: 768px) 33vw, 100vw" />
-              <div className="mt-5 flex items-center gap-3">
-                <h3 className="text-xl font-bold">{t.name}</h3>
-                {t.signature && <span className="bg-accent px-2 py-0.5 text-xs font-semibold">주특기</span>}
-              </div>
+              <h3 className="mt-5 text-xl font-bold">{t.name}</h3>
               <p className="mt-2.5 leading-relaxed text-white/65">{t.summary}</p>
             </li>
           ))}

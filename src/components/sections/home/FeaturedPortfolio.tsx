@@ -27,7 +27,7 @@ export function FeaturedPortfolio() {
               공법을 결정합니다
             </h2>
             <p className="mt-5 max-w-xl leading-relaxed text-muted">
-              시공 건수를 나열하기보다, 어떤 조건의 현장을 어떤 기술로 풀어내는지 보여드립니다.
+              시공 건수를 나열하기보다, 규모와 조건이 다른 현장을 어떻게 계획하고 수행하는지 보여드립니다.
               {hasExamples && isPreviewMode && (
                 <span className="mt-2 block text-sm text-notice">현재 이미지와 사례는 AI로 구성한 공종 예시이며, 실제 사례로 교체 예정입니다.</span>
               )}

@@ -5,7 +5,7 @@ import { company } from "./site";
 export const strengths: Strength[] = [
   {
     title: "약 25년 철거 현장 경험",
-    description: "철거특공대에서 이어온 현장 경험을 바탕으로, 현장 조건을 읽고 가장 안전한 방법을 제안합니다.",
+    description: "철거특공대에서 이어온 현장 경험으로 구조와 주변 여건을 먼저 읽고, 현장에 맞는 철거 방법과 순서를 제안합니다.",
     verified: true,
   },
   {
@@ -15,23 +15,23 @@ export const strengths: Strength[] = [
     note: "건설업 등록증 확인 후 공식 업종명으로 공개",
   },
   {
-    title: "콘크리트 커팅·와이어쏘 기술",
-    description: "주특기인 콘크리트 커팅과 와이어쏘 절단으로 보존 구간을 지키며 정밀하게 해체합니다.",
+    title: "건축물부터 산업시설까지",
+    description: "건축물 전체 철거, 구조물 부분 해체, 공장·철골 구조물 해체, 상가 내부 철거까지 규모와 유형이 다른 현장을 수행합니다.",
     verified: true,
   },
   {
-    title: "자체 전문 장비 운용",
-    description: "굴삭기, 커팅 장비, 폐기물 운반 차량을 직접 운용해 현장 대응이 빠릅니다.",
+    title: "까다로운 현장일수록 공법을 조합",
+    description: "협소한 부지, 보존해야 할 인접 구조, 대형 단면과 고소 부재처럼 조건이 까다로운 현장에서는 기계식 해체·절단 해체·단계별 해체를 조합해 대응합니다.",
     verified: true,
   },
   {
-    title: "인허가 원스톱 지원",
-    description: "필요한 현장에 한해 해체계획서 전문가 연계와 신청 대행을 지원하고, 관련 비용을 견적에 포함합니다.",
+    title: "자체 장비 기반의 안정적인 시공",
+    description: "굴삭기와 절단 장비, 폐기물 운반 차량을 직접 운용해 장비 수급을 기다리지 않고 현장 일정에 맞춰 안정적으로 시공합니다.",
     verified: true,
   },
   {
-    title: "폐기물 처리까지 책임 시공",
-    description: "철거 시공부터 폐기물 운반·처리, 현장 정리까지 끝까지 책임집니다.",
+    title: "합리적인 견적, 끝까지 책임 시공",
+    description: "현장 실사를 바탕으로 비용 항목을 구분해 견적하고, 필요한 현장에 한해 인허가 전문가 연계·신청 대행부터 폐기물 처리와 현장 정리까지 책임집니다.",
     verified: true,
   },
 ];
@@ -39,8 +39,8 @@ export const strengths: Strength[] = [
 /** HOME-02 히어로 하단 핵심 문구 (수치 창작 금지) */
 export const heroFacts: TitledText[] = [
   { title: `${company.experience}`, description: "철거특공대에서 이어온 현장 경험" },
-  { title: "콘크리트 커팅", description: "와이어쏘 활용 정밀 해체" },
-  { title: "원스톱", description: "인허가 대행부터 폐기물 처리까지" },
+  { title: "종합 철거", description: "건축물·구조물·산업시설·내부 철거" },
+  { title: "자체 장비", description: "굴삭기·절단 장비·운반 차량 직접 운용" },
 ];
 
 /** SVC-03 공통 시공 과정 — PG-003 */

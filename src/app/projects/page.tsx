@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "시공실적",
-  description: `콘크리트 커팅, 와이어쏘 절단, 철골·건축물 해체, 내부 철거까지. ${company.name}이 현장 조건을 기술로 풀어내는 방식을 대표 시공 유형으로 소개합니다.`,
+  description: `중·고층 건축물 철거, 철골·산업시설 해체, 구조물 부분 해체, 노후 건축물·내부 철거까지. ${company.name}이 다양한 규모와 조건의 현장을 수행하는 방식을 대표 시공 유형으로 소개합니다.`,
   path: "/projects",
 });
 
@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
 export default function ProjectsPage() {
   const cases = visibleOnly(portfolio);
   const hasExamples = cases.some((c) => !c.verified);
-  const title = "현장마다 다른 조건,\n기술로 해결합니다";
+  const title = "규모도 조건도 다른 현장,\n경험으로 해결합니다";
 
   return (
     <>
@@ -42,8 +42,8 @@ export default function ProjectsPage() {
               </h1>
             </div>
             <p className="animate-fade-in max-w-lg leading-relaxed text-white/75 md:text-lg lg:pb-2">
-              시공 건수를 나열하지 않습니다. 남겨야 할 구조, 두꺼운 단면, 가까운 이웃처럼 현장마다 다른 조건을 {company.shortName}이 어떤 기술로
-              풀어내는지 대표 시공 유형으로 보여드립니다.
+              시공 건수를 나열하지 않습니다. 높은 건물, 복잡한 철골 구조, 남겨야 할 구조, 가까운 이웃처럼 현장마다 다른 조건을 {company.shortName}이
+              어떤 계획과 장비로 풀어내는지 대표 시공 유형으로 보여드립니다.
             </p>
           </div>
 
