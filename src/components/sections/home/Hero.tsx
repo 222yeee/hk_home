@@ -32,7 +32,7 @@ export function Hero() {
             마무리까지, 책임 있게.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
-            {company.subBrand}에서 이어온 {company.experience}의 현장 경험과 자체 보유 장비로, 건축물부터 산업시설까지 규모와 난이도가
+            {company.experience} 철거 현장 경험과 자체 보유 장비로, 건축물부터 산업시설까지 규모와 난이도가
             다른 철거 현장을 책임 시공합니다. 철거 계획부터 인허가 지원, 폐기물 처리까지 {company.shortName}에 맡기세요.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

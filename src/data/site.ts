@@ -13,8 +13,8 @@ export const company = {
   subBrandTagline: "철거특공대의 기술을 잇다",
   slogan: "철거의 시작부터 마무리까지, 책임 있게.",
   businessNumber: "228-88-01736",
-  /** 약 25년: 법인 업력이 아닌 계승된 현장 경험 */
-  experience: "약 25년",
+  /** 25년 이상: 법인 업력이 아닌 철거 현장 경험 (2026-12 사용자 확정) */
+  experience: "25년 이상",
   subBrandOpened: "2008.08.14",
   corporationOpened: "2020.12.24",
   /** 대표자·주소는 최종 확인 후 입력 (docs/06) */

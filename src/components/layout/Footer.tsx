@@ -22,8 +22,7 @@ export function Footer() {
         <div>
           <Logo tone="light" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed">
-            {company.name}은 {company.subBrand}의 현장 기술과 경험을 잇는 종합 철거 전문기업입니다.{" "}
-            {company.subBrand}는 현재 별도의 개인사업자로 함께 운영되고 있습니다.
+            {company.name}은 {company.experience} 철거 현장 경험과 자체 장비를 갖춘 종합 철거 전문기업입니다.
           </p>
         </div>
 

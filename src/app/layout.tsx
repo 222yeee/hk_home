@@ -18,7 +18,7 @@ const pretendard = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${company.name} | ${company.subBrand}의 기술을 잇는 철거·해체 전문`,
+    default: `${company.name} | 종합 철거 전문기업 · ${company.subBrand}`,
     template: `%s | ${company.name}`,
   },
   description: defaultDescription,

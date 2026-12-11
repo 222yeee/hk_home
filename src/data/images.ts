@@ -116,6 +116,15 @@ export const images = {
 } satisfies Record<string, ImageAsset>;
 
 /**
+ * ABOUT-02 대표 사진 — 실제 사진 확보 전까지 null.
+ * 교체: public/images/real/about/ceo.webp 저장 후 아래처럼 입력 (세로 4:5 권장)
+ *   { src: "/images/real/about/ceo.webp", alt: "(주)현경건설 대표", sourceType: "real",
+ *     needsReplacement: false, targetFile: "real/about/ceo.webp", ratio: "4/5" }
+ * null인 동안 미리보기 모드에서만 사진 자리가 표시되고, 공개 모드에서는 영역 자체가 나타나지 않는다.
+ */
+export const ceoPortrait: ImageAsset | null = null;
+
+/**
  * HOME-02 메인 비주얼
  * - video: 실제 현장 영상 확보 시 경로 입력(예: /videos/hero.mp4). 입력되면 영상이 우선 재생된다.
  * - slides: 영상이 없을 때의 장면 전환 비주얼(천천히 확대되며 교차 전환 + 스크롤 패럴랙스).

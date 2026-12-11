@@ -5,14 +5,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { VerifyNote } from "@/components/ui/VerifyNote";
 import { ceoMessage, history, principles } from "@/data/company";
-import { images } from "@/data/images";
+import { ceoPortrait, images } from "@/data/images";
 import { company } from "@/data/site";
-import { isImageVisible, isVisible, visibleOnly } from "@/lib/site-mode";
+import { isImageVisible, isPreviewMode, isVisible, visibleOnly } from "@/lib/site-mode";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "회사소개",
-  description: `${company.subBrand}의 기술을 잇는 ${company.name}. ${company.experience} 철거 현장 경험과 전문 시공 역량으로 책임 있는 철거를 약속합니다.`,
+  description: `${company.name}은 ${company.experience} 철거 현장 경험과 자체 장비로 건축물부터 산업시설까지 수행하는 종합 철거 전문기업입니다.`,
   path: "/about",
 });
 
@@ -29,21 +29,30 @@ export default function AboutPage() {
       {/* ABOUT-01 */}
       <PageHero
         eyebrow="ABOUT US"
-        title={`${company.subBrand}의 기술을 잇는\n${company.name}`}
-        lead={`${company.subBrand}에서 이어온 ${company.experience}의 철거 현장 경험 위에 법인의 전문 시공 역량을 더했습니다. 건설사 협력 현장에서 검증한 기술로, 이제 고객과 직접 만나 책임 시공을 약속합니다.`}
+        title={`현장을 읽는 철거,\n${company.name}`}
+        lead={`${company.experience} 철거 현장 경험과 자체 장비, 전문 시공 역량을 갖춘 종합 철거 전문기업입니다. 구조와 주변 여건, 공사 비용까지 함께 판단해 현장에 맞는 철거를 수행합니다.`}
         image={images.aboutHero}
       />
 
-      {/* ABOUT-02 대표 메시지 (초안 — 승인 전 공개 모드에서 숨김) */}
+      {/* ABOUT-02 대표 메시지 + 대표 사진 */}
       {isVisible(ceoMessage) && (
         <section className="py-20 md:py-28">
           <div className="container-site grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)] lg:gap-20">
             <div data-reveal>
               <p className="eyebrow mb-4 text-accent">MESSAGE</p>
               <h2 className="text-heading-sm font-bold md:text-heading">{ceoMessage.heading}</h2>
-              <VerifyNote item={ceoMessage} className="mt-4" />
+              {ceoPortrait ? (
+                <SiteImage image={ceoPortrait} sizes="(min-width: 1024px) 224px, 60vw" className="mt-10 max-w-[14rem]" />
+              ) : (
+                isPreviewMode && (
+                  <div className="mt-10 flex aspect-[4/5] max-w-[14rem] flex-col items-center justify-center gap-2 border border-dashed border-primary/25 bg-surface text-center text-sm text-subtle">
+                    <span className="font-semibold text-muted">대표 사진 자리</span>
+                    <span>세로 4:5 · src/data/images.ts의 ceoPortrait에 입력</span>
+                  </div>
+                )
+              )}
             </div>
-            <div data-reveal className="space-y-5 text-[1.0625rem] leading-[1.85] text-muted">
+            <div data-reveal className="space-y-5 text-[1.0625rem] leading-[1.85] text-muted lg:pt-28">
               {ceoMessage.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -53,30 +62,12 @@ export default function AboutPage() {
         </section>
       )}
 
-      {/* 브랜드 관계 + ABOUT-03 연혁 */}
+      {/* ABOUT-03 연혁 */}
       <section className="bg-surface py-20 md:py-28">
         <div className="container-site">
-          <SectionHeading
-            eyebrow="HISTORY"
-            title="현장 경험이 기업이 되기까지"
-            description={`${company.subBrand}와 ${company.name}은 현재 모두 운영 중입니다. ${company.name}은 ${company.subBrand}의 현장 기술과 경험을 바탕으로 설립된 법인으로, 더 큰 현장과 직접 계약을 책임집니다.`}
-          />
+          <SectionHeading eyebrow="HISTORY" title="걸어온 길" />
 
-          <div className="mt-12 grid gap-px bg-line md:mt-16 md:grid-cols-2">
-            {[
-              { name: company.subBrand, type: "개인사업자 · 현재 운영 중", since: `${company.subBrandOpened} 개업`, desc: "철거 현장 경험을 이어온 철거 전문 개인사업자. 건설사 협력 현장 중심의 철거·해체 시공." },
-              { name: company.name, type: "법인사업자 · 주 브랜드", since: `${company.corporationOpened} 개업`, desc: "철거특공대의 기술을 이어 전문 시공 역량과 자체 장비를 갖추고, 다양한 규모의 철거 공사를 직접 수주·시공." },
-            ].map((b) => (
-              <div key={b.name} className="bg-surface py-6 md:px-10 md:first:pl-0">
-                <p className="text-sm text-muted">{b.type}</p>
-                <p className="mt-2 text-2xl font-bold">{b.name}</p>
-                <p className="mt-1 text-sm font-semibold text-accent">{b.since}</p>
-                <p className="mt-4 leading-relaxed text-muted">{b.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-16">
+          <div className="mt-12 grid gap-14 md:mt-20 lg:grid-cols-12 lg:gap-16">
           <ol className="relative border-l border-primary/15 md:ml-40 lg:col-span-8">
             {timeline.map((h) => (
               <li key={h.title} data-reveal className="relative pb-10 pl-8 last:pb-0 md:pl-12">
@@ -92,7 +83,7 @@ export default function AboutPage() {
           </ol>
           <figure className="lg:col-span-4 lg:self-start lg:sticky lg:top-28" data-reveal>
             <SiteImage image={images.aboutGear} sizes="(min-width: 1024px) 380px, 100vw" aspectClassName="aspect-[16/10] lg:aspect-[4/5]" />
-            <figcaption className="mt-4 text-sm leading-relaxed text-muted">현장에서 배운 것을 기업의 기준으로 — {company.subBrand}의 경험이 {company.name}의 시공 원칙이 되었습니다.</figcaption>
+            <figcaption className="mt-4 text-sm leading-relaxed text-muted">현장에서 지켜 온 기준이 곧 {company.shortName}의 시공 원칙입니다.</figcaption>
           </figure>
           </div>
         </div>

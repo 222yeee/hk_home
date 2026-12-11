@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>색감·분위기 비교 (임시 미리보기)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Pretendard, "Malgun Gothic", sans-serif; background: #e9ebee; height: 100vh; display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #d5d9de; }
+  .bar b { font-size: 13px; color: #6b737b; font-weight: 600; }
+  .group { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; border: 1px solid #cfd4d9; background: #fff; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+  button.on { border-color: #1b2430; box-shadow: inset 0 0 0 1px #1b2430; }
+  button i { display: inline-flex; }
+  button i span { width: 14px; height: 14px; display: block; border: 1px solid rgba(0,0,0,.08); }
+  .desc { flex-basis: 100%; font-size: 13px; color: #47505a; line-height: 1.6; }
+  label { font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="group" id="themes"></div>
+  <div class="group" id="pages"></div>
+  <label><input type="checkbox" id="photo"> 사진 톤 선명하게</label>
+  <p class="desc" id="desc"></p>
+</div>
+<iframe id="f" src="/"></iframe>
+<script>
+const G = { "primary": "#2B2F36", "primary-deep": "#181A1E", "primary-soft": "#3D424B", "surface": "#F1F3F5", "surface-strong": "#E1E5E9", "ink": "#1F2328", "muted": "#5A6169", "subtle": "#8E959C", "line": "#D6DADF" };
+const themes = [
+  { id: "current", name: "현재", desc: "현재 사이트 그대로 — 딥 네이비 + 세이지 그린 + 따뜻한 아이보리 바탕.", v: {} },
+
+  /* ---------- 현재 딥 네이비 + 아이보리 유지, 포인트만 교체 ---------- */
+  { id: "n-orange", name: "N1. 네이비 + 오렌지", desc: "[현재 바탕 유지] 딥 네이비·아이보리는 그대로, 세이지 그린 자리에 시그널 오렌지. 네이비와 주황은 보색이라 차분한데도 포인트가 또렷함.",
+    v: { "accent": "#E8641A", "accent-strong": "#C2510F", "accent-soft": "#FBE5D6" } },
+  { id: "n-yellow", name: "N2. 네이비 + 옐로", desc: "[현재 바탕 유지] 세이지 그린 자리에 세이프티 옐로. 네이비+노랑은 중장비·공사 표지의 전형적인 조합이라 업종이 바로 읽힘. 버튼 글씨는 네이비, 강조 글씨는 진한 황토색으로 대신 표시(실제 적용 시 컴포넌트 조정 필요).",
+    v: { "accent": "#F5B800", "accent-strong": "#8C6A00", "accent-soft": "#FFF1C7" },
+    extra: ".bg-accent{color:#172B3A!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#E0A800!important}.text-accent{color:#8C6A00!important}" },
+  { id: "n-lime", name: "N3. 네이비 + 라임", desc: "[현재 바탕 유지] 세이지 그린 자리에 네온 라임. 같은 초록 계열이지만 훨씬 선명해 지금 분위기는 남기고 에너지만 올린 느낌. 버튼 글씨는 네이비, 강조 글씨는 진한 올리브로 대신 표시.",
+    v: { "accent": "#A6D608", "accent-strong": "#557000", "accent-soft": "#EEF7CC" },
+    extra: ".bg-accent{color:#172B3A!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#94C000!important}.text-accent{color:#557000!important}" },
+
+  /* ---------- E안(그래파이트) 바탕 + 포인트 색만 교체 ---------- */
+  { id: "graphite", name: "E. 그래파이트 & 시안", desc: "[기준안] 파란 기 없는 진회색(그래파이트) 주색에 쨍한 시안 포인트.",
+    v: { ...G, "accent": "#0896C8", "accent-strong": "#067BA4", "accent-soft": "#D5EEF7" } },
+  { id: "g-yellow", name: "E1. 세이프티 옐로", desc: "[노랑] 중장비·안전 표지의 노란색. 현장감이 가장 강함. 노랑 위 흰 글씨는 안 읽혀서 버튼 글씨는 검정, 흰 바탕 위 강조 글씨는 진한 황토색으로 대신 표시(실제 적용 시 컴포넌트 조정 필요).",
+    v: { ...G, "accent": "#F5B800", "accent-strong": "#8C6A00", "accent-soft": "#FFF3CC" },
+    extra: ".bg-accent{color:#16181B!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#E0A800!important}.text-accent{color:#8C6A00!important}" },
+  { id: "g-orange", name: "E2. 시그널 오렌지", desc: "[주황] 공사 표지·안전조끼의 주황. 진회색과 대비가 커서 버튼·강조가 확 튐. 활기 있고 공격적인 인상.",
+    v: { ...G, "accent": "#F26A1B", "accent-strong": "#C9530F", "accent-soft": "#FDE6D8" } },
+  { id: "g-lime", name: "E4. 네온 라임", desc: "[연두] 형광 안전조끼 라임. 스포츠·테크 브랜드 같은 강한 개성. 노랑과 같은 이유로 버튼 글씨는 검정, 강조 글씨는 진한 올리브로 대신 표시.",
+    v: { ...G, "accent": "#A6D608", "accent-strong": "#557000", "accent-soft": "#EEF8CC" },
+    extra: ".bg-accent{color:#16181B!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#94C000!important}.text-accent{color:#557000!important}" },
+];
+const pages = [["/", "메인"], ["/about", "회사소개"], ["/services/industrial", "산업시설"], ["/projects", "시공실적"], ["/equipment", "기술·장비"]];
+const f = document.getElementById("f");
+let cur = themes[new URLSearchParams(location.search).get("t") ? themes.findIndex(t => t.id === new URLSearchParams(location.search).get("t")) : 0] || themes[0];
+const p0 = new URLSearchParams(location.search).get("p"); if (p0) f.src = p0;
+if (new URLSearchParams(location.search).get("photo")) document.getElementById("photo").checked = true;
+
+function css(t) {
+  const vars = Object.entries(t.v).map(([k, val]) => `--color-${k}: ${val};`).join("");
+  const photo = document.getElementById("photo").checked ? "img{filter:contrast(1.07) saturate(1.06) brightness(1.02)}" : "";
+  return `:root,:host{${vars}}${t.extra || ""}${photo}`;
+}
+function apply() {
+  try {
+    const d = f.contentDocument; if (!d) return;
+    let s = d.getElementById("__theme"); if (!s) { s = d.createElement("style"); s.id = "__theme"; d.head.appendChild(s); }
+    s.textContent = css(cur);
+  } catch (e) {}
+  document.getElementById("desc").textContent = cur.desc;
+  document.querySelectorAll("#themes button").forEach((b, i) => b.classList.toggle("on", themes[i] === cur));
+}
+themes.forEach(t => {
+  const b = document.createElement("button");
+  const sw = t.id === "current" ? ["#172B3A", "#456B60", "#F5F5F0"] : [t.v.primary || "#172B3A", t.v.accent, t.v.surface];
+  b.innerHTML = `<i>${sw.map(c => `<span style="background:${c}"></span>`).join("")}</i>${t.name}`;
+  b.onclick = () => { cur = t; apply(); };
+  document.getElementById("themes").appendChild(b);
+});
+pages.forEach(([href, name]) => {
+  const b = document.createElement("button"); b.textContent = name;
+  b.onclick = () => { f.src = href; };
+  document.getElementById("pages").appendChild(b);
+});
+document.getElementById("photo").onchange = apply;
+f.addEventListener("load", () => { apply(); setTimeout(apply, 300); });
+apply();
+</script>
+</body>
+</html>

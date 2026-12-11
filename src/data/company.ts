@@ -4,8 +4,8 @@ import { company } from "./site";
 /** HOME-04 핵심 경쟁력 — docs/01 공통 핵심 경쟁력 */
 export const strengths: Strength[] = [
   {
-    title: "약 25년 철거 현장 경험",
-    description: "철거특공대에서 이어온 현장 경험으로 구조와 주변 여건을 먼저 읽고, 현장에 맞는 철거 방법과 순서를 제안합니다.",
+    title: "25년 이상 철거 현장 경험",
+    description: "오랜 현장 경험으로 구조와 주변 여건을 먼저 읽고, 현장에 맞는 철거 방법과 순서를 제안합니다.",
     verified: true,
   },
   {
@@ -38,7 +38,7 @@ export const strengths: Strength[] = [
 
 /** HOME-02 히어로 하단 핵심 문구 (수치 창작 금지) */
 export const heroFacts: TitledText[] = [
-  { title: `${company.experience}`, description: "철거특공대에서 이어온 현장 경험" },
+  { title: `${company.experience}`, description: "철거 현장에서 쌓아 온 경험" },
   { title: "종합 철거", description: "건축물·구조물·산업시설·내부 철거" },
   { title: "자체 장비", description: "굴삭기·절단 장비·운반 차량 직접 운용" },
 ];
@@ -64,20 +64,20 @@ export const history: HistoryItem[] = [
   {
     date: null,
     title: "철거 현장 경험의 시작",
-    description: "건설사 협력 현장에서 철거·해체 경험을 쌓기 시작. 이후 약 25년간 현장 경험을 이어왔습니다.",
+    description: "건설사 협력 현장에서 철거·해체 경험을 쌓기 시작. 이후 25년 이상 철거 현장 경험을 쌓아 왔습니다.",
     verified: false,
     note: "경력 시작 연도 확인 필요",
   },
   {
     date: company.subBrandOpened,
     title: "철거특공대 개업",
-    description: "철거 전문 개인사업자 철거특공대 개업. 현재도 운영 중입니다.",
+    description: "철거 전문 개인사업자 철거특공대 개업.",
     verified: true,
   },
   {
     date: company.corporationOpened,
     title: "(주)현경건설 법인 개업",
-    description: "철거특공대의 현장 기술과 경험을 바탕으로 법인 설립.",
+    description: "철거·해체 전문 법인 설립.",
     verified: true,
   },
   {
@@ -107,19 +107,19 @@ export const principles: TitledText[] = [
   },
   {
     title: "책임 있는 마무리",
-    description: "폐기물 처리와 현장 정리까지 끝내야 철거가 끝났다고 생각합니다.",
+    description: "폐기물 처리와 현장 정리까지 끝나야 철거가 끝난 것입니다.",
   },
 ];
 
-/** ABOUT-02 대표 메시지 — 초안, 대표 승인 필요 */
+/** ABOUT-02 대표 메시지 — 사용자 제공 문안(2026-12 확정) */
 export const ceoMessage = {
-  verified: false,
-  note: "대표 메시지 초안 — 최종 승인 필요",
-  heading: "현장에서 배운 대로, 끝까지 책임지겠습니다",
+  verified: true,
+  heading: "차이의 증명, 같은 철거는 없습니다.",
   paragraphs: [
-    "철거특공대 시절부터 수많은 건설사 협력 현장에서 철거와 해체를 맡아 왔습니다. 공정을 지키는 법, 안전을 먼저 챙기는 법, 깔끔하게 마무리하는 법은 모두 현장에서 배웠습니다.",
-    "법인 설립 이후에는 전문건설 역량을 갖추어 더 큰 현장을 수행할 수 있는 기반을 다졌습니다. 이제 그 경험을 건설사뿐 아니라 건물주와 산업시설 고객에게 직접 전하고자 합니다.",
-    "투명한 견적, 안전한 시공, 책임 있는 마무리. 현경건설이 약속드리는 기본입니다.",
+    "현경건설 방문을 환영하며, 감사드립니다.",
+    "신축의 건축물과 다르게 철거공사란 같은 종류의 철거라 할지라도 제한적인 현장 여건과 조건에 따라 철거 방법에는 많은 차이(差異)가 있습니다. 이 차이(差異)는 공사처리 능력의 차이이며 곧 공사금액의 차이입니다.",
+    "저희 현경건설은 현장조건에 따른 순발력 있는 아이디어 공법과, 성실함을 겸비한 철저한 프로정신으로 무장되어 어떤 철거이든 작은 폐기물 처리까지도 소홀함 없이 최선을 다하는 회사입니다.",
+    "이 성실한 프로정신은 저희 현경건설과 함께하는 순간 바로 고객님의 것입니다.",
   ],
   signature: `${company.name} 대표`,
 };
