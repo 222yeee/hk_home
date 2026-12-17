@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 
 const afterSteps = [
   { title: "문의 확인", description: "남겨주신 내용을 확인하고 담당자가 연락드립니다." },
-  { title: "상담·현장 실사", description: "추가 정보를 확인하고 필요하면 현장을 방문합니다." },
+  { title: "담당자 상담 및 현장 조사", description: "추가 정보를 확인하고 필요하면 현장을 방문합니다." },
   { title: "견적 안내", description: "철거 범위·장비·폐기물·행정 절차 비용을 구분해 안내합니다." },
 ];
 
@@ -31,8 +31,8 @@ export default function ContactPage() {
       {/* CONTACT-01 */}
       <PageHero
         eyebrow="문의"
-        title="견적문의"
-        lead="다른 곳에서 어렵다는 답을 들은 현장도 괜찮습니다. 아는 만큼만 알려주세요."
+        title="철거 견적 및 상담 문의"
+        lead="일반 건축물부터 고난도 구조물 해체까지, 현장에 맞는 시공 방법과 견적을 안내해 드립니다."
       />
 
       <section className="pb-20 md:pb-28">
@@ -43,7 +43,7 @@ export default function ContactPage() {
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2 className="text-heading-sm font-bold">온라인 견적문의</h2>
               <p className="text-sm text-muted">
-                <span className="text-accent-ink">*</span> 필수 항목 · 문의 내용은 회사 이메일로 전달됩니다.
+                <span className="text-accent-ink">*</span> 필수 항목 · 도면이나 정확한 면적이 없어도 상담하실 수 있습니다.
               </p>
             </div>
             <div className="mt-10">

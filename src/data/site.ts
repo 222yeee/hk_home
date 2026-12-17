@@ -45,8 +45,8 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:30
 
 export const mainNav: NavItem[] = [
   { label: "회사소개", href: "/about" },
-  { label: "철거서비스", href: "/services" },
-  { label: "시공실적", href: "/projects" },
+  { label: "사업분야", href: "/services" },
+  { label: "시공사례", href: "/projects" },
   { label: "기술·장비", href: "/equipment" },
   { label: "견적문의", href: "/contact" },
 ];

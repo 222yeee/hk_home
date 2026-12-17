@@ -5,7 +5,7 @@
  *  (주)현경건설 브랜드 디자인 시스템 — "단단한 신뢰 (Solid Trust)"
  *  오랜 현장 경험과 책임 시공을 전하는 정제된 기업 톤.
  *  · 컬러: 코퍼레이트 블루 + 스틸 블루, 화이트·쿨그레이·차콜 중심. 네이비 면은 절제해서 사용
- *  · 시그니처: 짧은 오렌지 선 하나 (섹션 표식·활성 상태) — 장식이 아닌 '기준선'
+ *  · 시그니처: 오렌지 기준선 (섹션 표식·활성 상태) — 장식이 아닌 '기준선'
  *  · 형태: 직각, 가는 구분선, 그림자·라운드 최소화
  *  · 타이포: Pretendard, 큰 제목과 넉넉한 본문 행간, 라벨은 한글
  * ─────────────────────────────────────────────────────────────
@@ -15,25 +15,25 @@
     "Malgun Gothic", system-ui, sans-serif;
 
   /* Blue */
-  --color-primary: #163b6e; /* 현경 블루 — 버튼·활성·강조 면 */
-  --color-primary-soft: #1f4c88; /* hover */
-  --color-primary-deep: #102d55; /* 깊은 블루 면 */
-  --color-primary-ink: #0c1e38; /* 네이비 — 푸터·가장 어두운 면 */
-  --color-mid: #3a6597; /* 스틸 블루 — 라벨·번호·링크 (흰 바탕 5.9:1) */
-  --color-sky: #a9bfdc; /* 어두운 면 위 라벨 */
-  --color-tint: #ebf0f6; /* 페일 스틸 */
-  /* Signature orange — 선·표식 전용, 글자는 accent-ink */
-  --color-accent: #e0621f;
-  --color-accent-strong: #c75214;
-  --color-accent-ink: #b84a10;
-  --color-accent-soft: #fbece3;
+  --color-primary: #0f2c4f; /* 현경 블루 — 버튼·활성·강조 면 */
+  --color-primary-soft: #17406e; /* hover */
+  --color-primary-deep: #0b2240; /* 깊은 블루 면 */
+  --color-primary-ink: #071629; /* 네이비 — 푸터·가장 어두운 면 */
+  --color-mid: #38597b; /* 스틸 블루 — 라벨·번호·링크 (흰 바탕 5.9:1) */
+  --color-sky: #becfe0; /* 어두운 면 위 라벨 */
+  --color-tint: #eef0f3; /* 페일 스틸 */
+  /* Orange — 로고·강조선, 글자는 accent-ink */
+  --color-accent: #f97316;
+  --color-accent-strong: #ff801f;
+  --color-accent-ink: #152940;
+  --color-accent-soft: #fff2e7;
   /* Neutral */
-  --color-surface: #f5f6f8;
-  --color-surface-strong: #eaecef;
+  --color-surface: #f4f5f6;
+  --color-surface-strong: #e7e9ec;
   --color-ink: #161c24; /* 차콜 — 본문·제목 */
   --color-muted: #59626e;
   --color-subtle: #8c949e;
-  --color-line: #dfe2e6;
+  --color-line: #e1e4e8;
   --color-line-dark: rgb(255 255 255 / 0.14);
   --color-notice: #a5742a;
   --color-notice-soft: #f6efe3;
@@ -80,7 +80,7 @@
     outline-offset: 3px;
   }
   dialog::backdrop {
-    background: rgb(12 30 56 / 0.82);
+    background: rgb(7 22 41 / 0.82);
     backdrop-filter: blur(4px);
   }
 }
@@ -128,7 +128,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: rgb(22 59 110 / 0.08);
+    background: rgb(15 44 79 / 0.08);
     mix-blend-mode: color;
   }
   & img {
@@ -266,4 +266,50 @@
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+}
+
+/* 서비스별 색상은 해당 페이지와 선택 카드 안에서만 상속한다. */
+[data-service="business"] {
+  --color-primary: #153b70;
+  --color-primary-soft: #2859a0;
+  --color-primary-deep: #102e59;
+  --color-primary-ink: #0b1d38;
+  --color-mid: #2859a0;
+  --color-sky: #bddaff;
+  --color-surface: #eff4fa;
+  --color-tint: #e2ecf8;
+}
+
+[data-service="property"] {
+  --color-primary: #396791;
+  --color-primary-soft: #345e84;
+  --color-primary-deep: #264969;
+  --color-primary-ink: #1c354e;
+  --color-mid: #365f84;
+  --color-sky: #c4def6;
+  --color-surface: #f1f6fb;
+  --color-tint: #e1edf8;
+}
+
+[data-service="industrial"] {
+  --color-primary: #465667;
+  --color-primary-soft: #394959;
+  --color-primary-deep: #2b3948;
+  --color-primary-ink: #252a31;
+  --color-mid: #455564;
+  --color-sky: #c8d6e2;
+  --color-surface: #f3f5f7;
+  --color-tint: #e7ecf0;
+}
+
+.service-detail > section:first-child {
+  background: linear-gradient(var(--color-surface) 76%, white 76%);
+}
+
+.service-detail .bg-primary-ink button[aria-expanded="true"] > span:last-child {
+  color: var(--color-sky);
+}
+
+.service-detail .bg-primary-ink .eyebrow::before {
+  background-color: var(--color-accent);
 }

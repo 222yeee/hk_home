@@ -74,6 +74,8 @@ export interface CustomerType {
     extra?: { id: string; heading: string; description: string; items: TitledText[]; note?: string }[];
     faq: Faq[];
     ctaTitle: string;
+    ctaLabel: string;
+    ctaDescription: string;
   };
 }
 

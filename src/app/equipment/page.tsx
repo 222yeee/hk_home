@@ -22,8 +22,8 @@ export default function EquipmentPage() {
     <>
       <PageHero
         eyebrow="기술·장비"
-        title={"장비가 있어야\n선택지가 넓어집니다"}
-        lead="장비를 직접 운용하기에 수급을 기다리지 않고, 현장 조건에 맞춰 바로 조합해 투입합니다."
+        title={"다양한 철거를 가능하게 하는\n기술과 장비"}
+        lead="구조물의 특성과 작업 환경에 따라 전문 공법과 장비를 조합하여 시공합니다."
         image={images.equipmentHero}
       />
 
@@ -32,7 +32,7 @@ export default function EquipmentPage() {
         <div className="container-site">
           <SectionHeading
             eyebrow="철거 공법"
-            title="조건이 공법을 정합니다"
+            title="전문 시공 기술"
           />
           <div className="mt-12 space-y-14 md:mt-16 md:space-y-20">
             {technologies.map((t, i) => (
@@ -69,7 +69,7 @@ export default function EquipmentPage() {
         <div className="container-site">
           <SectionHeading
             eyebrow="운용 장비"
-            title="직접 운용하는 장비"
+            title="자체 운용 장비"
           />
           <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
             {equipment.map((e, i) => {

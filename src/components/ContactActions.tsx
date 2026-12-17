@@ -94,7 +94,7 @@ export function ContactChannelList({
           >
             {c.href && (
               <span
-                className="absolute bottom-[-1px] left-0 h-[2px] w-0 bg-accent transition-[width] duration-300 group-hover:w-full"
+                className="absolute bottom-[-1px] left-0 h-[2px] w-0 bg-current transition-[width] duration-300 group-hover:w-full"
                 aria-hidden
               />
             )}

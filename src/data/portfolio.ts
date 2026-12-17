@@ -28,11 +28,11 @@ export const portfolio: PortfolioCase[] = [
     layout: "feature",
     discipline: "중·고층 건축물 철거",
     disciplineEn: "Mid & High-rise Building Demolition",
-    title: "도심 한가운데의 큰 건물도,\n한 층씩 계획대로",
+    title: "도심지 중·고층 건축물 해체",
     summary:
       "도로와 이웃 건물에 둘러싸인 중·고층 철근콘크리트 건물을 상부층부터 순서대로 해체하는 공종입니다. 가설·안전 설비, 장비 배치, 반출 동선을 하나의 계획으로 묶어 진행합니다.",
     customers: ["business", "property"],
-    difficulty: "도로·보행로·이웃 건물에 둘러싸인 여러 층 건물을, 주변 피해 없이 한 층씩 낮추는 것",
+    difficulty: "도로·보행로·이웃 건물에 둘러싸인 여러 층 건물을, 주변 영향을 줄이며 한 층씩 낮추는 것",
     conditions: [
       { title: "건물 규모", description: "여러 층의 철근콘크리트 구조, 넓은 바닥 면적" },
       { title: "주변 환경", description: "가까운 도로·보행로·인접 건물" },
@@ -73,11 +73,11 @@ export const portfolio: PortfolioCase[] = [
     layout: "split",
     discipline: "공장 철골 구조물 해체",
     disciplineEn: "Steel Structure Dismantling",
-    title: "높은 철골 프레임을\n순서대로, 안전하게",
+    title: "대형 철골 프레임과 지붕 트러스 해체",
     summary:
       "가동을 멈춘 공장동의 철골 프레임과 지붕 트러스를 해체하고 부지를 정리하는 공종입니다. 높이와 하중 흐름을 읽고 해체 순서를 짜는 것이 안전을 좌우합니다.",
     customers: ["industrial"],
-    difficulty: "높은 철골 프레임을 작업자가 오르지 않고, 하중 순서대로 안전하게 내리는 것",
+    difficulty: "높은 철골 프레임을 고소 작업을 줄이며 단계별로 해체하는 것",
     conditions: [
       { title: "구조 형식", description: "철골 기둥·보와 지붕 트러스로 이루어진 대공간 구조" },
       { title: "위험 요소", description: "부재 절단 시 하중 재분배와 낙하 위험" },
@@ -103,7 +103,7 @@ export const portfolio: PortfolioCase[] = [
     layout: "technical",
     discipline: "구조물 부분 해체",
     disciplineEn: "Selective Structural Demolition",
-    title: "남길 구조는 지키고,\n필요한 부분만 들어냅니다",
+    title: "콘크리트 정밀 절단 및 부분 해체",
     summary:
       "리모델링·증축·설비 교체를 위해 건물이나 시설을 사용하면서 슬래브·벽체·설비 기초 일부만 해체하는 공종입니다. 대상과 주변 조건에 따라 절단·천공·소형 장비 해체를 조합합니다.",
     customers: ["business", "industrial", "property"],
@@ -115,7 +115,7 @@ export const portfolio: PortfolioCase[] = [
     ],
     steps: [
       { label: "01", title: "해체 범위 확정", description: "구조 도면과 현장 실측으로 해체 범위와 보존 구간을 정하고, 경계선과 천공 위치를 표시합니다." },
-      { label: "02", title: "경계 분리", description: "조건에 따라 콘크리트 커팅·와이어쏘로 경계를 먼저 끊어 진동이 보존 구조로 전달되지 않게 합니다." },
+      { label: "02", title: "경계 분리", description: "조건에 따라 콘크리트 커팅·와이어쏘로 경계를 먼저 끊어 보존 구간에 전달되는 진동을 줄입니다." },
       { label: "03", title: "해체·반출", description: "분리한 구간을 블록 단위로 인양하거나 소형 장비로 해체해 반출하고, 주변을 정리합니다." },
     ],
     outcome: "보존 구조에 무리를 주지 않고, 후속 공정이 바로 이어질 수 있는 깨끗한 경계를 남깁니다.",
@@ -134,7 +134,7 @@ export const portfolio: PortfolioCase[] = [
     layout: "sequence",
     discipline: "노후 건축물 철거·부지 정리",
     disciplineEn: "Building Demolition & Site Clearing",
-    title: "절차부터 빈 땅까지,\n한 번에 맡기는 철거",
+    title: "노후 건축물 철거와 대지 정리",
     summary:
       "주거·상업 지역의 노후 건축물을 철거하고 부지를 정리하는 공종입니다. 필요한 현장은 해체 허가·신고 절차를 전문가와 연계해 함께 준비합니다.",
     customers: ["property", "business"],
@@ -179,11 +179,11 @@ export const portfolio: PortfolioCase[] = [
     layout: "gallery",
     discipline: "상가 내부 철거·원상복구",
     disciplineEn: "Interior Strip-out",
-    title: "영업 중인 이웃 옆에서,\n조용하고 깔끔하게",
+    title: "영업 중인 건물의 점포 원상복구",
     summary:
       "임대 종료나 리모델링을 앞둔 상가 내부의 마감재·설비를 철거하고 원상복구 전 상태로 정리하는 공종입니다.",
     customers: ["property"],
-    difficulty: "같은 건물의 다른 점포가 영업 중인 상태에서, 소음·분진 없이 비워내는 것",
+    difficulty: "같은 건물의 다른 점포가 영업 중인 상태에서, 소음과 분진을 줄이며 내부를 철거하는 것",
     conditions: [
       { title: "주변", description: "같은 건물의 다른 점포는 정상 영업" },
       { title: "범위", description: "천장·벽체 마감재, 바닥재, 설비 철거" },

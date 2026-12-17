@@ -44,7 +44,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="mb-5 text-xs font-semibold text-white/40">철거서비스</p>
+            <p className="mb-5 text-xs font-semibold text-white/40">사업분야</p>
             <ul className="space-y-3">
               {customers.map((c) => (
                 <li key={c.slug}>

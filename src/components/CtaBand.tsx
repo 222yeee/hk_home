@@ -18,12 +18,12 @@ interface Props {
  */
 export function CtaBand({
   id,
-  title = "어렵다는 답을 들은 현장이라면\n먼저 연락 주세요",
-  description = "현장 상황만 알려주시면 방법과 견적을 제안드립니다. 도면이나 사진이 없어도 괜찮습니다.",
+  title = "철거 공사를 계획하고 계신가요?",
+  description = "공사 규모와 현장 여건에 맞는 시공 방법과 견적을 안내해 드립니다.",
   quoteHref,
 }: Props) {
   return (
-    <section id={id} className="bg-tint py-20 md:py-24" aria-labelledby={id ? `${id}-title` : undefined}>
+    <section id={id} className={id === "home-contact" ? "bg-surface py-20 md:py-24" : "bg-tint py-20 md:py-24"} aria-labelledby={id ? `${id}-title` : undefined}>
       <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
         <div className="lg:col-span-5" data-reveal>
           <p className="eyebrow text-mid">문의</p>

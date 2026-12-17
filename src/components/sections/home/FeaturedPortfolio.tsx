@@ -7,7 +7,7 @@ import { isPreviewMode, visibleOnly } from "@/lib/site-mode";
 import type { PortfolioCase } from "@/types/content";
 
 /**
- * HOME-05 대표 시공 사례 — 최신 게시물이 아닌 "대표 시공 유형" 인덱스.
+ * HOME-05 PROJECTS — 최신 게시물이 아닌 "대표 시공 유형" 인덱스.
  * 왼쪽에 대표 사례 1건(조금 크게), 오른쪽에 나머지를 작은 2×2로. 설명은 공종명만.
  * 공개 가능한 사례가 없으면(공개 모드 + 미검증) 섹션을 렌더링하지 않는다.
  */
@@ -48,16 +48,16 @@ export function FeaturedPortfolio() {
       <div className="container-site">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-mid">대표 시공 사례</p>
+            <p className="eyebrow text-mid">PROJECTS</p>
             <h2 id="home-portfolio-title" className="mt-6 text-heading-sm font-bold md:text-heading">
-              까다로운 조건, 이렇게 풀었습니다
+              {hasExamples ? "주요 공종 예시" : "주요 시공 사례"}
             </h2>
             {hasExamples && isPreviewMode && (
               <p className="mt-3 text-sm text-notice">현재 사례는 AI 이미지로 구성한 공종 예시이며 실제 사례로 교체 예정입니다.</p>
             )}
           </div>
           <ButtonLink href="/projects" variant="text" arrow className="shrink-0 self-start md:self-auto">
-            시공실적 전체 보기
+            시공사례 전체 보기
           </ButtonLink>
         </div>
 

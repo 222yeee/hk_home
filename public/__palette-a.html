@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>현경건설 · A안 배경 구성</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#dfe2e6;color:#1a1f26;font:14px Pretendard,"Malgun Gothic",sans-serif}
+header{padding:12px 2vw;background:#fff;border-bottom:1px solid #cfd4da;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:15px;margin:0}
+select{font:inherit;padding:7px 10px;border:1px solid #d3d8de;border-radius:4px}
+label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.flow{display:flex;gap:3px;align-items:center;font-size:12px;color:#4d5663}
+.flow span{padding:4px 8px;border:1px solid #0001}
+main{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{background:#fff;border:0;width:100%;height:100%}
+main.mobile{padding:10px 0}
+.mobile iframe{max-width:390px;box-shadow:0 3px 20px #1112}
+</style>
+</head>
+<body>
+<header>
+  <h1>A · 딥 네이비 × 세이프티 오렌지 — 배경 구성</h1>
+  <select id="pages" aria-label="페이지"></select>
+  <label><input type="checkbox" id="before">이전 배치와 비교(어두운 2번째 섹션)</label>
+  <label><input type="checkbox" id="mobile">모바일</label>
+  <div class="flow" id="flow"></div>
+</header>
+<main><iframe id="preview" title="미리보기"></iframe></main>
+<script>
+/*
+ * 배경 리듬: 어두운 면은 "사진 히어로"와 "짧은 신뢰 띠" 두 곳만.
+ *  히어로(사진·네이비) → 경쟁력(흰색) → 고객 유형(밝은 회색) → 신뢰 수치(네이비 띠, 오렌지 숫자)
+ *  → 시공 사례(흰색) → 문의(밝은 회색) → 푸터(네이비, 오렌지 띠)
+ * 어두운 면이 연달아 붙지 않게 하고, 밝은 면 사이에 짧은 네이비 띠를 하나 두어 무게중심을 만든다.
+ * 밝은 면은 파랑기를 뺀 중립 회색(#F4F5F6)으로 오렌지와 충돌하지 않게 한다.
+ */
+const c = { primary:"#0F2C4F", soft:"#17406E", deep:"#0B2240", ink:"#071629",
+  surface:"#F4F5F6", surfaceStrong:"#E7E9EC", tint:"#EEF0F3", line:"#E1E4E8",
+  accent:"#FF6A13", accentHover:"#FF8236", btnText:"#071629", accentText:"#C2410C", accentDark:"#FF8B47", accentSoft:"#FFEFE5" };
+const flow = [["히어로","#0F2C4F","#fff"],["경쟁력","#fff"],["고객 유형",c.surface],["신뢰 띠",c.ink,"#fff"],["사례","#fff"],["문의",c.surface],["푸터",c.ink,"#fff"]];
+document.getElementById("flow").innerHTML = "배경 순서: " + flow.map(([n,b,t])=>`<span style="background:${b};color:${t||"#1a1f26"}">${n}</span>`).join("");
+
+const routes = { "/":"메인","/services":"사업분야","/services/business":"건설사·기업","/services/property":"건물주·개인",
+  "/services/industrial":"공장·산업시설","/about":"회사소개","/projects":"시공사례","/equipment":"기술·장비","/contact":"견적문의" };
+const $ = id => document.getElementById(id);
+const frame = $("preview"), pages = $("pages");
+const q = new URLSearchParams(location.search);
+for (const [u,n] of Object.entries(routes)) pages.add(new Option(n,u));
+pages.value = Object.hasOwn(routes, q.get("p")) ? q.get("p") : "/";
+$("mobile").checked = q.get("mobile")==="1";
+$("before").checked = q.get("before")==="1";
+$("mobile").onchange = $("before").onchange = apply;
+
+const ANS = 'section[aria-labelledby="home-answers-title"]';
+const PRF = 'section[aria-labelledby="home-proof-title"]';
+function css(){
+  const scope = `html:root, html [data-service], html [data-service="business"], html [data-service="property"], html [data-service="industrial"]`;
+  let s = `
+  ${scope}{
+    --color-primary:${c.primary};--color-primary-soft:${c.soft};--color-primary-deep:${c.deep};--color-primary-ink:${c.ink};
+    --color-mid:${c.accentText};--color-sky:${c.accentDark};
+    --color-tint:${c.tint};--color-surface:${c.surface};--color-surface-strong:${c.surfaceStrong};--color-line:${c.line};
+    --color-accent:${c.accent};--color-accent-strong:${c.accentHover};--color-accent-ink:${c.accentText};--color-accent-soft:${c.accentSoft};
+  }
+  a[href^="/contact"]:is(.bg-primary,.bg-white),form button[type="submit"].bg-primary{
+    background:${c.accent}!important;color:${c.btnText}!important;border-color:transparent!important}
+  a[href^="/contact"]:is(.bg-primary,.bg-white):hover,form button[type="submit"].bg-primary:hover{background:${c.accentHover}!important}
+  a[href^="/contact"]:is(.bg-primary,.bg-white) svg{color:inherit!important}
+  dd.text-primary{color:${c.accentText}!important}
+  .eyebrow::before{height:3px!important;width:1.75rem!important;background-color:${c.accent}!important}
+  a.underline{text-decoration-color:${c.accent}!important;text-decoration-thickness:2px}
+  footer{border-top:4px solid ${c.accent}}
+  /* 히어로 읽기 층을 조금 가볍게 — 사진이 숨 쉬도록 */
+  section:has(h1) > [class*="bg-gradient-to-r"]{background:linear-gradient(90deg,${c.ink}d9 0%,${c.ink}73 45%,${c.ink}00 85%)!important}
+  `;
+  if ($("before").checked) return s;
+  s += `
+  /* 2번째 섹션(경쟁력) → 흰 바탕 */
+  ${ANS}{background:#fff!important;color:var(--color-ink)!important}
+  ${ANS} .text-sky{color:${c.accentText}!important}
+  ${ANS} [class*="text-white/"]{color:var(--color-muted)!important}
+  ${ANS} .text-white, ${ANS} a{color:${c.primary}!important}
+  ${ANS} :is(li,[class*="border-white"],.border-line-dark){border-color:${c.line}!important}
+  ${ANS} li{border-top-width:2px}
+  ${ANS} li:hover{border-color:${c.accent}!important}
+  /* 4번째(신뢰 수치) → 짧은 네이비 띠, 오렌지 숫자 */
+  ${PRF}{background:${c.ink}!important;color:#fff}
+  ${PRF} .eyebrow{color:${c.accentDark}!important}
+  ${PRF} .text-muted{color:rgb(255 255 255 / .66)!important}
+  ${PRF} dl{border-color:rgb(255 255 255 / .22)!important}
+  ${PRF} dd.text-primary{color:${c.accentDark}!important;font-size:clamp(1.5rem,2.6vw,2.25rem)!important}
+  ${PRF} a{color:#fff!important}
+  `;
+  return s;
+}
+function apply(){
+  const doc = frame.contentDocument;
+  if (doc?.head){
+    let st = doc.getElementById("hk-palette");
+    if(!st){ st = doc.createElement("style"); st.id = "hk-palette"; doc.head.append(st); }
+    st.textContent = css();
+  }
+  frame.parentElement.classList.toggle("mobile", $("mobile").checked);
+  history.replaceState(null,"","?"+new URLSearchParams({p:pages.value,before:Number($("before").checked),mobile:Number($("mobile").checked)}));
+}
+pages.onchange = ()=>{ frame.src = pages.value; };
+frame.onload = ()=>{
+  apply();
+  const doc = frame.contentDocument; if(!doc) return;
+  new MutationObserver(()=>{ const p = doc.location?.pathname; if(Object.hasOwn(routes,p) && pages.value!==p){ pages.value=p; apply(); } })
+    .observe(doc.body,{subtree:true,childList:true});
+};
+frame.src = pages.value;
+apply();
+</script>
+</body>
+</html>

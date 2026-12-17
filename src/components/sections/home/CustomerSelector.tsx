@@ -7,7 +7,7 @@ import { SiteImage } from "@/components/ui/SiteImage";
 import type { CustomerType } from "@/types/content";
 
 /**
- * HOME-03 사업 영역(고객 유형 선택) — E안
+ * HOME-03 BUSINESS AREAS(고객 유형 선택) — E안
  * 좌측: 제목·설명 + 선택된 고객 유형의 소개·공종·신뢰 요소·CTA
  * 우측: 이미지 카드 3개 (WAI-ARIA tabs, 방향키 이동). 선택된 카드는 현경 블루 면.
  */
@@ -37,11 +37,9 @@ export function CustomerSelector({ customers, defaultSlug }: { customers: Custom
     <section className="bg-surface py-20 md:py-28" aria-labelledby={`${baseId}-title`}>
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
         <div className="lg:col-span-5">
-          <p className="eyebrow text-mid">사업 영역</p>
+          <p className="eyebrow text-mid">BUSINESS AREAS</p>
           <h2 id={`${baseId}-title`} className="mt-6 text-heading-sm font-bold md:text-heading">
-            현장이 다르면
-            <br />
-            시공팀도 다르게 꾸립니다
+            주요 사업 분야
           </h2>
         </div>
 
@@ -58,6 +56,7 @@ export function CustomerSelector({ customers, defaultSlug }: { customers: Custom
                   }}
                   type="button"
                   role="tab"
+                  data-service={c.slug}
                   id={`${baseId}-tab-${c.slug}`}
                   aria-selected={active}
                   aria-controls={`${baseId}-panel`}
@@ -65,7 +64,7 @@ export function CustomerSelector({ customers, defaultSlug }: { customers: Custom
                   onClick={() => setSelected(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
                   className={`group grid grid-cols-[6.5rem_1fr] items-stretch text-left transition-colors duration-300 sm:grid-cols-[9rem_1fr] md:grid-cols-[10.5rem_1fr] ${
-                    active ? "bg-primary text-white" : "bg-white text-ink hover:bg-white/70"
+                    active ? "bg-primary text-white" : "bg-white text-ink hover:bg-tint"
                   }`}
                 >
                   <SiteImage
@@ -77,19 +76,19 @@ export function CustomerSelector({ customers, defaultSlug }: { customers: Custom
                     imgClassName={`transition-transform duration-700 ${active ? "scale-105" : "group-hover:scale-105"}`}
                   />
                   <span className="relative flex min-w-0 flex-col justify-center px-5 py-3 md:px-7">
-                    <span className={`label ${active ? "text-sky" : "text-subtle"}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={`label ${active ? "text-white" : "text-mid"}`}>{String(i + 1).padStart(2, "0")}</span>
                     <span className="mt-1 flex items-center justify-between gap-4">
                       <span className="text-lg font-bold tracking-[-0.03em] md:text-xl">{c.name}</span>
                       <Icon
                         name="arrowRight"
-                        className={`hidden size-5 shrink-0 transition-transform duration-300 sm:block ${active ? "translate-x-1 text-accent" : "text-subtle group-hover:translate-x-1"}`}
+                        className={`hidden size-5 shrink-0 transition-transform duration-300 sm:block ${active ? "translate-x-1 text-white" : "text-subtle group-hover:translate-x-1"}`}
                       />
                     </span>
-                    <span className={`mt-1 line-clamp-1 text-sm leading-snug max-sm:hidden ${active ? "text-white/70" : "text-muted"}`}>
+                    <span className={`mt-1 line-clamp-1 text-sm leading-snug max-sm:hidden ${active ? "text-white" : "text-muted"}`}>
                       {c.cardSummary}
                     </span>
                     <span
-                      className={`absolute bottom-0 left-0 h-[2px] bg-accent transition-[width] duration-500 ${active ? "w-full" : "w-0"}`}
+                      className={`absolute bottom-0 left-0 h-[2px] bg-primary transition-[width] duration-500 ${active ? "w-full" : "w-10 group-hover:w-full"}`}
                       aria-hidden
                     />
                   </span>
@@ -105,11 +104,12 @@ export function CustomerSelector({ customers, defaultSlug }: { customers: Custom
         {/* 선택에 따라 변경되는 콘텐츠 */}
         <div
           role="tabpanel"
+          data-service={current.slug}
           id={`${baseId}-panel`}
           aria-labelledby={`${baseId}-tab-${current.slug}`}
           className="lg:col-span-5 lg:row-start-2"
         >
-          <div key={current.slug} className="animate-fade-in border-t border-ink pt-8">
+          <div key={current.slug} className="animate-fade-in border-t border-primary pt-8">
             <p className="text-sm font-semibold text-mid">{current.name}</p>
             <h3 className="mt-3 text-[1.375rem] font-bold leading-snug tracking-[-0.03em] md:text-[1.5rem]">{current.select.headline}</h3>
             <p className="mt-3 leading-[1.75] text-muted">{current.select.team}</p>
@@ -128,7 +128,7 @@ export function CustomerSelector({ customers, defaultSlug }: { customers: Custom
                 {current.select.ctaLabel}
               </ButtonLink>
               <ButtonLink href={`/contact?type=${current.slug}`} variant="text" arrow>
-                이 유형으로 견적문의
+                견적문의
               </ButtonLink>
             </div>
           </div>

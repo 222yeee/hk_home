@@ -22,7 +22,7 @@ import {
 
 type Status = "idle" | "submitting" | "sent" | "mock" | "error";
 
-/** ?type=business 등 고객 유형 전달 (PG-004~006 → 견적문의) */
+/** ?type=business 등 문의 유형 전달 (PG-004~006 → 견적문의) */
 function CustomerTypeFromQuery({ onType }: { onType: (t: InquiryCustomerType) => void }) {
   const type = useSearchParams().get("type");
   useEffect(() => {
@@ -191,14 +191,15 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
         <CustomerTypeFromQuery onType={setTypeFromQuery} />
       </Suspense>
 
-      <Step no="01" title="고객 유형">
+      <Step no="01" title="문의 유형">
         <fieldset>
-          <legend className="sr-only">고객 유형 (필수)</legend>
+          <legend className="sr-only">문의 유형 (필수)</legend>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {inquiryCustomerTypes.map((t, i) => (
               <label
                 key={t.value}
-                className="group relative flex h-16 cursor-pointer items-end border border-line bg-white px-4 pb-3 text-[0.9375rem] font-semibold transition-colors duration-200 hover:border-ink/40 has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-mid"
+                data-service={t.value}
+                className="group relative flex h-16 cursor-pointer items-end border border-line bg-white px-4 pb-3 text-[0.9375rem] font-semibold transition-colors duration-200 hover:border-primary hover:bg-tint has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-mid"
               >
                 <input
                   type="radio"
@@ -210,7 +211,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
                   data-field={i === 0 ? "customerType" : undefined}
                 />
                 <span
-                  className="absolute left-4 top-3 size-2.5 border border-ink/30 transition-colors duration-200 group-has-checked:border-accent group-has-checked:bg-accent"
+                  className="absolute left-4 top-3 size-2.5 border border-ink/30 transition-colors duration-200 group-has-checked:border-white group-has-checked:bg-white"
                   aria-hidden
                 />
                 {t.label}
@@ -225,7 +226,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <label htmlFor={fid("name")} className={labelCls}>
-              이름 또는 회사명{req}
+              성함 또는 업체명{req}
             </label>
             <input
               id={fid("name")}
@@ -271,7 +272,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
         <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <label htmlFor={fid("region")} className={labelCls}>
-              현장 지역{req}
+              철거 현장 위치{req}
             </label>
             <input
               id={fid("region")}
@@ -320,7 +321,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
           name="message"
           rows={6}
           maxLength={inquiryLimits.message}
-          placeholder="건물 용도·규모, 철거 범위(전체/부분/내부), 현장 상황 등을 알려주세요."
+          placeholder="예: 인천 남동구 2층 주택 전체 철거를 계획하고 있습니다."
           value={values.message}
           onChange={(e) => update("message", e.target.value)}
           onBlur={() => blur("message")}
@@ -329,7 +330,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
           className={`${inputCls("message")} mt-3 resize-y bg-surface px-4 leading-relaxed`}
         />
         <div className="mt-2 flex justify-between gap-4 text-xs text-subtle">
-          <p id={`${fid("message")}-hint`}>사진·도면은 상담 시 전화나 카카오톡으로 전달해 주세요.</p>
+          <p id={`${fid("message")}-hint`}>사진이나 도면이 있다면 상담 시 담당자에게 전달해 주세요.</p>
           <p className="tabular-nums">
             {values.message.length}/{inquiryLimits.message}
           </p>

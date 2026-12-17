@@ -67,7 +67,7 @@ export function normalizeInquiry(raw: unknown): Inquiry {
 export function validateField(field: InquiryField, d: Inquiry): string | undefined {
   switch (field) {
     case "customerType":
-      return isCustomerType(d.customerType) ? undefined : "고객 유형을 선택해 주세요.";
+      return isCustomerType(d.customerType) ? undefined : "문의 유형을 선택해 주세요.";
     case "name":
       if (!d.name) return "이름(또는 회사명)을 입력해 주세요.";
       if (d.name.length > inquiryLimits.name) return `${inquiryLimits.name}자 이내로 입력해 주세요.`;
@@ -77,7 +77,7 @@ export function validateField(field: InquiryField, d: Inquiry): string | undefin
       if (!isValidPhone(d.phone) || d.phone.length > inquiryLimits.phone) return "연락 가능한 전화번호를 정확히 입력해 주세요. (예: 010-1234-5678)";
       return;
     case "region":
-      if (!d.region) return "현장 지역을 입력해 주세요.";
+      if (!d.region) return "철거 현장 위치을 입력해 주세요.";
       if (d.region.length > inquiryLimits.region) return `${inquiryLimits.region}자 이내로 입력해 주세요.`;
       return;
     case "message":

@@ -1,103 +1,186 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>색감·분위기 비교 (임시 미리보기)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>현경건설 · 색상 비교</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Pretendard, "Malgun Gothic", sans-serif; background: #e9ebee; height: 100vh; display: flex; flex-direction: column; }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #d5d9de; }
-  .bar b { font-size: 13px; color: #6b737b; font-weight: 600; }
-  .group { display: flex; gap: 6px; flex-wrap: wrap; }
-  button { font: inherit; font-size: 13px; font-weight: 600; padding: 8px 12px; border: 1px solid #cfd4d9; background: #fff; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-  button.on { border-color: #1b2430; box-shadow: inset 0 0 0 1px #1b2430; }
-  button i { display: inline-flex; }
-  button i span { width: 14px; height: 14px; display: block; border: 1px solid rgba(0,0,0,.08); }
-  .desc { flex-basis: 100%; font-size: 13px; color: #47505a; line-height: 1.6; }
-  label { font-size: 13px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#e6e8eb;color:#20242b;font:14px Pretendard,"Malgun Gothic",sans-serif}
+header{padding:14px 2vw 10px;background:white;border-bottom:1px solid #ccd1d8}
+.row,nav,button,label{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between;flex-wrap:wrap}
+h1{font-size:16px;letter-spacing:-.05em;margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #d5d9df;border-radius:7px;padding:9px 12px;font-weight:600}
+button:hover,select:hover{border-color:#727a86}
+button[aria-pressed=true]{background:#20242b;color:white;border-color:#20242b}
+nav{gap:6px;flex-wrap:wrap}
+i{display:flex;gap:3px}
+i span{width:15px;height:15px;border-radius:50%;border:1px solid #8883}
+.tools{margin-top:10px;color:#545e6c;font-size:13px}
+.controls{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+label{cursor:pointer;gap:5px}
+input{accent-color:#20242b}
+output{font:12px monospace;letter-spacing:.02em}
+main{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{background:white;border:0;width:100%;height:100%}
+main.mobile{padding:10px 0}
+.mobile iframe{max-width:390px;box-shadow:0 3px 20px #1112}
+@media(max-width:1250px){nav{width:100%;flex-wrap:nowrap;overflow:auto;padding:3px 0}button{white-space:nowrap;font-size:12px;padding:7px;gap:6px}header{padding:9px 12px}.tools{margin-top:4px}.controls{gap:6px}output{display:none}}
+@media(max-width:600px){h1{display:none}select{padding:6px;font-size:12px}.controls{font-size:12px}i span{width:11px;height:11px}}
 </style>
 </head>
 <body>
-<div class="bar">
-  <div class="group" id="themes"></div>
-  <div class="group" id="pages"></div>
-  <label><input type="checkbox" id="photo"> 사진 톤 선명하게</label>
-  <p class="desc" id="desc"></p>
-</div>
-<iframe id="f" src="/"></iframe>
+<header>
+  <div class="row">
+    <h1>현경건설 · 색상 비교</h1>
+    <nav id="themes" aria-label="색상 테마"></nav>
+    <select id="pages" aria-label="미리볼 페이지"></select>
+  </div>
+  <div class="row tools">
+    <div class="controls">
+      <label><input type="checkbox" id="light" checked>밝은 배경</label>
+      <label><input type="checkbox" id="photo">사진 선명하게</label>
+      <label><input type="checkbox" id="mobile">모바일</label>
+    </div>
+    <output id="colors" aria-live="polite"></output>
+  </div>
+</header>
+<main><iframe id="preview" title="현경건설 홈페이지 미리보기"></iframe></main>
 <script>
-const G = { "primary": "#2B2F36", "primary-deep": "#181A1E", "primary-soft": "#3D424B", "surface": "#F1F3F5", "surface-strong": "#E1E5E9", "ink": "#1F2328", "muted": "#5A6169", "subtle": "#8E959C", "line": "#D6DADF" };
 const themes = [
-  { id: "current", name: "현재", desc: "현재 사이트 그대로 — 딥 네이비 + 세이지 그린 + 따뜻한 아이보리 바탕.", v: {} },
-
-  /* ---------- 쿨톤 네이비(채도 올림) ---------- */
-  { id: "cool-1", name: "C1. 쿨 네이비 (중간)", desc: "[네이비만 교체] 지금의 회색 기 도는 딥 네이비(#172B3A)를 파란 기가 더 도는 쿨톤 네이비(#183A63)로. 채도를 한 단계 올려 단정하면서도 또렷해짐. 세이지 그린·아이보리 바탕은 그대로.",
-    v: { "primary": "#183A63", "primary-deep": "#0F2744", "primary-soft": "#2C5283", "ink": "#142B49" }, extra: "" },
-  { id: "cool-2", name: "C2. 기업 신뢰형 네이비", desc: "[네이비만 교체] 금융·대기업에서 쓰는 선명한 코발트 계열 네이비(#0F3470). 채도가 가장 높아 '신뢰·안정' 인상이 강함. 세이지 그린·아이보리 바탕은 그대로.",
-    v: { "primary": "#0F3470", "primary-deep": "#0A2350", "primary-soft": "#234C8F", "ink": "#12284A" }, extra: "" },
-  { id: "cool-3", name: "C3. 기업 신뢰형 + 쿨 바탕", desc: "[네이비 + 바탕 교체] C2 네이비에 바탕도 따뜻한 아이보리 대신 푸른 기 도는 밝은 회백색으로. 전체가 차갑고 깔끔한 기업 톤으로 통일됨. 포인트 세이지 그린은 그대로.",
-    v: { "primary": "#0F3470", "primary-deep": "#0A2350", "primary-soft": "#234C8F", "ink": "#12284A", "surface": "#F3F5F8", "surface-strong": "#E5E9EF", "line": "#D8DDE5", "muted": "#566273", "subtle": "#8893A1" }, extra: "" },
-
-  /* ---------- 현재 딥 네이비 + 아이보리 유지, 포인트만 교체 ---------- */
-  { id: "n-orange", name: "N1. 네이비 + 오렌지", desc: "[현재 바탕 유지] 딥 네이비·아이보리는 그대로, 세이지 그린 자리에 시그널 오렌지. 네이비와 주황은 보색이라 차분한데도 포인트가 또렷함.",
-    v: { "accent": "#E8641A", "accent-strong": "#C2510F", "accent-soft": "#FBE5D6" } },
-  { id: "n-yellow", name: "N2. 네이비 + 옐로", desc: "[현재 바탕 유지] 세이지 그린 자리에 세이프티 옐로. 네이비+노랑은 중장비·공사 표지의 전형적인 조합이라 업종이 바로 읽힘. 버튼 글씨는 네이비, 강조 글씨는 진한 황토색으로 대신 표시(실제 적용 시 컴포넌트 조정 필요).",
-    v: { "accent": "#F5B800", "accent-strong": "#8C6A00", "accent-soft": "#FFF1C7" },
-    extra: ".bg-accent{color:#172B3A!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#E0A800!important}.text-accent{color:#8C6A00!important}" },
-  { id: "n-lime", name: "N3. 네이비 + 라임", desc: "[현재 바탕 유지] 세이지 그린 자리에 네온 라임. 같은 초록 계열이지만 훨씬 선명해 지금 분위기는 남기고 에너지만 올린 느낌. 버튼 글씨는 네이비, 강조 글씨는 진한 올리브로 대신 표시.",
-    v: { "accent": "#A6D608", "accent-strong": "#557000", "accent-soft": "#EEF7CC" },
-    extra: ".bg-accent{color:#172B3A!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#94C000!important}.text-accent{color:#557000!important}" },
-
-  /* ---------- E안(그래파이트) 바탕 + 포인트 색만 교체 ---------- */
-  { id: "graphite", name: "E. 그래파이트 & 시안", desc: "[기준안] 파란 기 없는 진회색(그래파이트) 주색에 쨍한 시안 포인트.",
-    v: { ...G, "accent": "#0896C8", "accent-strong": "#067BA4", "accent-soft": "#D5EEF7" } },
-  { id: "g-yellow", name: "E1. 세이프티 옐로", desc: "[노랑] 중장비·안전 표지의 노란색. 현장감이 가장 강함. 노랑 위 흰 글씨는 안 읽혀서 버튼 글씨는 검정, 흰 바탕 위 강조 글씨는 진한 황토색으로 대신 표시(실제 적용 시 컴포넌트 조정 필요).",
-    v: { ...G, "accent": "#F5B800", "accent-strong": "#8C6A00", "accent-soft": "#FFF3CC" },
-    extra: ".bg-accent{color:#16181B!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#E0A800!important}.text-accent{color:#8C6A00!important}" },
-  { id: "g-orange", name: "E2. 시그널 오렌지", desc: "[주황] 공사 표지·안전조끼의 주황. 진회색과 대비가 커서 버튼·강조가 확 튐. 활기 있고 공격적인 인상.",
-    v: { ...G, "accent": "#F26A1B", "accent-strong": "#C9530F", "accent-soft": "#FDE6D8" } },
-  { id: "g-lime", name: "E4. 네온 라임", desc: "[연두] 형광 안전조끼 라임. 스포츠·테크 브랜드 같은 강한 개성. 노랑과 같은 이유로 버튼 글씨는 검정, 강조 글씨는 진한 올리브로 대신 표시.",
-    v: { ...G, "accent": "#A6D608", "accent-strong": "#557000", "accent-soft": "#EEF8CC" },
-    extra: ".bg-accent{color:#16181B!important}.bg-accent *{color:inherit}.hover\\:bg-accent-strong:hover{background:#94C000!important}.text-accent{color:#557000!important}" },
+  // 이름, 기본색, 보조색, 어두운 면, 배경, 강조색, 본문, 건물주, 산업시설
+  ["현재","163B6E","1F4C88","0C1E38","F5F6F8","E0621F","161C24","087F78","C65B24"],
+  ["A · 오션 블루 × 민트","00658A","1586A1","12333F","F0F8F8","57E3C0","172D34","00867D","346183"],
+  ["B · 인디고 × 레몬","3445AC","5065C9","242741","F7F7F3","F9E354","222534","48699A","45496B"],
+  ["C · 데님 × 세이지","44617D","647F99","2A353C","F7F6F1","AFCCA1","293537","597866","566272"],
+  ["D · 울트라마린 × 라일락","373BC2","6167E5","232342","F5F4FC","C7B4FF","25253D","486FAD","71539E"]
 ];
-const pages = [["/", "메인"], ["/about", "회사소개"], ["/services/industrial", "산업시설"], ["/projects", "시공실적"], ["/equipment", "기술·장비"]];
-const f = document.getElementById("f");
-let cur = themes[new URLSearchParams(location.search).get("t") ? themes.findIndex(t => t.id === new URLSearchParams(location.search).get("t")) : 0] || themes[0];
-const p0 = new URLSearchParams(location.search).get("p"); if (p0) f.src = p0;
-if (new URLSearchParams(location.search).get("photo")) document.getElementById("photo").checked = true;
+const routes = {
+  "/":"메인", "/services":"사업분야", "/services/business":"건설사·기업",
+  "/services/property":"건물주·개인", "/services/industrial":"공장·산업시설",
+  "/about":"회사소개", "/projects":"시공사례", "/equipment":"기술·장비", "/contact":"견적문의"
+};
+const byId = id => document.getElementById(id);
+const frame = byId("preview"), pages = byId("pages");
+const params = new URLSearchParams(location.search);
+const ids = ["current","a","b","c","d"];
+let index = Math.max(0, ids.indexOf(params.get("t") || "a"));
+for (const [url, name] of Object.entries(routes)) pages.add(new Option(name, url));
+pages.value = Object.hasOwn(routes, params.get("p")) ? params.get("p") : "/";
+for (const key of ["light","photo","mobile"]) {
+  if(params.has(key)) byId(key).checked = params.get(key) === "1";
+  byId(key).onchange = apply;
+}
 
-function css(t) {
-  const vars = Object.entries(t.v).map(([k, val]) => `--color-${k}: ${val};`).join("");
-  const photo = document.getElementById("photo").checked ? "img{filter:contrast(1.07) saturate(1.06) brightness(1.02)}" : "";
-  const p = t.v.primary;
-  const logo = p ? `rect[fill="#172B3A"]{fill:${p}}path[fill="#172B3A"]{fill:${p}}` : "";
-  return `:root,:host{${vars}}${logo}${t.extra || ""}${photo}`;
+function palette(main, soft, dark, bg, accent, ink) {
+  return `
+    --color-primary:#${main};
+    --color-primary-soft:#${soft};
+    --color-primary-deep:color-mix(in srgb,#${main} 76%,black);
+    --color-primary-ink:#${dark};
+    --color-mid:color-mix(in srgb,#${main} 83%,black);
+    --color-sky:color-mix(in srgb,#${soft} 30%,white);
+    --color-surface:#${bg};
+    --color-surface-strong:color-mix(in srgb,#${main} 10%,white);
+    --color-tint:color-mix(in srgb,#${main} 7%,white);
+    --color-accent:#${accent};
+    --color-accent-strong:color-mix(in srgb,#${accent} 80%,black);
+    --color-accent-ink:color-mix(in srgb,#${accent} 60%,black);
+    --color-accent-soft:color-mix(in srgb,#${accent} 10%,white);
+    --color-ink:#${ink};
+  `;
 }
+
+function styles() {
+  const [,main,soft,dark,bg,accent,ink,teal,factory] = themes[index];
+  let css = "";
+  if(index) {
+    css = `:root,[data-service="business"]{${palette(main,soft,dark,bg,accent,ink)}}`;
+    for (const [slug,color] of [["property",teal],["industrial",factory]]) {
+      css += `[data-service="${slug}"]{
+        ${palette(color,color,dark,bg,accent,ink)}
+        --color-primary:color-mix(in srgb,#${color} 80%,black);
+        --color-primary-soft:color-mix(in srgb,#${color} 70%,black);
+        --color-surface:color-mix(in srgb,#${color} 5%,white);
+        --color-primary-ink:color-mix(in srgb,#${color} 16%,#${dark});
+      }`;
+    }
+    css += `
+      :root { --color-sky: color-mix(in srgb,#${accent} 62%,white); }
+      [data-service] { --color-sky: color-mix(in srgb,#${accent} 65%,white); }
+      section:has(h1) a[href^="/contact"], header a[href="/contact"].bg-primary {
+        color:#${dark}; background-color:#${accent}; border-color:transparent;
+      }
+      section:has(h1) a[href^="/contact"]:hover, header a[href="/contact"].bg-primary:hover {
+        background-color:color-mix(in srgb,#${accent} 80%,white);
+      }
+      a[href^="/contact"] .text-accent {color:inherit}
+      [role="tab"][aria-selected="true"] .label {color:#fff}
+      [role="tab"][aria-selected="true"] .bg-accent {height:4px}
+      .service-detail .bg-primary-ink button[aria-pressed="true"] {background:#${accent};color:#${dark}}
+      .eyebrow::before {height:4px;width:2rem}
+      section:has(h1) > [class*="bg-gradient-to-r"] {
+        background:linear-gradient(90deg,#${dark}ee 0%,#${dark}99 42%,#${dark}18 100%);
+      }
+    `;
+    if(byId("light").checked) css += `
+      section[aria-labelledby="home-answers-title"]{background:var(--color-surface);color:var(--color-ink)}
+      section[aria-labelledby="home-answers-title"] :is(.text-sky,a){color:var(--color-primary)}
+      section[aria-labelledby="home-answers-title"] [class*="text-white/"]{color:var(--color-muted)}
+      section[aria-labelledby="home-answers-title"] :is(li,.border-line-dark){border-color:var(--color-line)}
+      section:has(h1) > [class*="bg-gradient-to-r"]{opacity:.8}
+      .service-detail > section:first-child{background:linear-gradient(white 72%,var(--color-surface) 72%)}
+    `;
+  }
+  if(byId("photo").checked) css += ".img-grade img{filter:contrast(1.06) saturate(1.08) brightness(1.04)}";
+  return css;
+}
+
 function apply() {
-  try {
-    const d = f.contentDocument; if (!d) return;
-    let s = d.getElementById("__theme"); if (!s) { s = d.createElement("style"); s.id = "__theme"; d.head.appendChild(s); }
-    s.textContent = css(cur);
-  } catch (e) {}
-  document.getElementById("desc").textContent = cur.desc;
-  document.querySelectorAll("#themes button").forEach((b, i) => b.classList.toggle("on", themes[i] === cur));
+  const doc = frame.contentDocument;
+  if(doc?.head) {
+    let style = doc.getElementById("hk-preview");
+    if(!style) {
+      style = doc.createElement("style");
+      style.id = "hk-preview";
+      doc.head.append(style);
+    }
+    style.textContent = styles();
+  }
+  byId("light").disabled = !index;
+  byId("light").parentElement.style.opacity = index ? 1 : .45;
+  frame.parentElement.classList.toggle("mobile",byId("mobile").checked);
+  [...byId("themes").children].forEach((button,i) => button.setAttribute("aria-pressed",i===index));
+  const [,main,,dark,bg,accent] = themes[index];
+  byId("colors").textContent = `기본 #${main}　 강조 #${accent}　 배경 #${bg}　 다크 #${dark}`;
+  const state = new URLSearchParams({t:ids[index],p:pages.value});
+  for(const key of ["light","photo","mobile"]) state.set(key,Number(byId(key).checked));
+  history.replaceState(null,"","?"+state);
 }
-themes.forEach(t => {
-  const b = document.createElement("button");
-  const sw = t.id === "current" ? ["#172B3A", "#456B60", "#F5F5F0"] : [t.v.primary || "#172B3A", t.v.accent, t.v.surface];
-  b.innerHTML = `<i>${sw.map(c => `<span style="background:${c}"></span>`).join("")}</i>${t.name}`;
-  b.onclick = () => { cur = t; apply(); };
-  document.getElementById("themes").appendChild(b);
+themes.forEach(([name,main,,dark,bg,accent],i) => {
+  const button = document.createElement("button");
+  button.innerHTML = "<i>"+[main,accent,bg].map(color=>'<span style="background:#'+color+'"></span>').join("")+"</i>"+name;
+  button.onclick = () => { index=i; apply(); };
+  byId("themes").append(button);
 });
-pages.forEach(([href, name]) => {
-  const b = document.createElement("button"); b.textContent = name;
-  b.onclick = () => { f.src = href; };
-  document.getElementById("pages").appendChild(b);
-});
-document.getElementById("photo").onchange = apply;
-f.addEventListener("load", () => { apply(); setTimeout(apply, 300); });
+pages.onchange = () => { frame.src = pages.value; };
+frame.onload = () => {
+  const doc = frame.contentDocument;
+  if(!doc) return;
+  function sync() {
+    const path = doc.location?.pathname;
+    if(Object.hasOwn(routes,path) && pages.value !== path) {
+      pages.value = path;
+      apply();
+    }
+  }
+  apply();
+  sync();
+  new MutationObserver(sync).observe(doc.body,{subtree:true,childList:true});
+};
+frame.src = pages.value;
 apply();
 </script>
 </body>

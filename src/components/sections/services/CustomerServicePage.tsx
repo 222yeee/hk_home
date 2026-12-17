@@ -9,11 +9,9 @@ import { portfolio } from "@/data/portfolio";
 import { isPreviewMode, visibleOnly } from "@/lib/site-mode";
 import type { CustomerSlug } from "@/types/content";
 
-/**
- * 고객 유형별 상세 페이지 공통 템플릿 — PG-004 건설사·기업 / PG-005 건물주·개인 / PG-006 공장·산업시설
- * 구성(2026-12 재정립): 고객의 고민(제목) → 이런 현장을 맡습니다(+관련 사례) → (건물주) 견적 항목 → 맡기기 전에 묻는 질문 → 문의
- * 철거 절차 안내는 하지 않는다. 고객의 질문에 현경건설의 대응으로 답한다.
- */
+import { SiteImage } from "@/components/ui/SiteImage";
+import { Scope, Process, Resources } from "./ServiceDetails";
+import { Comparison, SiteReview } from "./SiteReview";
 export function CustomerServicePage({ slug }: { slug: CustomerSlug }) {
   const c = getCustomer(slug);
   if (!c) return null;
@@ -23,51 +21,29 @@ export function CustomerServicePage({ slug }: { slug: CustomerSlug }) {
   const extraLabel: Record<string, string> = { cost: "투명한 견적" };
 
   return (
-    <>
+    <div data-service={slug} className="service-detail">
       <PageHero
-        eyebrow={`철거서비스 · ${c.name}`}
+        eyebrow={`사업분야 · ${c.name}`}
         title={p.title}
         lead={p.lead}
         image={p.heroImage}
         actions={
-          <ButtonLink href={quoteHref} variant="accent" arrow>
-            {c.name} 견적문의
-          </ButtonLink>
+          <>
+            <ButtonLink href={quoteHref} variant="primary" arrow>
+            {p.ctaLabel}
+            </ButtonLink>
+            <Link className="font-semibold text-primary underline underline-offset-4" href={slug === "property" ? "#process" : "#review"}>
+              {slug === "property" ? "철거 진행 절차" : slug === "business" ? "고난도 철거 대응" : "산업시설 현장 검토"}
+            </Link>
+          </>
         }
       />
 
-      {/* 공사 유형 + 관련 사례 */}
-      <section className="pb-20 pt-6 md:pb-24 md:pt-10">
-        <div className="container-site">
-          <SectionHeading eyebrow={c.name} title={p.scope.heading} />
-          <ul className="mt-10 grid gap-x-12 md:grid-cols-3">
-            {p.scope.items.map((it, i) => (
-              <li key={it.title} data-reveal className="border-t border-ink py-6">
-                <p className="label text-mid">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-xl font-bold tracking-[-0.03em]">{it.title}</h3>
-                <p className="mt-2 leading-[1.7] text-muted">{it.description}</p>
-              </li>
-            ))}
-          </ul>
-          {related.length > 0 && (
-            <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6 md:flex-row md:items-baseline md:gap-8">
-              <p className="shrink-0 text-sm font-semibold text-muted">
-                관련 사례{related.some((r) => !r.verified) && isPreviewMode ? " (공종 예시)" : ""}
-              </p>
-              <ul className="flex flex-wrap gap-x-8 gap-y-2">
-                {related.map((r) => (
-                  <li key={r.id}>
-                    <Link href={`/projects#${r.id}`} className="group inline-flex items-center gap-1.5 font-semibold hover:text-primary">
-                      {r.discipline}
-                      <Icon name="arrowRight" className="size-4 text-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      </section>
+      <Scope customer={c} />
+      {slug === "property" ? (isPreviewMode && <Comparison />) : <SiteReview industrial={slug === "industrial"} />}
+      {slug === "industrial" && <Resources slug={slug} />}
+      <Process slug={slug} />
+      {slug === "business" && <Resources slug={slug} />}
 
       {/* 고객별 결정 정보 (견적 산정·인허가·안전 협의) */}
       {p.extra?.map((ex, idx) => (
@@ -96,28 +72,70 @@ export function CustomerServicePage({ slug }: { slug: CustomerSlug }) {
         </section>
       ))}
 
-      {/* 맡기기 전에 묻는 질문 — 펼쳐진 Q&A */}
-      <section className={`py-20 md:py-24 ${(p.extra?.length ?? 0) % 2 === 0 ? "bg-surface" : ""}`} aria-labelledby={`${c.slug}-qa-title`}>
+      {slug === "property" && (
+        <section className="container-site grid gap-10 py-16 md:grid-cols-2 md:py-24">
+          <div>
+            <SectionHeading eyebrow="견적서 예시" title="견적에서 확인할 항목" />
+            <dl className="mt-8 border-t border-ink">
+              {[["철거 시공비", "철거할 구간과 남길 부분"], ["장비 투입비", "장비 종류와 사용 기간"], ["운반·처리비", "폐기물 예상량과 반출 횟수"], ["행정 절차 비용", "필요한 경우에만 안내"], ["현장 정리", "인계 시 마감 범위"]].map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-4 border-b border-line py-4">
+                  <dt className="font-bold">{label}</dt>
+                  <dd className="text-right text-muted">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="bg-primary-ink p-8 text-white md:p-12">
+            <p className="eyebrow text-sky">행정 절차 지원</p>
+            <h2 className="mt-5 text-heading-sm font-bold">신고와 허가 준비도 함께합니다</h2>
+            <p className="mt-5 leading-7 text-white/80">건물 규모와 철거 범위를 확인해 필요한 절차를 안내합니다. 해체계획서 작성이 필요한 경우 전문가를 연결하고 신청 업무를 지원합니다.</p>
+            <p className="mt-6 border-t border-white/25 pt-5">상담 전 건물 주소와 철거할 부분을 확인해 주세요.</p>
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section id="related" className="container-site pb-16 pt-12 md:pb-24">
+          <SectionHeading eyebrow={c.name} title={related.some(r => !r.verified) ? "관련 공종 예시" : "관련 시공사례"} />
+          <ul className="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {related.slice(0, 3).map(r => (
+              <li key={r.id}>
+                <Link href={`/projects#${r.id}`} className="group block">
+                  <SiteImage image={r.teaser ?? r.cover} sizes="(min-width:768px) 33vw,100vw" aspectClassName="aspect-[3/2]" imgClassName="transition-transform duration-500 group-hover:scale-105" />
+                  <span className="mt-4 flex items-center justify-between gap-3 text-lg font-bold">{r.discipline}<Icon name="arrowRight" className="size-5" /></span>
+                  {!r.verified && <span className="mt-2 block text-sm text-muted">공종 설명용 이미지 · 실제 시공 사례 아님</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="bg-surface py-20 md:py-24" aria-labelledby={`${c.slug}-qa-title`}>
         <div className="container-site">
           <p className="eyebrow text-mid">맡기기 전에</p>
           <h2 id={`${c.slug}-qa-title`} className="mt-6 text-heading-sm font-bold md:text-[2.25rem]">
-            {c.name} 고객이 가장 먼저 묻는 것
+            자주 묻는 질문
           </h2>
-          <dl className="mt-10 grid gap-x-12 md:grid-cols-2">
+          <div className="mt-10 divide-y divide-line border-y border-primary/40">
             {p.faq.map((f, i) => (
-              <div key={f.question} data-reveal className="border-t border-ink py-6">
-                <dt className="flex items-baseline gap-3 text-lg font-bold tracking-[-0.02em]">
-                  <span className="label text-mid">Q{i + 1}</span>
+              <details key={f.question} name={slug + "-faq"} className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-3 py-5 font-bold tracking-[-0.02em] transition-colors hover:text-primary group-open:text-primary md:gap-5 md:py-6 md:text-lg [&::-webkit-details-marker]:hidden">
+                  <span className="label w-7 shrink-0 text-mid">Q{i + 1}</span>
                   {f.question}
-                </dt>
-                <dd className="mt-2.5 pl-8 leading-[1.75] text-muted">{f.answer}</dd>
-              </div>
+                  <span aria-hidden="true" className="relative ml-auto size-5 shrink-0 text-primary">
+                    <span className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-current" />
+                    <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-current transition-transform group-open:scale-y-0 motion-reduce:transition-none" />
+                  </span>
+                </summary>
+                <p className="max-w-4xl pb-6 pl-10 leading-[1.8] text-muted md:pl-12">{f.answer}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
-      <CtaBand id={`${c.slug}-contact`} title={p.ctaTitle} quoteHref={quoteHref} />
-    </>
+      <CtaBand id={`${c.slug}-contact`} title={p.ctaTitle} description={p.ctaDescription} quoteHref={quoteHref} />
+    </div>
   );
 }

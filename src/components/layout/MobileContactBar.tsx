@@ -28,11 +28,11 @@ export function MobileContactBar() {
           {channels.map((c) => {
             const quote = c.key === "quote";
             const cls = `flex h-full items-center justify-center gap-2 text-[0.9375rem] font-semibold transition-colors duration-200 ${
-              quote ? "bg-primary text-white active:bg-primary-deep" : "text-ink active:bg-surface"
+              quote ? "bg-white text-primary hover:bg-tint active:bg-primary/15" : "text-ink hover:bg-tint active:bg-primary/15"
             }`;
             const inner = (
               <>
-                <Icon name={c.icon} className={`size-[1.125rem] ${quote ? "text-white" : "text-mid"}`} />
+                <Icon name={c.icon} className={`size-[1.125rem] ${quote ? "text-current" : "text-mid"}`} />
                 {short[c.key] ?? c.label}
               </>
             );

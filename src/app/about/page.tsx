@@ -29,8 +29,8 @@ export default function AboutPage() {
       {/* ABOUT-01 */}
       <PageHero
         eyebrow="회사소개"
-        title={"말보다 현장으로\n증명해 왔습니다"}
-        lead={`${company.experience} 철거 현장 경험. 건설사 협력 현장에서 쌓은 실력으로 이제 고객과 직접 일합니다.`}
+        title={"현장에서 쌓은 경험,\n기술로 이어온 신뢰."}
+        lead={`${company.experience} 철거 현장에서 쌓은 경험을 바탕으로 건축물과 구조물, 산업시설을 해체하는 종합 철거 전문기업입니다.`}
         image={images.aboutHero}
       />
 
@@ -102,7 +102,7 @@ export default function AboutPage() {
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-              <SectionHeading eyebrow="연혁" title="걸어온 길" />
+              <SectionHeading eyebrow="연혁" title="주요 연혁" />
             </div>
           </div>
           <ol className="border-t border-ink lg:col-span-8">

@@ -1,0 +1,198 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>현경건설 · 브랜드 색상 비교</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#dfe2e6;color:#1a1f26;font:14px Pretendard,"Malgun Gothic",sans-serif}
+header{padding:12px 2vw;background:#fff;border-bottom:1px solid #cfd4da}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:15px;margin:0;letter-spacing:-.03em}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #d3d8de;border-radius:4px;padding:8px 12px;font-weight:600;display:flex;align-items:center;gap:8px}
+button[aria-pressed=true]{background:#1a1f26;color:#fff;border-color:#1a1f26}
+i{display:flex}
+i span{width:16px;height:16px;border:1px solid #0002}
+.info{margin-top:8px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:#4d5663;font-size:13px}
+.info b{color:#1a1f26}
+.chips{font:12px monospace}
+.chips span{display:inline-flex;align-items:center;gap:4px;margin-right:10px}
+.chips em{width:12px;height:12px;display:inline-block;border:1px solid #0002}
+label{display:flex;gap:5px;align-items:center;cursor:pointer}
+main{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{background:#fff;border:0;width:100%;height:100%}
+main.mobile{padding:10px 0}
+.mobile iframe{max-width:390px;box-shadow:0 3px 20px #1112}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{color:white;border:none;font:600 12px system-ui;padding:8px 11px}
+.chips button[aria-current=page]{outline:2px solid #536479;outline-offset:1px}
+.chips button:hover{filter:brightness(1.15)}
+.info{gap:10px;justify-content:space-between}
+#desc{font-size:12px}
+@media(max-width:850px){header{padding:8px}.info{gap:6px}h1,#desc{display:none}nav{width:100%;overflow:auto;flex-wrap:nowrap}button{white-space:nowrap;font-size:12px}i span{width:10px;height:12px}.chips{display:grid;grid-template-columns:1fr 1fr}.chips button{font-size:11px;padding:6px}select{padding:5px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>현경건설 · 브랜드 색상 비교</h1>
+    <nav id="themes" aria-label="팔레트"></nav>
+    <select id="pages" aria-label="페이지"></select>
+  </div>
+  <div class="info">
+    <span id="desc"></span>
+    <span class="chips" id="chips"></span>
+    <label><input type="checkbox" id="mobile">모바일</label>
+  </div>
+</header>
+<main><iframe id="preview" title="미리보기"></iframe></main>
+<script>
+const themes = [
+  { id:"orange", name:"A · 딥 네이비 × 세이프티 오렌지", rec:false,
+    desc:"기존 A안 · 모든 분야에 딥 네이비와 오렌지를 공통 적용합니다.",
+    c:{ primary:"#0F2C4F", soft:"#17406E", deep:"#0B2240", ink:"#071629", mid:"#2F5584",
+        tint:"#EEF1F5", surface:"#F4F5F7", surfaceStrong:"#E6E9ED",
+        accent:"#FF6A13", accentHover:"#FF8236", btnText:"#071629", accentText:"#C2410C", accentDark:"#FF8B47", accentSoft:"#FFEFE5" } },
+  { id:"blue", name:"B · 블루 × 실버",
+    desc:"로고와 견적문의는 블루로 통일하고, 분야별로 블루·청록·흑연색을 씁니다.",
+    services:["#154D9A","#176B70","#384B60"],
+    c:{ primary:"#154D9A", soft:"#245FAC", deep:"#103D7B", ink:"#192738", mid:"#315A82",
+        tint:"#E9EFF6", surface:"#F4F6F8", surfaceStrong:"#D9E1E9",
+        accent:"#9DC4E7", accentHover:"#103D7B", btnText:"#FFFFFF", accentText:"#194E8B", accentDark:"#B7D8F6", accentSoft:"#EDF4FB" } },
+  { id:"stone", name:"C · 잉크 블루 × 티타늄",
+    desc:"따뜻한 회백색 바탕에 잉크 블루를 쓰고, 금속빛 포인트는 로고와 가는 선에만 남깁니다.",
+    services:["#254A61","#526B5C","#705F4F"],
+    c:{ primary:"#254A61", soft:"#365F77", deep:"#17384B", ink:"#202C33", mid:"#395568",
+        tint:"#EDEBE6", surface:"#F7F6F2", surfaceStrong:"#E4E2DB",
+        accent:"#B5A38A", accentHover:"#17384B", btnText:"#FFFFFF", accentText:"#685945", accentDark:"#E0D6C5", accentSoft:"#F4F0EA" } },
+];
+const routes = { "/":"메인","/services":"사업분야","/services/business":"건설사·기업","/services/property":"건물주·개인",
+  "/services/industrial":"공장·산업시설","/about":"회사소개","/projects":"시공사례","/equipment":"기술·장비","/contact":"견적문의" };
+const $ = id => document.getElementById(id);
+const frame = $("preview"), pages = $("pages");
+const q = new URLSearchParams(location.search);
+let index = Math.max(0, themes.findIndex(t => t.id === (q.get("t") || "blue")));
+for (const [u,n] of Object.entries(routes)) pages.add(new Option(n,u));
+pages.value = Object.hasOwn(routes, q.get("p")) ? q.get("p") : "/";
+$("mobile").checked = q.get("mobile") === "1";
+$("mobile").onchange = apply;
+
+function identity(t) {
+  const c = t.c;
+  const sections = ["business","property","industrial"].map((slug,i)=>{
+    const color=t.services[i];
+    return `html [data-service="${slug}"] {
+      --color-primary:${color}; --color-mid:${color}; --color-accent:${color};
+      --color-primary-soft:color-mix(in srgb,${color} 90%,black);
+      --color-primary-deep:color-mix(in srgb,${color} 74%,black);
+      --color-primary-ink:color-mix(in srgb,${color} 48%,${c.ink});
+      --color-sky:color-mix(in srgb,${color} 26%,white);
+      --color-surface:color-mix(in srgb,${color} 5%,white);
+      --color-tint:color-mix(in srgb,${color} 9%,white);
+      --color-surface-strong:color-mix(in srgb,${color} 12%,white);
+    }`;
+  }).join("");
+  return `html:root {
+    --color-primary:${c.primary}; --color-primary-soft:${c.soft}; --color-primary-deep:${c.deep};
+    --color-primary-ink:${c.ink}; --color-mid:${c.mid}; --color-sky:${c.accentDark};
+    --color-accent:${c.accent}; --color-accent-strong:${c.deep}; --color-accent-ink:${c.accentText};
+    --color-accent-soft:${c.accentSoft}; --color-surface:${c.surface};
+    --color-surface-strong:${c.surfaceStrong}; --color-tint:${c.tint};
+  }
+  ${sections}
+  a[href^="/contact"]:is(.bg-primary,.bg-white),form button[type=submit].bg-primary {
+    background:${c.primary}; color:white;
+  }
+  a[href^="/contact"]:is(.bg-primary,.bg-white):hover,form button[type=submit].bg-primary:hover{background:${c.deep}}
+  a[href^="/contact"] svg {color:inherit}
+  [role=tab][aria-selected=true] .bg-accent {background:var(--color-sky)}
+  .service-detail > section:first-child {background:linear-gradient(white 66%,var(--color-tint) 66%)}
+  .service-detail > section:first-child .eyebrow {border-bottom:2px solid currentColor;padding-bottom:8px}
+  [data-service] .bg-primary-ink .eyebrow::before {background:var(--color-sky)}
+  li[data-service] a.group > div:first-child {border-bottom:5px solid var(--color-primary)}
+  li[data-service] a.group:hover {color:var(--color-primary)}
+  .eyebrow::before{height:3px}
+  section[aria-labelledby="home-answers-title"]{background:var(--color-surface);color:var(--color-ink)}
+  section[aria-labelledby="home-answers-title"] :is(.text-sky,a){color:var(--color-primary)}
+  section[aria-labelledby="home-answers-title"] [class*="text-white/"]{color:var(--color-muted)}
+  section[aria-labelledby="home-answers-title"] :is(li,.border-line-dark){border-color:var(--color-line)}
+  section:has(h1) > [class*="bg-gradient-to-r"] {
+    background:linear-gradient(90deg,${c.ink}e0,${c.ink}85 46%,transparent 95%);
+  }
+  footer{border-top:3px solid ${c.accent}}`;
+}
+
+function css(){ if(themes[index].services) return identity(themes[index]);
+  const c = themes[index].c;
+  const scope = `html:root, html [data-service], html [data-service="business"], html [data-service="property"], html [data-service="industrial"]`;
+  return `
+  ${scope}{
+    --color-primary:${c.primary};--color-primary-soft:${c.soft};--color-primary-deep:${c.deep};--color-primary-ink:${c.ink};
+    --color-mid:${c.accentText};          /* 번호·라벨·핵심 숫자 → 포인트 색 */
+    --color-sky:${c.accentDark};          /* 어두운 면 위 라벨·질문 → 밝은 포인트 색 */
+    --color-tint:${c.tint};--color-surface:${c.surface};--color-surface-strong:${c.surfaceStrong};
+    --color-accent:${c.accent};--color-accent-strong:${c.accentHover};--color-accent-ink:${c.accentText};--color-accent-soft:${c.accentSoft};
+  }
+  /* 1) 견적문의 = 포인트 색 면 버튼 */
+  a[href^="/contact"]:is(.bg-primary,.bg-white),
+  form button[type="submit"].bg-primary{
+    background:${c.accent}!important;color:${c.btnText}!important;border-color:transparent!important;
+  }
+  a[href^="/contact"]:is(.bg-primary,.bg-white):hover,
+  form button[type="submit"].bg-primary:hover{background:${c.accentHover}!important}
+  a[href^="/contact"]:is(.bg-primary,.bg-white) svg{color:inherit!important}
+  /* 2) 핵심 숫자 */
+  dd.text-primary{color:${c.accentText}!important}
+  .bg-primary-ink dd.text-primary,.bg-primary-ink .text-primary{color:${c.accentDark}!important}
+  /* 3) 섹션 라벨 선을 굵고 분명하게 */
+  .eyebrow::before{height:3px!important;width:1.75rem!important;background-color:${c.accent}!important}
+  /* 4) 보조 링크는 블루 유지 + 포인트 밑줄 */
+  a.underline{text-decoration-color:${c.accent}!important;text-decoration-thickness:2px}
+  /* 5) 푸터 상단 포인트 띠 */
+  footer{border-top:4px solid ${c.accent}}
+  `;
+}
+function apply(){
+  const doc = frame.contentDocument;
+  if (doc?.head){
+    let s = doc.getElementById("hk-palette");
+    if(!s){ s = doc.createElement("style"); s.id = "hk-palette"; doc.head.append(s); }
+    s.textContent = css();
+  }
+  frame.parentElement.classList.toggle("mobile", $("mobile").checked);
+  [...$("themes").children].forEach((b,i)=>b.setAttribute("aria-pressed", i===index));
+  const t = themes[index];
+  $("desc").textContent=t.desc;
+  const links=[["메인", "/",t.c.primary],["건설사·기업","/services/business"],["건물주·개인","/services/property"],["공장·산업시설","/services/industrial"]];
+  $("chips").replaceChildren(...links.map(([name,url,main],i)=>{
+    const b=document.createElement("button");
+    const color=main || t.services?.[i-1] || t.c.primary;
+    b.style.background=color;
+    b.textContent=name+"  "+color;
+    b.setAttribute("aria-current",pages.value===url?"page":"false");
+    b.onclick=()=>{pages.value=url;pages.onchange()};
+    return b;
+  }));
+  history.replaceState(null,"","?"+new URLSearchParams({t:t.id,p:pages.value,mobile:Number($("mobile").checked)}));
+}
+themes.forEach((t,i)=>{
+  const b = document.createElement("button");
+  b.innerHTML = "<i>"+[t.c.ink,t.c.primary,t.c.accent].map(v=>`<span style="background:${v}"></span>`).join("")+"</i>"+t.name+(t.rec?" ★":"");
+  b.onclick = ()=>{ index=i; apply(); };
+  $("themes").append(b);
+});
+pages.onchange = ()=>{ frame.src = pages.value; };
+frame.onload = ()=>{
+  apply();
+  const doc = frame.contentDocument; if(!doc) return;
+  new MutationObserver(()=>{ const p = doc.location?.pathname; if(Object.hasOwn(routes,p) && pages.value!==p){ pages.value=p; apply(); } })
+    .observe(doc.body,{subtree:true,childList:true});
+};
+frame.src = pages.value;
+apply();
+</script>
+</body>
+</html>

@@ -9,28 +9,28 @@ import { isPreviewMode, visibleOnly } from "@/lib/site-mode";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "시공실적",
+  title: "시공사례",
   description: `중·고층 건축물 철거, 철골·산업시설 해체, 구조물 부분 해체, 노후 건축물·내부 철거까지. ${company.name}이 다양한 규모와 조건의 현장을 수행하는 방식을 대표 시공 유형으로 소개합니다.`,
   path: "/projects",
 });
 
 /**
- * PG-007 시공실적 — 게시판이 아닌 정적 기업 포트폴리오
+ * PG-007 시공사례 — 게시판이 아닌 정적 기업 포트폴리오
  * 대표 시공 유형을 "장(chapter)"으로 구성하고, 장마다 다른 편집 레이아웃을 쓴다.
  * 데이터: src/data/portfolio.ts (사례 추가·누적을 전제로 하지 않음)
  */
 export default function ProjectsPage() {
   const cases = visibleOnly(portfolio);
   const hasExamples = cases.some((c) => !c.verified);
-  const title = "규모도 조건도 다른 현장,\n경험으로 해결합니다";
+  const title = "현경건설의 기술이 담긴\n시공 현장";
 
   return (
     <>
       {/* PRJ-01 */}
       <PageHero
-        eyebrow="시공실적"
+        eyebrow="시공사례"
         title={title}
-        lead="공사 이름보다, 무엇이 어려웠고 어떻게 풀었는지로 보여드립니다."
+        lead="건축물과 산업시설의 특성에 따른 해체 공법과 작업 범위를 소개합니다."
         image={images.portfolioHero}
       />
 

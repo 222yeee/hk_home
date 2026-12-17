@@ -9,7 +9,7 @@ export const technologies: Technology[] = [
   {
     id: "structure",
     name: "건축물·구조물 해체",
-    summary: "주변이 가까운 여러 층 건물도, 구조를 확인하며 상부층부터 순서대로 낮춥니다.",
+    summary: "건물의 구조와 주변 도로, 인접 건물의 위치를 고려해 해체 순서를 정합니다.",
     points: ["구조·주변 여건에 맞춘 해체 순서 계획", "굴삭기 압쇄·브레이커를 활용한 기계식 해체", "살수·분진망으로 비산 관리, 잔재 분리 선별"],
     image: images.structureDetail,
     previewImage: images.structurePreview,
@@ -18,7 +18,7 @@ export const technologies: Technology[] = [
   {
     id: "steel",
     name: "철골·산업시설 해체",
-    summary: "높고 무거운 철골은 장비로 절단해, 사람이 오르지 않고 해체합니다.",
+    summary: "대형 철골의 높이와 하중을 고려해 장비를 선정하고 고소 작업을 줄입니다.",
     points: ["하중 흐름을 고려한 단계별 해체", "장비 절단으로 고소 작업 최소화", "고철·폐기물 분류 반출과 부지 정리"],
     image: images.steelDetail,
     previewImage: images.steelPreview,
@@ -26,12 +26,20 @@ export const technologies: Technology[] = [
   },
   {
     id: "cutting",
-    name: "절단 해체",
-    summary: "남겨야 할 구조와 맞닿은 곳은 먼저 잘라 경계를 나눈 뒤 들어냅니다.",
+    name: "정밀 절단·부분 해체",
+    summary: "콘크리트 커팅과 와이어쏘로 기존 구조물과 맞닿은 구간을 정밀하게 절단합니다.",
     points: ["인접 구조를 남기는 부분 해체·개구부 신설", "두꺼운 기초·대형 단면의 블록 절단", "타격식 해체 대비 진동·소음 저감"],
     image: images.cuttingDetail,
     previewImage: images.cuttingPreview,
     relatedCase: "partial-demolition",
+  },
+  {
+    id: "restricted",
+    name: "특수 환경 철거",
+    summary: "좁은 부지나 가동 중인 시설에서는 작업 구역과 장비 이동 경로를 먼저 검토합니다.",
+    points: ["진입로 폭에 따른 소형 장비 선정", "인접 구조물과 설비 보호", "작업 시간과 반출 동선 협의"],
+    image: images.heroIndustrial,
+    previewImage: images.hubIndustrial,
   },
 ];
 
