@@ -37,6 +37,7 @@ interface Props {
  * 모든 이미지 영역의 공통 컴포넌트.
  * 비율 고정 + object-cover로 실제 사진 교체 시 레이아웃이 바뀌지 않는다.
  * 실제 사진(real)이 아니면 작은 배지로 예시임을 표시한다.
+ * 모서리는 직각, 모든 사진은 img-grade로 같은 톤을 유지한다.
  */
 export function SiteImage({
   image,
@@ -58,7 +59,9 @@ export function SiteImage({
   }[badgePosition];
 
   return (
-    <div className={`relative overflow-hidden bg-surface-strong ${fill ? "h-full w-full" : (aspectClassName ?? ratioClass[image.ratio])} ${className}`}>
+    <div
+      className={`img-grade relative overflow-hidden bg-surface-strong ${fill ? "h-full w-full" : (aspectClassName ?? ratioClass[image.ratio])} ${className}`}
+    >
       <Image
         src={image.src}
         alt={image.alt}
@@ -70,7 +73,7 @@ export function SiteImage({
       />
       {label && !hideBadge && (
         <span
-          className={`pointer-events-none absolute ${pos} bg-primary-deep/55 px-1.5 py-0.5 text-[0.625rem] font-medium tracking-wide text-white/85 backdrop-blur-sm`}
+          className={`pointer-events-none absolute z-10 ${pos} bg-primary-ink/65 px-1.5 py-0.5 text-[0.625rem] font-medium tracking-wide text-white/90`}
         >
           {label}
         </span>

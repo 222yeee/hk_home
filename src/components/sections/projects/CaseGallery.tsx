@@ -28,7 +28,7 @@ export function CaseGallery({ c, index }: { c: PortfolioCase; index: number }) {
   const [second, third] = c.gallery;
 
   return (
-    <article id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-32 py-20 md:py-32">
+    <article id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-32 py-16 md:py-24">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7" data-reveal>
@@ -39,28 +39,24 @@ export function CaseGallery({ c, index }: { c: PortfolioCase; index: number }) {
               <CaseHeader c={c} index={index} />
             </div>
             <p className="mt-6 leading-relaxed text-muted md:text-[1.0625rem]">{c.summary}</p>
-            <div className="mt-8">
-              <p className="eyebrow text-subtle">CHALLENGE</p>
-              <p className="mt-3 font-semibold leading-relaxed">{c.challenge}</p>
-            </div>
           </div>
         </div>
 
         <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-12 md:gap-8 lg:gap-12">
           {second && (
-            <div className="md:col-span-4 md:mt-16" data-reveal>
-              <Thumb onOpen={() => setOpen(1)} image={second} sizes="(min-width: 768px) 33vw, 100vw" aspect="aspect-[4/3] md:aspect-[4/5]" />
+            <div className="md:col-span-4" data-reveal>
+              <Thumb onOpen={() => setOpen(1)} image={second} sizes="(min-width: 768px) 33vw, 100vw" aspect="aspect-[4/3]" />
             </div>
           )}
           {third && (
             <div className="md:col-span-4" data-reveal>
-              <Thumb onOpen={() => setOpen(2)} image={third} sizes="(min-width: 768px) 33vw, 100vw" aspect="aspect-[4/3] md:aspect-[4/5]" />
+              <Thumb onOpen={() => setOpen(2)} image={third} sizes="(min-width: 768px) 33vw, 100vw" aspect="aspect-[4/3]" />
             </div>
           )}
           <ol className="self-end border-b border-line md:col-span-4" data-reveal>
             {c.steps.map((s) => (
               <li key={s.title} className="border-t border-line py-5">
-                <p className="text-xs font-semibold tracking-[0.18em] text-accent">{s.label}</p>
+                <p className="label text-accent-ink">{s.label}</p>
                 <h3 className="mt-1.5 font-bold">{s.title}</h3>
                 <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">{s.description}</p>
               </li>
@@ -68,7 +64,7 @@ export function CaseGallery({ c, index }: { c: PortfolioCase; index: number }) {
           </ol>
         </div>
 
-        <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-16" data-reveal>
+        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16" data-reveal>
           <CaseConditions c={c} className="lg:col-span-5" />
           <div className="space-y-10 lg:col-span-7">
             <CaseOutcome c={c} />

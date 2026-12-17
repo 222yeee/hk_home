@@ -32,6 +32,14 @@ const G = { "primary": "#2B2F36", "primary-deep": "#181A1E", "primary-soft": "#3
 const themes = [
   { id: "current", name: "현재", desc: "현재 사이트 그대로 — 딥 네이비 + 세이지 그린 + 따뜻한 아이보리 바탕.", v: {} },
 
+  /* ---------- 쿨톤 네이비(채도 올림) ---------- */
+  { id: "cool-1", name: "C1. 쿨 네이비 (중간)", desc: "[네이비만 교체] 지금의 회색 기 도는 딥 네이비(#172B3A)를 파란 기가 더 도는 쿨톤 네이비(#183A63)로. 채도를 한 단계 올려 단정하면서도 또렷해짐. 세이지 그린·아이보리 바탕은 그대로.",
+    v: { "primary": "#183A63", "primary-deep": "#0F2744", "primary-soft": "#2C5283", "ink": "#142B49" }, extra: "" },
+  { id: "cool-2", name: "C2. 기업 신뢰형 네이비", desc: "[네이비만 교체] 금융·대기업에서 쓰는 선명한 코발트 계열 네이비(#0F3470). 채도가 가장 높아 '신뢰·안정' 인상이 강함. 세이지 그린·아이보리 바탕은 그대로.",
+    v: { "primary": "#0F3470", "primary-deep": "#0A2350", "primary-soft": "#234C8F", "ink": "#12284A" }, extra: "" },
+  { id: "cool-3", name: "C3. 기업 신뢰형 + 쿨 바탕", desc: "[네이비 + 바탕 교체] C2 네이비에 바탕도 따뜻한 아이보리 대신 푸른 기 도는 밝은 회백색으로. 전체가 차갑고 깔끔한 기업 톤으로 통일됨. 포인트 세이지 그린은 그대로.",
+    v: { "primary": "#0F3470", "primary-deep": "#0A2350", "primary-soft": "#234C8F", "ink": "#12284A", "surface": "#F3F5F8", "surface-strong": "#E5E9EF", "line": "#D8DDE5", "muted": "#566273", "subtle": "#8893A1" }, extra: "" },
+
   /* ---------- 현재 딥 네이비 + 아이보리 유지, 포인트만 교체 ---------- */
   { id: "n-orange", name: "N1. 네이비 + 오렌지", desc: "[현재 바탕 유지] 딥 네이비·아이보리는 그대로, 세이지 그린 자리에 시그널 오렌지. 네이비와 주황은 보색이라 차분한데도 포인트가 또렷함.",
     v: { "accent": "#E8641A", "accent-strong": "#C2510F", "accent-soft": "#FBE5D6" } },
@@ -63,7 +71,9 @@ if (new URLSearchParams(location.search).get("photo")) document.getElementById("
 function css(t) {
   const vars = Object.entries(t.v).map(([k, val]) => `--color-${k}: ${val};`).join("");
   const photo = document.getElementById("photo").checked ? "img{filter:contrast(1.07) saturate(1.06) brightness(1.02)}" : "";
-  return `:root,:host{${vars}}${t.extra || ""}${photo}`;
+  const p = t.v.primary;
+  const logo = p ? `rect[fill="#172B3A"]{fill:${p}}path[fill="#172B3A"]{fill:${p}}` : "";
+  return `:root,:host{${vars}}${logo}${t.extra || ""}${photo}`;
 }
 function apply() {
   try {

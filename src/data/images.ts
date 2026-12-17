@@ -32,6 +32,14 @@ export const images = {
   heroFactory: ai("hero/hero-03-factory", "햇빛이 드는 대형 공장 내부에서 굴삭기 커터로 철골 기둥을 해체하는 장면", "16/9", "70% 50%"),
   heroDusk: ai("hero/hero-04-dusk", "해 질 무렵 정리가 끝난 철거 부지와 정돈된 굴삭기", "16/9", "70% 50%"),
 
+  /* ---------- 브랜드 비주얼 (2026-12 전면 리뉴얼) — 정돈된 현장 관리·안전·마무리 ---------- */
+  brandOrderly: ai("brand/hero-01-orderly", "골조만 남은 콘크리트 건물 옆에서 굴삭기가 해체하고, 폐기물을 한쪽에 모아 둔 정돈된 철거 현장", "16/9", "40% 50%"),
+  brandManagement: ai("brand/hero-02-management", "난간 너머로 넓은 철거 부지를 내려다보며 공정을 확인하는 현장 관리자 두 명의 뒷모습", "16/9", "55% 50%"),
+  brandSteel: ai("brand/hero-03-steel", "크레인으로 지붕 철골을 들어 내리며 해체 중인 대형 철골 건물", "16/9", "70% 50%"),
+  brandCleared: ai("brand/hero-04-cleared", "철거를 마치고 평탄하게 정리된 도심 부지를 내려다본 항공 사진", "21/9", "50% 55%"),
+  brandSafety: ai("brand/safety-briefing", "작업 전 안전모와 안전 조끼를 갖춘 작업자들이 모여 작업 내용을 협의하는 모습", "4/3", "50% 30%"),
+  brandPlanning: ai("brand/planning", "현장 작업대에서 도면에 표시하며 해체 계획을 검토하는 현장 관리자", "4/3", "50% 50%"),
+
   /* ---------- HOME-04 ---------- */
   strengthSiteReview: ai("home/strength-site-review", "비계 위에서 해체 중인 건물을 살피는 현장 관리자의 뒷모습", "4/5", "50% 40%"),
 
@@ -132,9 +140,9 @@ export const ceoPortrait: ImageAsset | null = null;
 export const heroVisual: { video: string | null; slides: { image: ImageAsset; label: string }[] } = {
   video: null,
   slides: [
-    { image: images.heroStructure, label: "건축물 해체" },
+    { image: images.brandOrderly, label: "건축물 해체" },
+    { image: images.brandSteel, label: "산업시설 해체" },
+    { image: images.brandManagement, label: "현장 관리" },
     { image: images.heroSite, label: "대규모 단지 철거" },
-    { image: images.heroFactory, label: "산업시설 해체" },
-    { image: images.heroDusk, label: "정리·반출" },
   ],
 };

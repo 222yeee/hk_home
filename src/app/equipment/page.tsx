@@ -1,12 +1,10 @@
-import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
-import { ServiceArea } from "@/components/sections/home/ServiceArea";
-import { Icon } from "@/components/ui/Icon";
+import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { VerifyNote } from "@/components/ui/VerifyNote";
-import { equipment, equipmentUsageCases, technologies } from "@/data/equipment";
+import { equipment, technologies } from "@/data/equipment";
 import { images } from "@/data/images";
 import { company } from "@/data/site";
 import { isVisible } from "@/lib/site-mode";
@@ -23,9 +21,9 @@ export default function EquipmentPage() {
   return (
     <>
       <PageHero
-        eyebrow="TECHNOLOGY & EQUIPMENT"
-        title={"현장을 읽는 기술,\n직접 운용하는 장비"}
-        lead="철거에 정해진 한 가지 방법은 없습니다. 구조와 규모, 주변 여건에 맞춰 공법을 조합하고 자체 장비로 시공해 규모가 크거나 조건이 까다로운 현장까지 대응합니다."
+        eyebrow="기술·장비"
+        title={"장비가 있어야\n선택지가 넓어집니다"}
+        lead="장비를 직접 운용하기에 수급을 기다리지 않고, 현장 조건에 맞춰 바로 조합해 투입합니다."
         image={images.equipmentHero}
       />
 
@@ -33,32 +31,32 @@ export default function EquipmentPage() {
       <section className="py-20 md:py-28">
         <div className="container-site">
           <SectionHeading
-            eyebrow="TECHNOLOGY"
-            title="철거 공법"
-            description="현장마다 한 가지 공법만 쓰지 않습니다. 대상과 조건에 따라 아래 공법을 조합해 가장 안전한 순서를 정합니다."
+            eyebrow="철거 공법"
+            title="조건이 공법을 정합니다"
           />
-          <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">
+          <div className="mt-12 space-y-14 md:mt-16 md:space-y-20">
             {technologies.map((t, i) => (
-              <article key={t.id} id={t.id} className="grid items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20" data-reveal>
-                <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                  <SiteImage image={t.image} sizes="(min-width: 768px) 50vw, 100vw" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 text-heading-sm font-bold md:text-heading">{t.name}</h3>
-                  <p className="mt-4 text-[1.0625rem] leading-relaxed text-muted">{t.summary}</p>
-                  <ul className="mt-7 space-y-3 border-t border-line pt-6">
-                    {t.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-3">
-                        <Icon name="check" className="mt-0.5 size-5 shrink-0 text-accent" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={t.relatedCase ? `/projects#${t.relatedCase}` : "/projects"} className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
-                    관련 시공 분야 보기
-                    <Icon name="arrowRight" className="size-4" />
-                  </Link>
+              <article key={t.id} id={t.id} data-reveal>
+                <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+                  <div className={`lg:col-span-6 ${i % 2 === 1 ? "lg:order-2 lg:col-start-7" : ""}`}>
+                    <p className="label text-mid">공법 {String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-3 text-[1.625rem] font-bold tracking-[-0.04em] md:text-[2rem]">{t.name}</h3>
+                    <p className="mt-3 leading-[1.75] text-muted">{t.summary}</p>
+                    <ul className="mt-6 border-t border-ink">
+                      {t.points.map((pt, j) => (
+                        <li key={pt} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-3">
+                          <span className="label pt-1 text-mid">{String(j + 1).padStart(2, "0")}</span>
+                          <span className="leading-relaxed">{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ButtonLink href={t.relatedCase ? `/projects#${t.relatedCase}` : "/projects"} variant="text" arrow className="mt-4">
+                      관련 시공 분야 보기
+                    </ButtonLink>
+                  </div>
+                  <div className={`lg:col-span-6 ${i % 2 === 1 ? "lg:order-1 lg:col-start-1 lg:row-start-1" : ""}`}>
+                    <SiteImage image={t.image} sizes="(min-width: 1024px) 600px, 100vw" aspectClassName="aspect-[3/2]" />
+                  </div>
                 </div>
               </article>
             ))}
@@ -66,38 +64,40 @@ export default function EquipmentPage() {
         </div>
       </section>
 
-      {/* EQ-02 장비 목록 */}
+      {/* EQ-02 장비 목록 — 사양표 */}
       <section className="bg-surface py-20 md:py-28">
         <div className="container-site">
           <SectionHeading
-            eyebrow="EQUIPMENT"
-            title="운용 장비"
-            description="현장 규모와 조건에 맞춰 장비를 선정합니다. 장비 사진은 실제 보유 장비 사진으로 교체될 예정입니다."
+            eyebrow="운용 장비"
+            title="직접 운용하는 장비"
           />
-          <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
-            {equipment.map((e) => {
+          <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
+            {equipment.map((e, i) => {
               const showSpec = isVisible(e);
+              const rows: [string, string][] = [
+                ["용도", e.usage],
+                ...(showSpec && e.spec ? ([["규격", e.spec]] as [string, string][]) : []),
+                ...(showSpec && e.ownership ? ([["구분", e.ownership]] as [string, string][]) : []),
+              ];
               return (
-                <li key={e.id} data-reveal>
-                  <SiteImage image={e.image} sizes="(min-width: 1024px) 380px, 50vw" />
-                  <h3 className="mt-5 text-xl font-bold">{e.name}</h3>
-                  <dl className="mt-3 space-y-1.5 text-sm">
-                    <div className="flex gap-3">
-                      <dt className="w-10 shrink-0 text-subtle">용도</dt>
-                      <dd className="text-muted">{e.usage}</dd>
-                    </div>
-                    {showSpec && e.spec && (
-                      <div className="flex gap-3">
-                        <dt className="w-10 shrink-0 text-subtle">규격</dt>
-                        <dd className="text-muted">{e.spec}</dd>
+                <li key={e.id} data-reveal className="group">
+                  <SiteImage
+                    image={e.image}
+                    sizes="(min-width: 1024px) 400px, 50vw"
+                    aspectClassName="aspect-[3/2]"
+                    imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="mt-5 flex items-baseline gap-3">
+                    <span className="label text-mid">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="text-xl font-bold tracking-[-0.03em]">{e.name}</h3>
+                  </div>
+                  <dl className="mt-4 border-t border-ink text-sm">
+                    {rows.map(([k, v]) => (
+                      <div key={k} className="grid grid-cols-[3.5rem_1fr] gap-3 border-b border-line py-3">
+                        <dt className="pt-0.5 font-semibold text-subtle">{k}</dt>
+                        <dd className="leading-relaxed text-ink/80">{v}</dd>
                       </div>
-                    )}
-                    {showSpec && e.ownership && (
-                      <div className="flex gap-3">
-                        <dt className="w-10 shrink-0 text-subtle">구분</dt>
-                        <dd className="text-muted">{e.ownership}</dd>
-                      </div>
-                    )}
+                    ))}
                   </dl>
                   <VerifyNote item={e} className="mt-3" />
                 </li>
@@ -106,29 +106,6 @@ export default function EquipmentPage() {
           </ul>
         </div>
       </section>
-
-      {/* EQ-03 현장별 장비 활용 */}
-      <section className="bg-primary py-20 text-white md:py-28">
-        <div className="container-site grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <SectionHeading
-            tone="light"
-            eyebrow="IN THE FIELD"
-            title={"현장 조건에 따라\n장비를 조합합니다"}
-            description="같은 철거라도 현장 조건에 따라 필요한 장비와 순서가 달라집니다. 대표적인 적용 방식입니다."
-          />
-          <dl className="grid gap-px bg-line-dark sm:grid-cols-2">
-            {equipmentUsageCases.map((u) => (
-              <div key={u.title} data-reveal className="bg-primary p-0 py-6 sm:p-8">
-                <dt className="text-lg font-bold">{u.title}</dt>
-                <dd className="mt-3 leading-relaxed text-white/65">{u.description}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* EQ-04 */}
-      <ServiceArea className="border-t-0" />
 
       {/* EQ-05 */}
       <CtaBand id="equipment-contact" title={"우리 현장에 맞는 공법,\n함께 검토해 드립니다"} />

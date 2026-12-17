@@ -57,39 +57,24 @@ export interface CustomerType {
   /** HOME-03 선택 시 변경되는 콘텐츠 */
   select: {
     headline: string;
-    description: string;
+    /** 이 고객 유형에 맞춰 인력·장비를 어떻게 구성하는가 (한 문장) */
+    team: string;
+    /** 이런 현장을 맡습니다 — 짧은 현장 유형 목록 */
     services: string[];
-    trustPoints: string[];
     ctaLabel: string;
   };
   /** 상세 페이지 (PG-004~006) */
   page: {
-    eyebrow: string;
     title: string;
     lead: string;
     heroImage: ImageAsset;
     metaDescription: string;
-    concerns: string[];
     scope: { heading: string; items: TitledText[] };
-    expertise: { heading: string; description: string; items: TitledText[]; image: ImageAsset };
     /** PROP-03 견적 산정 요소 등 고객별 추가 섹션 */
     extra?: { id: string; heading: string; description: string; items: TitledText[]; note?: string }[];
-    procedure: { heading: string; description: string; items: string[] };
     faq: Faq[];
     ctaTitle: string;
   };
-}
-
-export interface ProcessStep {
-  title: string;
-  description: string;
-  /** 현장 조건에 따라 생략되는 단계 */
-  conditional?: boolean;
-}
-
-export interface Strength extends Verifiable {
-  title: string;
-  description: string;
 }
 
 /**
@@ -126,15 +111,18 @@ export interface PortfolioCase extends Verifiable {
   title: string;
   summary: string;
   customers: CustomerSlug[];
+  /** 핵심 과제 — 이 현장이 어려웠던 이유 한 문장 (정성적, 수치 창작 금지) */
+  difficulty: string;
   /** 현장 조건 (정성적 설명만 — 수치·발주처·주소 창작 금지) */
   conditions: TitledText[];
-  challenge: string;
   steps: PortfolioStep[];
   outcome: string;
   techniques: string[];
   equipment: string[];
   /** 실제 사례로 교체 시 입력. null이면 표시하지 않는다 */
   record: {
+    /** 공사 규모 — 확인된 자료만 (연면적·층수 등). 미확인이면 null */
+    scale: string | null;
     performer: string | null;
     participation: string | null;
     region: string | null;

@@ -26,7 +26,7 @@ export function ChapterNav({ chapters }: { chapters: { id: string; label: string
   const current = idx >= 0 ? chapters[idx] : null;
 
   return (
-    <nav aria-label="시공 유형 바로가기" className="sticky top-[4.5rem] z-40 border-b border-line bg-white/92 backdrop-blur-md">
+    <nav aria-label="시공 유형 바로가기" className="sticky top-[var(--header-h)] z-40 border-b border-line bg-white">
       <div className="container-site">
         {/* 데스크톱 */}
         <ol className="hidden h-14 items-stretch lg:flex">
@@ -39,9 +39,9 @@ export function ChapterNav({ chapters }: { chapters: { id: string; label: string
                   aria-current={on ? "true" : undefined}
                   className={`relative flex h-full items-center gap-2.5 text-sm transition-colors duration-200 ${on ? "font-semibold text-ink" : "text-subtle hover:text-ink"}`}
                 >
-                  <span className={`tabular-nums ${on ? "text-accent" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`label ${on ? "text-mid" : ""}`}>{String(i + 1).padStart(2, "0")}</span>
                   <span className="truncate">{c.label}</span>
-                  <span className={`absolute inset-x-0 bottom-0 h-0.5 transition-colors duration-300 ${on ? "bg-primary" : "bg-transparent"}`} aria-hidden />
+                  <span className={`absolute inset-x-0 bottom-0 h-[2px] transition-colors duration-300 ${on ? "bg-accent" : "bg-transparent"}`} aria-hidden />
                 </a>
               </li>
             );
@@ -50,7 +50,7 @@ export function ChapterNav({ chapters }: { chapters: { id: string; label: string
         {/* 모바일 */}
         <div className="flex h-12 items-center justify-between gap-4 text-sm lg:hidden">
           <a href={current ? `#${current.id}` : `#${chapters[0]?.id}`} className="min-w-0 truncate font-semibold">
-            <span className="mr-2 tabular-nums text-accent">
+            <span className="mr-2 tabular-nums text-mid">
               {String(Math.max(idx, 0) + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
             </span>
             {(current ?? chapters[0])?.label}

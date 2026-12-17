@@ -1,63 +1,79 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { portfolio } from "@/data/portfolio";
 import { isPreviewMode, visibleOnly } from "@/lib/site-mode";
-import { PortfolioPreview } from "./PortfolioPreview";
+import type { PortfolioCase } from "@/types/content";
 
 /**
- * HOME-05 시공 역량 포트폴리오 미리보기
- * 최근 게시물이 아닌 "대표 시공 유형"을 보여 주고 시공실적 페이지 → 견적문의로 연결한다.
+ * HOME-05 대표 시공 사례 — 최신 게시물이 아닌 "대표 시공 유형" 인덱스.
+ * 왼쪽에 대표 사례 1건(조금 크게), 오른쪽에 나머지를 작은 2×2로. 설명은 공종명만.
  * 공개 가능한 사례가 없으면(공개 모드 + 미검증) 섹션을 렌더링하지 않는다.
  */
+function CaseLink({ c, index, lead = false }: { c: PortfolioCase; index: number; lead?: boolean }) {
+  return (
+    <Link href={`/projects#${c.id}`} className="group block">
+      <div className="overflow-hidden">
+        <SiteImage
+          image={c.teaser}
+          sizes={lead ? "(min-width: 1024px) 600px, 100vw" : "(min-width: 1024px) 290px, 50vw"}
+          aspectClassName={lead ? "aspect-[4/3]" : "aspect-[3/2]"}
+          imgClassName="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+        />
+      </div>
+      <p className="mt-4 flex items-baseline gap-3">
+        <span className="label shrink-0 text-mid">{String(index + 1).padStart(2, "0")}</span>
+        <span
+          className={`font-bold tracking-[-0.03em] transition-colors duration-200 group-hover:text-primary ${lead ? "text-xl md:text-[1.375rem]" : "text-[1.0625rem]"}`}
+        >
+          {c.discipline}
+        </span>
+        <Icon name="arrowRight" className="ml-auto size-4 shrink-0 self-center text-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-primary" />
+      </p>
+      {lead && <p className="mt-2 leading-[1.7] text-muted">{c.difficulty}</p>}
+    </Link>
+  );
+}
+
 export function FeaturedPortfolio() {
   const cases = visibleOnly(portfolio);
   if (cases.length === 0) return null;
+  const [lead, ...rest] = cases;
+  const others = rest.slice(0, 4);
   const hasExamples = cases.some((c) => !c.verified);
 
   return (
-    <section className="overflow-hidden bg-surface py-20 md:py-28" aria-labelledby="home-portfolio-title">
+    <section className="bg-white py-20 md:py-28" aria-labelledby="home-portfolio-title">
       <div className="container-site">
-        <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow mb-4 text-accent">PORTFOLIO</p>
-            <h2 id="home-portfolio-title" className="text-heading-sm font-bold md:text-[2.5rem] md:leading-[1.25]">
-              현장의 조건이
-              <br />
-              공법을 결정합니다
+            <p className="eyebrow text-mid">대표 시공 사례</p>
+            <h2 id="home-portfolio-title" className="mt-6 text-heading-sm font-bold md:text-heading">
+              까다로운 조건, 이렇게 풀었습니다
             </h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-muted">
-              시공 건수를 나열하기보다, 규모와 조건이 다른 현장을 어떻게 계획하고 수행하는지 보여드립니다.
-              {hasExamples && isPreviewMode && (
-                <span className="mt-2 block text-sm text-notice">현재 이미지와 사례는 AI로 구성한 공종 예시이며, 실제 사례로 교체 예정입니다.</span>
-              )}
-            </p>
+            {hasExamples && isPreviewMode && (
+              <p className="mt-3 text-sm text-notice">현재 사례는 AI 이미지로 구성한 공종 예시이며 실제 사례로 교체 예정입니다.</p>
+            )}
           </div>
-          <Link href="/projects" className="group inline-flex items-center gap-2 font-semibold text-primary">
-            포트폴리오 전체 보기
-            <Icon name="arrowRight" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-          </Link>
-        </div>
-
-        <div className="mt-12 md:mt-16">
-          <PortfolioPreview
-            showExampleNote={isPreviewMode}
-            items={cases.map((c) => ({
-              id: c.id,
-              discipline: c.discipline,
-              disciplineEn: c.disciplineEn,
-              summary: c.summary,
-              teaser: c.teaser,
-              example: !c.verified,
-            }))}
-          />
-        </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-primary/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-muted">비슷한 조건의 현장이 있으신가요? 도면이나 사진이 없어도 상담할 수 있습니다.</p>
-          <ButtonLink href="/contact" variant="primary" arrow className="self-start sm:self-auto">
-            현장 조건으로 견적문의
+          <ButtonLink href="/projects" variant="text" arrow className="shrink-0 self-start md:self-auto">
+            시공실적 전체 보기
           </ButtonLink>
+        </div>
+
+        <div className="mt-12 grid gap-x-6 gap-y-10 md:mt-14 lg:grid-cols-2">
+          <div data-reveal>
+            <CaseLink c={lead} index={0} lead />
+          </div>
+          {others.length > 0 && (
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-8">
+              {others.map((c, i) => (
+                <li key={c.id} data-reveal>
+                  <CaseLink c={c} index={i + 1} />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </section>

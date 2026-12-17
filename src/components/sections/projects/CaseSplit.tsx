@@ -9,12 +9,12 @@ import { CaseConditions, CaseHeader, CaseMeta, CaseOutcome } from "./CaseParts";
 export function CaseSplit({ c, index }: { c: PortfolioCase; index: number }) {
   const [detail, wide] = c.gallery;
   return (
-    <article id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-32 overflow-x-clip border-t border-line py-20 md:py-32">
+    <article id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-32 overflow-x-clip border-t border-line py-16 md:py-24">
       <div className="container-site">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-36">
-              <SiteImage image={c.cover} sizes="(min-width: 1024px) 480px, 100vw" aspectClassName="aspect-[4/3] sm:aspect-[3/2] lg:aspect-[4/5]" />
+              <SiteImage image={c.cover} sizes="(min-width: 1024px) 480px, 100vw" aspectClassName="aspect-[4/3] sm:aspect-[3/2] lg:aspect-[4/3]" />
             </div>
           </div>
 
@@ -25,11 +25,6 @@ export function CaseSplit({ c, index }: { c: PortfolioCase; index: number }) {
             </div>
 
             <CaseConditions c={c} className="mt-14" />
-
-            <div className="mt-14" data-reveal>
-              <p className="eyebrow text-subtle">CHALLENGE</p>
-              <p className="mt-4 text-lg font-semibold leading-relaxed md:text-xl">{c.challenge}</p>
-            </div>
 
             <ol className="mt-14 space-y-0 border-b border-line" data-reveal>
               {c.steps.map((s) => (
@@ -52,7 +47,7 @@ export function CaseSplit({ c, index }: { c: PortfolioCase; index: number }) {
         </div>
 
         {wide && (
-          <figure className="mt-16 md:mt-24" data-reveal>
+          <figure className="mt-12 md:mt-16" data-reveal>
             <div className="overflow-hidden" data-scroll-zoom>
               <SiteImage image={wide} sizes="(min-width: 1248px) 1200px, 100vw" aspectClassName="aspect-[4/3] sm:aspect-[21/9]" />
             </div>

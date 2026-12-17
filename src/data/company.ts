@@ -1,63 +1,53 @@
-import type { HistoryItem, ProcessStep, Strength, TitledText } from "@/types/content";
+import type { HistoryItem } from "@/types/content";
 import { company } from "./site";
 
-/** HOME-04 핵심 경쟁력 — docs/01 공통 핵심 경쟁력 */
-export const strengths: Strength[] = [
-  {
-    title: "25년 이상 철거 현장 경험",
-    description: "오랜 현장 경험으로 구조와 주변 여건을 먼저 읽고, 현장에 맞는 철거 방법과 순서를 제안합니다.",
-    verified: true,
+/**
+ * 브랜드 메시지 (2026-12 재정립) — "철거 안내"가 아니라 "왜 현경건설인가"를 설득한다.
+ * 최상급·근거 없는 수치 표현 금지. 경쟁력 서술은 2026-12 사용자 제공 내용(현장 경험·인력/장비 구성·
+ * 효율적 운영·투명한 견적·마무리 책임·소개와 재의뢰·협력 현장에서의 평가)에 근거한다.
+ */
+export const brand = {
+  hero: {
+    eyebrow: "종합 철거 전문 건설기업",
+    title: "어렵다는 철거 현장에서\n방법을 찾습니다",
+    lead: `${company.experience} 현장 경험과 직접 운용하는 장비로,\n일정과 비용의 낭비 없이 마지막 정리까지 책임집니다.`,
   },
-  {
-    title: "철거·해체 전문건설업 면허",
-    description: "법인 설립 후 전문건설업 면허를 갖추어 대규모 공사 수행 기반을 강화했습니다.",
-    verified: false,
-    note: "건설업 등록증 확인 후 공식 업종명으로 공개",
+  /** 고객이 맡기기 전에 묻는 네 가지 — 질문과 현경건설의 답 */
+  answers: [
+    {
+      question: "우리 현장처럼 복잡해도 가능한가요?",
+      title: "조건이 까다로울수록 경험이 답을 찾습니다",
+      description: "좁은 부지, 남겨야 할 구조, 가동 중인 시설. 현장을 먼저 읽고 공법과 순서를 짭니다.",
+    },
+    {
+      question: "일정과 비용, 낭비 없이 갈 수 있나요?",
+      title: "필요한 인력과 장비만, 필요한 때에",
+      description: "현장에 맞춰 시공팀과 자체 장비를 꾸려 대기 시간과 인건비 낭비를 줄입니다. 견적은 부풀리지 않습니다.",
+    },
+    {
+      question: "예상 못 한 문제가 생기면요?",
+      title: "현장에서 판단하고, 현장에서 풉니다",
+      description: "도면과 다른 구조 같은 변수에도 공법과 장비를 바로 조정합니다. 비용이 달라지면 작업 전에 먼저 말씀드립니다.",
+    },
+    {
+      question: "마무리까지 믿고 맡겨도 되나요?",
+      title: "정리가 끝나야 철거가 끝납니다",
+      description: "폐기물 처리와 부지 정리까지 직접 마쳐, 다음 공정을 바로 시작할 수 있게 넘겨드립니다.",
+    },
+  ],
+  /** 현장의 평가 — 사용자 제공(2026-12). 실제 추천·재의뢰 사례 확보 시 근거로 보강 */
+  proof: {
+    title: "한 번 맡긴 고객이\n다음 현장도 맡깁니다",
+    description: "건설사 협력 현장에서 먼저 실력을 인정받았고, 그 신뢰가 소개와 재의뢰로 이어지고 있습니다.",
   },
-  {
-    title: "건축물부터 산업시설까지",
-    description: "건축물 전체 철거, 구조물 부분 해체, 공장·철골 구조물 해체, 상가 내부 철거까지 규모와 유형이 다른 현장을 수행합니다.",
-    verified: true,
-  },
-  {
-    title: "까다로운 현장일수록 공법을 조합",
-    description: "협소한 부지, 보존해야 할 인접 구조, 대형 단면과 고소 부재처럼 조건이 까다로운 현장에서는 기계식 해체·절단 해체·단계별 해체를 조합해 대응합니다.",
-    verified: true,
-  },
-  {
-    title: "자체 장비 기반의 안정적인 시공",
-    description: "굴삭기와 절단 장비, 폐기물 운반 차량을 직접 운용해 장비 수급을 기다리지 않고 현장 일정에 맞춰 안정적으로 시공합니다.",
-    verified: true,
-  },
-  {
-    title: "합리적인 견적, 끝까지 책임 시공",
-    description: "현장 실사를 바탕으로 비용 항목을 구분해 견적하고, 필요한 현장에 한해 인허가 전문가 연계·신청 대행부터 폐기물 처리와 현장 정리까지 책임집니다.",
-    verified: true,
-  },
-];
+};
 
-/** HOME-02 히어로 하단 핵심 문구 (수치 창작 금지) */
-export const heroFacts: TitledText[] = [
-  { title: `${company.experience}`, description: "철거 현장에서 쌓아 온 경험" },
-  { title: "종합 철거", description: "건축물·구조물·산업시설·내부 철거" },
-  { title: "자체 장비", description: "굴삭기·절단 장비·운반 차량 직접 운용" },
-];
-
-/** SVC-03 공통 시공 과정 — PG-003 */
-export const processSteps: ProcessStep[] = [
-  { title: "문의", description: "전화·카카오톡·견적문의 양식으로 현장 정보를 알려주세요." },
-  { title: "현장 실사", description: "현장을 직접 확인해 구조, 범위, 접근성을 파악합니다." },
-  { title: "공사 계획·견적", description: "철거 방법과 일정, 행정 절차 비용을 포함한 견적을 드립니다." },
-  { title: "계약", description: "공사 범위와 비용, 일정을 확정합니다." },
-  {
-    title: "인허가 지원",
-    description: "필요한 현장에 한해 해체계획서 전문가 연계 및 신청을 대행합니다.",
-    conditional: true,
-  },
-  { title: "철거 시공", description: "안전 조치를 갖추고 계획에 따라 시공합니다." },
-  { title: "폐기물 처리·마무리", description: "폐기물을 운반·처리하고 현장을 정리합니다." },
-  { title: "완료 절차", description: "필요한 경우 완료 신고 등 후속 절차를 안내합니다.", conditional: true },
-];
+/** 면허 — 건설업 등록증 확인 전에는 미리보기에서만 표시 */
+export const license = {
+  title: "철거·해체 전문건설업 면허",
+  verified: false,
+  note: "건설업 등록증 확인 후 공식 업종명으로 공개",
+};
 
 /** ABOUT-03 연혁 — 사업자등록증 기준 날짜만 verified */
 export const history: HistoryItem[] = [
@@ -95,22 +85,6 @@ export const history: HistoryItem[] = [
   },
 ];
 
-/** ABOUT-05 시공 원칙 */
-export const principles: TitledText[] = [
-  {
-    title: "투명한 견적",
-    description: "현장 실사를 바탕으로 철거 범위와 비용 항목을 구분해 안내합니다. 범위가 달라지면 작업 전에 먼저 협의합니다.",
-  },
-  {
-    title: "안전 우선",
-    description: "작업 구역 통제와 비산·소음 관리 등 현장에 맞는 안전 조치를 갖춘 뒤 시공합니다.",
-  },
-  {
-    title: "책임 있는 마무리",
-    description: "폐기물 처리와 현장 정리까지 끝나야 철거가 끝난 것입니다.",
-  },
-];
-
 /** ABOUT-02 대표 메시지 — 사용자 제공 문안(2026-12 확정) */
 export const ceoMessage = {
   verified: true,
@@ -127,7 +101,7 @@ export const ceoMessage = {
 /** HOME-07 / EQ-04 시공 지역 안내 — CHG-003 검토 상태, 실제 가능 범위 확인 전 */
 export const serviceArea = {
   title: "전국 현장 상담",
-  description: "현장 위치와 규모를 알려주시면 시공 가능 여부와 일정을 확인해 안내드립니다.",
+  description: "위치와 규모를 알려주시면 시공 가능 여부와 일정을 안내드립니다.",
   verified: false,
   note: "실제 시공 가능 범위 확인 후 지도와 함께 공개",
 };

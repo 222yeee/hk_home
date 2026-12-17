@@ -10,7 +10,8 @@ export const company = {
   englishName: "HYUNKYUNG E&C",
   /** 보조 브랜드 — 현재 운영 중인 개인사업자. '구.' 표기 금지 */
   subBrand: "철거특공대",
-  subBrandTagline: "철거특공대의 기술을 잇다",
+  /** 로고 아래 보조 표기 — 철거특공대를 아는 고객이 알아보도록 이름만 표시. 계승·승계 표현 금지 */
+  subBrandTagline: "종합 철거 전문 건설기업 · 철거특공대",
   slogan: "철거의 시작부터 마무리까지, 책임 있게.",
   businessNumber: "228-88-01736",
   /** 25년 이상: 법인 업력이 아닌 철거 현장 경험 (2026-12 사용자 확정) */

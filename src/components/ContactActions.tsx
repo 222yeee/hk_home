@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type React from "react";
 import { contact } from "@/data/site";
 import { isVisible } from "@/lib/site-mode";
 import { Icon, type IconName } from "./ui/Icon";
@@ -41,63 +42,90 @@ export function getContactChannels(quoteHref = "/contact"): Channel[] {
   return list;
 }
 
-/** 큰 행 형태의 채널 목록 — CTA 밴드, 문의 페이지 */
-export function ContactChannelList({ tone = "light", quoteHref }: { tone?: "light" | "dark"; quoteHref?: string }) {
-  const channels = getContactChannels(quoteHref);
-  const onDark = tone === "light";
-  const row = `group flex w-full items-center gap-5 border-t py-5 text-left transition-colors duration-200 ${
-    onDark ? "border-line-dark" : "border-line"
-  }`;
+function ChannelLink({ c, className, children }: { c: Channel; className: string; children: React.ReactNode }) {
+  if (!c.href) {
+    return (
+      <div className={className} aria-disabled="true">
+        {children}
+      </div>
+    );
+  }
+  if (c.href.startsWith("/")) {
+    return (
+      <Link href={c.href} className={className}>
+        {children}
+      </Link>
+    );
+  }
   return (
-    <ul className={`border-b ${onDark ? "border-line-dark" : "border-line"}`}>
-      {channels.map((c) => {
-        const content = (
-          <>
-            <span
-              className={`grid size-12 shrink-0 place-items-center rounded-full transition-colors duration-200 ${
-                onDark
-                  ? "bg-white/10 text-white group-hover:bg-white group-hover:text-primary"
-                  : "bg-surface text-primary group-hover:bg-primary group-hover:text-white"
-              } ${!c.href ? "opacity-50" : ""}`}
-            >
-              <Icon name={c.icon} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className={`block text-sm ${onDark ? "text-white/60" : "text-muted"}`}>{c.label}</span>
-              <span className={`block text-lg font-semibold md:text-xl ${onDark ? "text-white" : "text-ink"} ${!c.href ? "opacity-60" : ""}`}>
-                {c.value}
-              </span>
-              {c.verifiable && <VerifyNote item={c.verifiable} tone={onDark ? "light" : "dark"} className="mt-1" />}
-              {c.disabledReason && (
-                <span className={`mt-1 block text-xs ${onDark ? "text-white/50" : "text-subtle"}`}>{c.disabledReason}</span>
-              )}
-            </span>
+    <a href={c.href} className={className} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {children}
+    </a>
+  );
+}
+
+/**
+ * 문의 채널 — 가는 선으로 나뉜 행 목록. 카드·원형 아이콘 없이 채널명 / 값 / 화살표의 정렬로 구성한다.
+ * tone: light(밝은 바탕) / dark(남색 바탕)
+ */
+export function ContactChannelList({
+  tone = "light",
+  quoteHref,
+  compact = false,
+}: {
+  tone?: "light" | "dark";
+  quoteHref?: string;
+  /** 좁은 단(문의 페이지 사이드)용 — 채널명과 값을 위아래로 */
+  compact?: boolean;
+}) {
+  const channels = getContactChannels(quoteHref);
+  const dark = tone === "dark";
+  const wide = !compact;
+
+  return (
+    <ul className={`border-t ${dark ? "border-white/30" : "border-ink"}`}>
+      {channels.map((c) => (
+        <li key={c.key} className={`border-b ${dark ? "border-line-dark" : "border-line"}`}>
+          <ChannelLink
+            c={c}
+            className={`group relative grid grid-cols-[1.5rem_1fr_auto] items-center gap-x-5 py-6 ${wide ? "md:grid-cols-[1.5rem_9rem_1fr_auto] md:py-7" : ""} ${
+              c.href ? "" : "cursor-default"
+            }`}
+          >
             {c.href && (
-              <Icon
-                name={c.external ? "arrowUpRight" : "arrowRight"}
-                className={`size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 ${onDark ? "text-white/70" : "text-primary"}`}
+              <span
+                className="absolute bottom-[-1px] left-0 h-[2px] w-0 bg-accent transition-[width] duration-300 group-hover:w-full"
+                aria-hidden
               />
             )}
-          </>
-        );
-        return (
-          <li key={c.key}>
-            {!c.href ? (
-              <div className={row} aria-disabled="true">
-                {content}
-              </div>
-            ) : c.href.startsWith("/") ? (
-              <Link href={c.href} className={row}>
-                {content}
-              </Link>
+            <Icon name={c.icon} className={`row-start-1 size-5 ${dark ? "text-sky" : "text-mid"} ${c.href ? "" : "opacity-50"}`} />
+            <span className={`text-sm font-semibold ${dark ? "text-white/60" : "text-muted"}`}>{c.label}</span>
+            <span className={`col-start-2 row-start-2 min-w-0 ${wide ? "md:col-start-3 md:row-start-1" : ""}`}>
+              <span
+                className={`block text-xl font-bold tracking-[-0.03em] ${wide ? "md:text-2xl" : ""} ${dark ? "text-white" : "text-ink"} ${
+                  c.href ? (dark ? "" : "transition-colors duration-200 group-hover:text-primary") : "opacity-50"
+                }`}
+              >
+                {c.value}
+              </span>
+              {c.verifiable && <VerifyNote item={c.verifiable} tone={dark ? "light" : "dark"} className="mt-1" />}
+              {c.disabledReason && (
+                <span className={`mt-1 block text-xs ${dark ? "text-white/45" : "text-subtle"}`}>{c.disabledReason}</span>
+              )}
+            </span>
+            {c.href ? (
+              <Icon
+                name={c.external ? "arrowUpRight" : "arrowRight"}
+                className={`col-start-3 row-span-2 row-start-1 size-5 transition-transform duration-200 group-hover:translate-x-1 ${wide ? "md:col-start-4 md:row-span-1" : ""} ${
+                  dark ? "text-white" : "text-primary"
+                }`}
+              />
             ) : (
-              <a href={c.href} className={row} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                {content}
-              </a>
+              <span className={`col-start-3 row-start-1 ${wide ? "md:col-start-4" : ""}`} />
             )}
-          </li>
-        );
-      })}
+          </ChannelLink>
+        </li>
+      ))}
     </ul>
   );
 }

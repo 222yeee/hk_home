@@ -10,13 +10,12 @@ export function CaseHeader({ c, index, tone = "dark", className = "" }: { c: Por
   const light = tone === "light";
   return (
     <header className={className}>
-      <div className="flex items-center gap-4">
-        <span className={`text-sm font-semibold tabular-nums ${light ? "text-white/60" : "text-accent"}`}>{String(index + 1).padStart(2, "0")}</span>
-        <span className={`h-px w-10 ${light ? "bg-white/30" : "bg-primary/20"}`} aria-hidden />
-        <p className={`eyebrow ${light ? "text-white/60" : "text-accent"}`}>{c.disciplineEn}</p>
-      </div>
-      <p className={`mt-5 text-base font-semibold md:text-lg ${light ? "text-white/85" : "text-ink/75"}`}>{c.discipline}</p>
-      <h2 className="mt-3 text-[1.875rem] font-bold leading-[1.25] tracking-[-0.03em] md:text-[2.75rem]">
+      <p className={`flex items-center gap-4 text-sm font-semibold ${light ? "text-sky" : "text-mid"}`}>
+        <span className="label">사례 {String(index + 1).padStart(2, "0")}</span>
+        <span className={`h-px w-6 ${light ? "bg-white/40" : "bg-ink/30"}`} aria-hidden />
+        {c.discipline}
+      </p>
+      <h2 className="mt-6 text-balance text-[1.875rem] font-bold leading-[1.25] tracking-[-0.04em] md:text-[2.75rem]">
         <MultiLine text={c.title} />
       </h2>
       <ExampleLabel c={c} tone={tone} className="mt-5" />
@@ -34,17 +33,31 @@ export function ExampleLabel({ c, tone = "dark", className = "" }: { c: Portfoli
   );
 }
 
-/** 현장 조건 — 항목:설명 정의 목록 */
+/**
+ * 사례 개요 — 고객이 역량을 판단하는 순서대로: 핵심 과제 → 공사 규모 → 현장 특수성.
+ * 공사 규모는 확인된 자료(record.scale)만 표시하고, 없으면 미리보기에서만 자리 안내를 보인다.
+ */
 export function CaseConditions({ c, tone = "dark", className = "" }: { c: PortfolioCase; tone?: Tone; className?: string }) {
   const light = tone === "light";
+  const row = `grid gap-1 border-t py-4 sm:grid-cols-[7rem_1fr] sm:gap-5 ${light ? "border-line-dark" : "border-line"}`;
+  const key = `text-sm font-semibold ${light ? "text-white/55" : "text-subtle"}`;
   return (
     <div className={className}>
-      <h3 className={`eyebrow ${light ? "text-white/50" : "text-subtle"}`}>현장 조건</h3>
-      <dl className={`mt-4 border-b ${light ? "border-line-dark" : "border-line"}`}>
+      <p className={`text-sm font-semibold ${light ? "text-sky" : "text-mid"}`}>핵심 과제</p>
+      <p className="mt-2 text-lg font-bold leading-snug tracking-[-0.02em] md:text-xl">{c.difficulty}</p>
+      <dl className={`mt-6 border-b border-t ${light ? "border-line-dark border-t-white/40" : "border-line border-t-ink"}`}>
+        {(c.record.scale || isPreviewMode) && (
+          <div className={`${row} first:border-t-0`}>
+            <dt className={key}>공사 규모</dt>
+            <dd className={c.record.scale ? "" : `text-sm ${light ? "text-white/45" : "text-subtle"}`}>
+              {c.record.scale ?? "실제 자료 확인 후 기재 (연면적·층수 등)"}
+            </dd>
+          </div>
+        )}
         {c.conditions.map((x) => (
-          <div key={x.title} className={`grid gap-1 border-t py-4 sm:grid-cols-[6.5rem_1fr] sm:gap-4 ${light ? "border-line-dark" : "border-line"}`}>
-            <dt className="font-semibold">{x.title}</dt>
-            <dd className={light ? "text-white/65" : "text-muted"}>{x.description}</dd>
+          <div key={x.title} className={`${row} first:border-t-0`}>
+            <dt className={key}>{x.title}</dt>
+            <dd className={light ? "text-white/75" : "text-ink/80"}>{x.description}</dd>
           </div>
         ))}
       </dl>
@@ -55,7 +68,7 @@ export function CaseConditions({ c, tone = "dark", className = "" }: { c: Portfo
 /** 적용 기술·투입 장비·고객 유형 + (실제 사례일 때) 수행 정보 */
 export function CaseMeta({ c, tone = "dark", className = "" }: { c: PortfolioCase; tone?: Tone; className?: string }) {
   const light = tone === "light";
-  const label = light ? "text-white/50" : "text-subtle";
+  const label = `text-xs font-semibold ${light ? "text-white/50" : "text-subtle"}`;
   const rec = c.record;
   const recordRows = (
     [
@@ -100,8 +113,8 @@ export function CaseMeta({ c, tone = "dark", className = "" }: { c: PortfolioCas
 export function CaseOutcome({ c, tone = "dark", className = "" }: { c: PortfolioCase; tone?: Tone; className?: string }) {
   return (
     <div className={className}>
-      <p className={`eyebrow ${tone === "light" ? "text-white/50" : "text-accent"}`}>RESULT</p>
-      <p className="mt-4 text-xl font-bold leading-snug tracking-[-0.02em] md:text-[1.625rem]">{c.outcome}</p>
+      <p className={`eyebrow ${tone === "light" ? "text-sky" : "text-mid"}`}>시공 결과</p>
+      <p className="mt-5 text-[1.375rem] font-bold leading-snug tracking-[-0.035em] md:text-[1.875rem]">{c.outcome}</p>
     </div>
   );
 }

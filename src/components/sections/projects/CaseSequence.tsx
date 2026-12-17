@@ -17,7 +17,7 @@ export function CaseSequence({ c, index }: { c: PortfolioCase; index: number }) 
   const current = stages[active];
 
   return (
-    <article id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-32 bg-surface py-20 md:py-32">
+    <article id={c.id} data-chapter={c.id} aria-labelledby={`${c.id}-title`} className="scroll-mt-32 bg-surface py-16 md:py-24">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16" data-reveal>
           <div id={`${c.id}-title`} className="lg:col-span-7">
@@ -29,7 +29,7 @@ export function CaseSequence({ c, index }: { c: PortfolioCase; index: number }) 
         {/* 단계 뷰어 */}
         <div className="mt-14 md:mt-20" role="group" aria-roledescription="공정 단계 뷰어" aria-label={`${c.discipline} 공정 단계`}>
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden bg-primary-deep md:aspect-[16/9]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-primary-deep md:aspect-[21/9]">
               {stages.map((s, i) => (
                 <div
                   key={s.title}
@@ -41,7 +41,7 @@ export function CaseSequence({ c, index }: { c: PortfolioCase; index: number }) 
                   )}
                 </div>
               ))}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-deep/80 to-transparent p-5 pt-20 text-white md:p-8 md:pt-28">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary-ink/80 to-transparent p-5 pt-20 text-white md:p-8 md:pt-28">
                 <p key={current.label} className="animate-fade-in text-3xl font-bold md:text-5xl">
                   {current.label}
                 </p>
@@ -81,7 +81,7 @@ export function CaseSequence({ c, index }: { c: PortfolioCase; index: number }) 
                     <span className="absolute inset-x-0 top-0 hidden h-0.5 bg-line md:block" aria-hidden>
                       <span className={`block h-full bg-primary transition-[width] duration-500 ease-out ${on ? "w-full" : "w-0"}`} />
                     </span>
-                    <span className={`text-xs font-semibold tracking-[0.18em] ${on ? "text-accent" : "text-subtle"}`}>
+                    <span className={`text-xs font-semibold tracking-[0.04em] ${on ? "text-mid" : "text-subtle"}`}>
                       {String(i + 1).padStart(2, "0")} · {s.label}
                     </span>
                     <span className={`mt-2 block text-lg font-bold transition-colors duration-300 ${on ? "text-ink" : "text-ink/50 group-hover:text-ink"}`}>
@@ -96,14 +96,10 @@ export function CaseSequence({ c, index }: { c: PortfolioCase; index: number }) 
         </div>
 
         <div className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-16" data-reveal>
-          <CaseConditions c={c} className="lg:col-span-6" />
-          <div className="lg:col-span-6">
-            <p className="eyebrow text-subtle">CHALLENGE</p>
-            <p className="mt-4 text-lg font-semibold leading-relaxed">{c.challenge}</p>
-          </div>
+          <CaseConditions c={c} className="lg:col-span-8" />
         </div>
 
-        <div className="mt-14 grid gap-10 border-t-2 border-primary pt-10 lg:grid-cols-12 lg:gap-16" data-reveal>
+        <div className="mt-14 grid gap-10 border-t border-ink pt-10 lg:grid-cols-12 lg:gap-16" data-reveal>
           <CaseOutcome c={c} className="lg:col-span-6" />
           <CaseMeta c={c} className="lg:col-span-6 lg:pt-9" />
         </div>

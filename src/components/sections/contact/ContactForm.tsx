@@ -32,6 +32,19 @@ function CustomerTypeFromQuery({ onType }: { onType: (t: InquiryCustomerType) =>
 }
 
 /** CONTACT-03 견적문의 양식 + CONTACT-04 상태 처리 */
+/** 양식 단계 — 왼쪽 번호·제목, 오른쪽 입력 (렌더 중 컴포넌트 생성 방지를 위해 모듈 수준) */
+function Step({ no, title, children }: { no: string; title: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-5 border-t border-line pt-7 md:grid-cols-12 md:gap-8">
+      <p className="flex items-baseline gap-3 md:col-span-3 md:block">
+        <span className="label text-accent-ink">{no}</span>
+        <span className="font-bold tracking-[-0.02em] md:mt-2 md:block">{title}</span>
+      </p>
+      <div className="md:col-span-9">{children}</div>
+    </div>
+  );
+}
+
 export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice: ReactNode; fallbackContact: ReactNode }) {
   const [values, setValues] = useState<Inquiry>(emptyInquiry);
   const [errors, setErrors] = useState<InquiryErrors>({});
@@ -130,7 +143,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
     const mock = status === "mock";
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className="animate-fade-in py-6 outline-none">
-        <span className={`grid size-14 place-items-center rounded-full ${mock ? "bg-notice-soft text-notice" : "bg-accent text-white"}`}>
+        <span className={`grid size-14 place-items-center ${mock ? "bg-notice-soft text-notice" : "bg-primary text-white"}`}>
           <Icon name={mock ? "alert" : "check"} className="size-7" />
         </span>
         {mock ? (
@@ -147,7 +160,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
             <p className="mt-3 leading-relaxed text-muted">담당자가 내용을 확인한 뒤 남겨주신 연락처로 연락드리겠습니다. 급한 상담은 전화로 문의해 주세요.</p>
           </>
         )}
-        <button type="button" onClick={reset} className={buttonClass("outline", "md", "mt-8")}>
+        <button type="button" onClick={reset} className={buttonClass("primary", "md", "mt-8")}>
           새 문의 작성
         </button>
       </div>
@@ -155,9 +168,10 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
   }
 
   const submitting = status === "submitting";
+  /* 밑줄형 필드 — 상자 대신 기준선 하나. 포커스하면 선이 코발트로 두꺼워진다 */
   const inputCls = (f: InquiryField) =>
-    `mt-2 block w-full border bg-white px-4 py-3 text-base text-ink placeholder:text-subtle transition-colors duration-200 focus:border-primary focus:outline-none focus-visible:outline-none ${
-      errors[f] ? "border-red-600" : "border-line hover:border-primary/40"
+    `mt-1 block w-full border-0 border-b-2 bg-transparent px-0 py-3 text-[1.0625rem] font-medium text-ink placeholder:font-normal placeholder:text-subtle/80 transition-colors duration-200 focus:border-primary focus:outline-none focus-visible:outline-none ${
+      errors[f] ? "border-red-600" : "border-line hover:border-ink/30"
     }`;
   const describedBy = (f: InquiryField, hint?: boolean) =>
     [errors[f] ? `${fid(f)}-error` : null, hint ? `${fid(f)}-hint` : null].filter(Boolean).join(" ") || undefined;
@@ -168,126 +182,137 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
       </p>
     ) : null;
 
+  const labelCls = "label block text-[0.6875rem] text-muted";
+  const req = <span className="text-accent-ink"> *</span>;
+
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className="space-y-7">
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={submitting} className="space-y-10">
       <Suspense fallback={null}>
         <CustomerTypeFromQuery onType={setTypeFromQuery} />
       </Suspense>
 
-      <fieldset>
-        <legend className="text-sm font-semibold">
-          고객 유형 <span className="text-accent">*</span>
-        </legend>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {inquiryCustomerTypes.map((t, i) => (
-            <label
-              key={t.value}
-              className="flex h-12 cursor-pointer items-center justify-center border border-line bg-white px-2 text-center text-[0.9375rem] font-medium transition-colors duration-200 hover:border-primary/40 has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
-            >
-              <input
-                type="radio"
-                name="customerType"
-                value={t.value}
-                checked={values.customerType === t.value}
-                onChange={() => update("customerType", t.value)}
-                className="sr-only"
-                data-field={i === 0 ? "customerType" : undefined}
-              />
-              {t.label}
+      <Step no="01" title="고객 유형">
+        <fieldset>
+          <legend className="sr-only">고객 유형 (필수)</legend>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {inquiryCustomerTypes.map((t, i) => (
+              <label
+                key={t.value}
+                className="group relative flex h-16 cursor-pointer items-end border border-line bg-white px-4 pb-3 text-[0.9375rem] font-semibold transition-colors duration-200 hover:border-ink/40 has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-mid"
+              >
+                <input
+                  type="radio"
+                  name="customerType"
+                  value={t.value}
+                  checked={values.customerType === t.value}
+                  onChange={() => update("customerType", t.value)}
+                  className="sr-only"
+                  data-field={i === 0 ? "customerType" : undefined}
+                />
+                <span
+                  className="absolute left-4 top-3 size-2.5 border border-ink/30 transition-colors duration-200 group-has-checked:border-accent group-has-checked:bg-accent"
+                  aria-hidden
+                />
+                {t.label}
+              </label>
+            ))}
+          </div>
+          {errorText("customerType")}
+        </fieldset>
+      </Step>
+
+      <Step no="02" title="연락 정보">
+        <div className="grid gap-8 sm:grid-cols-2">
+          <div>
+            <label htmlFor={fid("name")} className={labelCls}>
+              이름 또는 회사명{req}
             </label>
-          ))}
+            <input
+              id={fid("name")}
+              data-field="name"
+              name="name"
+              autoComplete="name"
+              maxLength={inquiryLimits.name}
+              value={values.name}
+              onChange={(e) => update("name", e.target.value)}
+              onBlur={() => blur("name")}
+              aria-invalid={!!errors.name}
+              aria-describedby={describedBy("name")}
+              className={inputCls("name")}
+            />
+            {errorText("name")}
+          </div>
+          <div>
+            <label htmlFor={fid("phone")} className={labelCls}>
+              연락처{req}
+            </label>
+            <input
+              id={fid("phone")}
+              data-field="phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="010-0000-0000"
+              maxLength={inquiryLimits.phone}
+              value={values.phone}
+              onChange={(e) => update("phone", e.target.value)}
+              onBlur={() => blur("phone")}
+              aria-invalid={!!errors.phone}
+              aria-describedby={describedBy("phone")}
+              className={inputCls("phone")}
+            />
+            {errorText("phone")}
+          </div>
         </div>
-        {errorText("customerType")}
-      </fieldset>
+      </Step>
 
-      <div className="grid gap-7 sm:grid-cols-2">
-        <div>
-          <label htmlFor={fid("name")} className="text-sm font-semibold">
-            이름 또는 회사명 <span className="text-accent">*</span>
-          </label>
-          <input
-            id={fid("name")}
-            data-field="name"
-            name="name"
-            autoComplete="name"
-            maxLength={inquiryLimits.name}
-            value={values.name}
-            onChange={(e) => update("name", e.target.value)}
-            onBlur={() => blur("name")}
-            aria-invalid={!!errors.name}
-            aria-describedby={describedBy("name")}
-            className={inputCls("name")}
-          />
-          {errorText("name")}
+      <Step no="03" title="현장 정보">
+        <div className="grid gap-8 sm:grid-cols-2">
+          <div>
+            <label htmlFor={fid("region")} className={labelCls}>
+              현장 지역{req}
+            </label>
+            <input
+              id={fid("region")}
+              data-field="region"
+              name="region"
+              placeholder="예: 인천 남동구"
+              maxLength={inquiryLimits.region}
+              value={values.region}
+              onChange={(e) => update("region", e.target.value)}
+              onBlur={() => blur("region")}
+              aria-invalid={!!errors.region}
+              aria-describedby={describedBy("region")}
+              className={inputCls("region")}
+            />
+            {errorText("region")}
+          </div>
+          <div>
+            <label htmlFor={fid("schedule")} className={labelCls}>
+              희망 일정 <span className="normal-case tracking-normal text-subtle">(선택)</span>
+            </label>
+            <input
+              id={fid("schedule")}
+              data-field="schedule"
+              name="schedule"
+              placeholder="예: 다음 달 중순 착공 희망"
+              maxLength={inquiryLimits.schedule}
+              value={values.schedule}
+              onChange={(e) => update("schedule", e.target.value)}
+              onBlur={() => blur("schedule")}
+              aria-invalid={!!errors.schedule}
+              aria-describedby={describedBy("schedule")}
+              className={inputCls("schedule")}
+            />
+            {errorText("schedule")}
+          </div>
         </div>
-        <div>
-          <label htmlFor={fid("phone")} className="text-sm font-semibold">
-            연락처 <span className="text-accent">*</span>
-          </label>
-          <input
-            id={fid("phone")}
-            data-field="phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="010-0000-0000"
-            maxLength={inquiryLimits.phone}
-            value={values.phone}
-            onChange={(e) => update("phone", e.target.value)}
-            onBlur={() => blur("phone")}
-            aria-invalid={!!errors.phone}
-            aria-describedby={describedBy("phone")}
-            className={inputCls("phone")}
-          />
-          {errorText("phone")}
-        </div>
-      </div>
+      </Step>
 
-      <div className="grid gap-7 sm:grid-cols-2">
-        <div>
-          <label htmlFor={fid("region")} className="text-sm font-semibold">
-            현장 지역 <span className="text-accent">*</span>
-          </label>
-          <input
-            id={fid("region")}
-            data-field="region"
-            name="region"
-            placeholder="예: 인천 남동구"
-            maxLength={inquiryLimits.region}
-            value={values.region}
-            onChange={(e) => update("region", e.target.value)}
-            onBlur={() => blur("region")}
-            aria-invalid={!!errors.region}
-            aria-describedby={describedBy("region")}
-            className={inputCls("region")}
-          />
-          {errorText("region")}
-        </div>
-        <div>
-          <label htmlFor={fid("schedule")} className="text-sm font-semibold">
-            희망 일정 <span className="font-normal text-subtle">(선택)</span>
-          </label>
-          <input
-            id={fid("schedule")}
-            data-field="schedule"
-            name="schedule"
-            placeholder="예: 다음 달 중순 착공 희망"
-            maxLength={inquiryLimits.schedule}
-            value={values.schedule}
-            onChange={(e) => update("schedule", e.target.value)}
-            onBlur={() => blur("schedule")}
-            aria-invalid={!!errors.schedule}
-            aria-describedby={describedBy("schedule")}
-            className={inputCls("schedule")}
-          />
-          {errorText("schedule")}
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor={fid("message")} className="text-sm font-semibold">
-          공사 내용 <span className="text-accent">*</span>
+      <Step no="04" title="공사 내용">
+        <label htmlFor={fid("message")} className={labelCls}>
+          공사 내용{req}
         </label>
         <textarea
           id={fid("message")}
@@ -301,7 +326,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
           onBlur={() => blur("message")}
           aria-invalid={!!errors.message}
           aria-describedby={describedBy("message", true)}
-          className={`${inputCls("message")} resize-y`}
+          className={`${inputCls("message")} mt-3 resize-y bg-surface px-4 leading-relaxed`}
         />
         <div className="mt-2 flex justify-between gap-4 text-xs text-subtle">
           <p id={`${fid("message")}-hint`}>사진·도면은 상담 시 전화나 카카오톡으로 전달해 주세요.</p>
@@ -310,7 +335,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
           </p>
         </div>
         {errorText("message")}
-      </div>
+      </Step>
 
       {/* honeypot — 사람에게는 보이지 않음 */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -320,7 +345,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
         </label>
       </div>
 
-      <div className="border-t border-line pt-6">
+      <Step no="05" title="동의 및 전송">
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
@@ -332,7 +357,7 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
             className="mt-0.5 size-5 shrink-0 accent-primary"
           />
           <span className="text-[0.9375rem] font-medium">
-            개인정보 수집·이용에 동의합니다. <span className="text-accent">*</span>
+            개인정보 수집·이용에 동의합니다.{req}
           </span>
         </label>
         {errorText("privacyConsent")}
@@ -340,31 +365,31 @@ export function ContactForm({ privacyNotice, fallbackContact }: { privacyNotice:
           <summary className="cursor-pointer font-medium text-primary underline underline-offset-4">수집·이용 내용 보기</summary>
           <div className="mt-3 space-y-1.5 leading-relaxed">{privacyNotice}</div>
         </details>
-      </div>
 
-      {status === "error" && serverMessage && (
-        <div role="alert" className="flex gap-3 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">
-          <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
-          <div>
-            <p>{serverMessage}</p>
-            <div className="mt-2">{fallbackContact}</div>
+        {status === "error" && serverMessage && (
+          <div role="alert" className="mt-6 flex gap-3 border-l-2 border-red-600 bg-red-50 px-4 py-3 text-sm text-red-800">
+            <Icon name="alert" className="mt-0.5 size-4 shrink-0" />
+            <div>
+              <p>{serverMessage}</p>
+              <div className="mt-2">{fallbackContact}</div>
+            </div>
           </div>
-        </div>
-      )}
-
-      <button type="submit" disabled={submitting} className={buttonClass("primary", "lg", "w-full sm:w-auto sm:min-w-56")}>
-        {submitting ? (
-          <>
-            <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden />
-            전송 중…
-          </>
-        ) : (
-          <>
-            견적문의 보내기
-            <Icon name="arrowRight" className="size-4" />
-          </>
         )}
-      </button>
+
+        <button type="submit" disabled={submitting} className={buttonClass("accent", "lg", "mt-8 w-full sm:w-auto sm:min-w-64")}>
+          {submitting ? (
+            <>
+              <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden />
+              전송 중…
+            </>
+          ) : (
+            <>
+              견적문의 보내기
+              <Icon name="arrowRight" className="size-4" />
+            </>
+          )}
+        </button>
+      </Step>
     </form>
   );
 }

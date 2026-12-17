@@ -13,7 +13,7 @@ export function CaseTechnical({ c, index }: { c: PortfolioCase; index: number })
       id={c.id}
       data-chapter={c.id}
       aria-labelledby={`${c.id}-title`}
-      className="scroll-mt-32 bg-primary-deep py-20 text-white md:py-32"
+      className="scroll-mt-32 bg-primary-ink py-20 text-white md:py-24"
     >
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16" data-reveal>
@@ -24,14 +24,18 @@ export function CaseTechnical({ c, index }: { c: PortfolioCase; index: number })
         </div>
 
         <div className="mt-14 overflow-hidden md:mt-20" data-scroll-zoom>
-          <SiteImage image={c.cover} sizes="(min-width: 1248px) 1200px, 100vw" aspectClassName="aspect-[4/3] md:aspect-[16/9]" />
+          <SiteImage image={c.cover} sizes="(min-width: 1248px) 1200px, 100vw" aspectClassName="aspect-[4/3] md:aspect-[21/9]" />
         </div>
 
-        {/* 사양 그리드 */}
+        {/* 핵심 과제 + 사양 그리드 */}
+        <div className="border-t border-white/40 py-6 sm:py-8" data-reveal>
+          <p className="text-sm font-semibold text-sky">핵심 과제</p>
+          <p className="mt-2 text-lg font-bold leading-snug tracking-[-0.02em] md:text-xl">{c.difficulty}</p>
+        </div>
         <dl className="grid border-b border-line-dark sm:grid-cols-3" data-reveal>
           {c.conditions.map((x, i) => (
             <div key={x.title} className={`border-t border-line-dark py-6 sm:py-8 ${i > 0 ? "sm:border-l sm:pl-8" : ""} ${i < 2 ? "sm:pr-8" : ""}`}>
-              <dt className="text-xs font-semibold tracking-[0.18em] text-white/45">
+              <dt className="text-xs font-semibold tracking-[0.04em] text-white/45">
                 {String(i + 1).padStart(2, "0")} · {x.title}
               </dt>
               <dd className="mt-3 text-lg font-semibold leading-snug">{x.description}</dd>
@@ -39,18 +43,15 @@ export function CaseTechnical({ c, index }: { c: PortfolioCase; index: number })
           ))}
         </dl>
 
-        <div className="mt-16 grid gap-12 md:mt-24 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7" data-reveal>
-            <p className="eyebrow text-white/50">CHALLENGE</p>
-            <p className="mt-4 text-lg leading-relaxed text-white/80 md:text-xl">{c.challenge}</p>
-
             {/* 공정 흐름 */}
-            <ol className="relative mt-12 space-y-10 before:absolute before:bottom-2 before:left-[0.4375rem] before:top-2 before:w-px before:bg-white/15">
+            <ol className="relative space-y-10 before:absolute before:bottom-2 before:left-[0.4375rem] before:top-2 before:w-px before:bg-white/15">
               {c.steps.map((s) => (
                 <li key={s.title} className="relative grid grid-cols-[1rem_1fr] gap-x-6">
-                  <span className="mt-1.5 size-3.5 rounded-full border-2 border-accent bg-primary-deep" aria-hidden />
+                  <span className="mt-1.5 size-3.5 border-2 border-sky bg-primary-ink" aria-hidden />
                   <div>
-                    <p className="text-xs font-semibold tracking-[0.18em] text-white/45">{s.label}</p>
+                    <p className="text-xs font-semibold tracking-[0.04em] text-white/45">{s.label}</p>
                     <h3 className="mt-1.5 text-lg font-bold">{s.title}</h3>
                     <p className="mt-2 leading-relaxed text-white/65">{s.description}</p>
                   </div>
@@ -67,7 +68,7 @@ export function CaseTechnical({ c, index }: { c: PortfolioCase; index: number })
           )}
         </div>
 
-        <div className="mt-16 grid gap-10 border-t border-line-dark pt-10 md:mt-24 lg:grid-cols-12 lg:gap-16" data-reveal>
+        <div className="mt-12 grid gap-10 border-t border-line-dark pt-10 md:mt-16 lg:grid-cols-12 lg:gap-16" data-reveal>
           <CaseOutcome c={c} tone="light" className="lg:col-span-6" />
           <CaseMeta c={c} tone="light" className="lg:col-span-6 lg:pt-9" />
         </div>

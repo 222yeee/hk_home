@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { MobileContactBar } from "@/components/layout/MobileContactBar";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PreviewBadge } from "@/components/PreviewBadge";
@@ -30,22 +31,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#172B3A",
+  themeColor: "#163B6E",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={pretendard.variable}>
-      <body className="flex min-h-dvh flex-col">
+      <body className="flex min-h-dvh flex-col [--header-h:4.5rem] lg:[--header-h:5.5rem]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
         />
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" className="flex-1 pt-[var(--header-h)]">
           {children}
         </main>
         <Footer />
+        <MobileContactBar />
         <PreviewBadge />
       </body>
     </html>

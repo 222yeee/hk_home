@@ -27,6 +27,7 @@ export function MultiLine({ text }: { text: string }) {
   );
 }
 
+/** 섹션 머리 — 오렌지 기준선 라벨(한글) + 제목 + 설명 */
 export function SectionHeading({
   eyebrow,
   title,
@@ -39,17 +40,17 @@ export function SectionHeading({
 }: Props) {
   const light = tone === "light";
   return (
-    <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-2xl ${className}`}>
-      {eyebrow && <p className={`eyebrow mb-4 ${light ? "text-white/60" : "text-accent"}`}>{eyebrow}</p>}
+    <div className={`${align === "center" ? "mx-auto text-center [&>.eyebrow]:mx-auto" : ""} max-w-2xl ${className}`}>
+      {eyebrow && <p className={`eyebrow mb-6 ${light ? "text-sky" : "text-mid"}`}>{eyebrow}</p>}
       <Tag
-        className={`font-bold ${
+        className={`text-balance font-bold ${
           size === "display" ? "text-display-sm md:text-display" : "text-heading-sm md:text-heading"
         } ${light ? "text-white" : "text-ink"}`}
       >
         <MultiLine text={title} />
       </Tag>
       {description && (
-        <div className={`mt-5 text-base leading-relaxed md:text-[1.0625rem] ${light ? "text-white/70" : "text-muted"}`}>
+        <div className={`mt-6 max-w-xl text-base leading-[1.8] md:text-[1.0625rem] ${light ? "text-white/70" : "text-muted"}`}>
           {description}
         </div>
       )}

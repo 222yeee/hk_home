@@ -20,7 +20,7 @@ import { images } from "./images";
  * 4) 증빙·공개 승인 확인 후 verified: true
  */
 const EXAMPLE_NOTE = "AI 생성 이미지 기반 공종 예시 — 실제 시공 사례 아님";
-const NO_RECORD = { performer: null, participation: null, region: null, period: null };
+const NO_RECORD = { scale: null, performer: null, participation: null, region: null, period: null };
 
 export const portfolio: PortfolioCase[] = [
   {
@@ -32,28 +32,27 @@ export const portfolio: PortfolioCase[] = [
     summary:
       "도로와 이웃 건물에 둘러싸인 중·고층 철근콘크리트 건물을 상부층부터 순서대로 해체하는 공종입니다. 가설·안전 설비, 장비 배치, 반출 동선을 하나의 계획으로 묶어 진행합니다.",
     customers: ["business", "property"],
+    difficulty: "도로·보행로·이웃 건물에 둘러싸인 여러 층 건물을, 주변 피해 없이 한 층씩 낮추는 것",
     conditions: [
       { title: "건물 규모", description: "여러 층의 철근콘크리트 구조, 넓은 바닥 면적" },
       { title: "주변 환경", description: "가까운 도로·보행로·인접 건물" },
       { title: "관리 요소", description: "낙하물·분진·소음, 대량의 폐기물 반출" },
     ],
-    challenge:
-      "높은 건물을 아래에서 한 번에 무너뜨릴 수는 없습니다. 주변을 보호하면서 층별로 해체하고, 쏟아지는 잔재를 막힘 없이 반출하는 것이 관건이었습니다.",
     steps: [
       {
-        label: "STEP 01",
+        label: "01",
         title: "가설·안전 설비",
         description: "건물 외곽에 비계와 분진망을 두르고, 도로·보행로 쪽 작업 구역을 분리해 낙하물과 비산을 막습니다.",
         image: images.c0Step1,
       },
       {
-        label: "STEP 02",
+        label: "02",
         title: "상부층부터 순차 해체",
         description: "구조 검토에 따라 장비를 상부층에 올려 한 층씩 해체하고, 살수로 분진을 억제합니다.",
         image: images.c0Step2,
       },
       {
-        label: "STEP 03",
+        label: "03",
         title: "선별·반출",
         description: "콘크리트·철근·혼합 폐기물을 분리해 모으고, 운반 차량 동선을 관리하며 반출합니다.",
         image: images.c0Step3,
@@ -78,13 +77,12 @@ export const portfolio: PortfolioCase[] = [
     summary:
       "가동을 멈춘 공장동의 철골 프레임과 지붕 트러스를 해체하고 부지를 정리하는 공종입니다. 높이와 하중 흐름을 읽고 해체 순서를 짜는 것이 안전을 좌우합니다.",
     customers: ["industrial"],
+    difficulty: "높은 철골 프레임을 작업자가 오르지 않고, 하중 순서대로 안전하게 내리는 것",
     conditions: [
       { title: "구조 형식", description: "철골 기둥·보와 지붕 트러스로 이루어진 대공간 구조" },
       { title: "위험 요소", description: "부재 절단 시 하중 재분배와 낙하 위험" },
       { title: "부지 조건", description: "인접 시설 가동 여부에 따라 작업 구역 분리 필요" },
     ],
-    challenge:
-      "무작위로 부재를 절단하면 남은 프레임이 한쪽으로 쏠릴 수 있습니다. 구조 안정성을 유지하면서 상부부터 단계적으로 해체해야 했습니다.",
     steps: [
       { label: "01", title: "해체 순서 계획", description: "하중 흐름을 기준으로 지붕재 → 트러스 → 보 → 기둥 순서와 작업 반경을 계획합니다." },
       { label: "02", title: "장비 절단 해체", description: "굴삭기 유압 커터로 작업자가 높은 곳에 오르지 않고 부재를 절단합니다." },
@@ -109,13 +107,12 @@ export const portfolio: PortfolioCase[] = [
     summary:
       "리모델링·증축·설비 교체를 위해 건물이나 시설을 사용하면서 슬래브·벽체·설비 기초 일부만 해체하는 공종입니다. 대상과 주변 조건에 따라 절단·천공·소형 장비 해체를 조합합니다.",
     customers: ["business", "industrial", "property"],
+    difficulty: "맞닿은 구조와 설비는 그대로 쓰면서, 필요한 부분만 정확한 경계로 들어내는 것",
     conditions: [
       { title: "대상", description: "슬래브·벽체 일부, 두꺼운 설비 기초" },
       { title: "제약", description: "맞닿은 기둥·보·바닥과 주변 설비는 그대로 사용" },
       { title: "요구", description: "진동·소음·분진 최소화, 정확한 해체 경계" },
     ],
-    challenge:
-      "브레이커로만 깨어 내면 진동이 보존 구조로 전달되고 경계가 불규칙해집니다. 해체할 부분과 남길 부분을 먼저 정확히 나누는 것이 핵심이었습니다.",
     steps: [
       { label: "01", title: "해체 범위 확정", description: "구조 도면과 현장 실측으로 해체 범위와 보존 구간을 정하고, 경계선과 천공 위치를 표시합니다." },
       { label: "02", title: "경계 분리", description: "조건에 따라 콘크리트 커팅·와이어쏘로 경계를 먼저 끊어 진동이 보존 구조로 전달되지 않게 합니다." },
@@ -141,13 +138,12 @@ export const portfolio: PortfolioCase[] = [
     summary:
       "주거·상업 지역의 노후 건축물을 철거하고 부지를 정리하는 공종입니다. 필요한 현장은 해체 허가·신고 절차를 전문가와 연계해 함께 준비합니다.",
     customers: ["property", "business"],
+    difficulty: "좁은 도로와 가까운 이웃, 행정 절차까지 — 빈 땅이 될 때까지 한 번에 끝내는 것",
     conditions: [
       { title: "주변 환경", description: "좁은 도로, 가까운 이웃 건물" },
       { title: "행정 절차", description: "규모에 따라 해체 허가·신고 필요 — 필요한 현장에 한해 전문가 연계" },
       { title: "마무리", description: "폐기물 처리와 부지 정리까지 포함" },
     ],
-    challenge:
-      "이웃 건물과 통행로가 가까워 분진·소음 관리가 중요하고, 행정 절차와 폐기물 처리까지 여러 업체를 따로 챙겨야 하는 부담이 있었습니다.",
     steps: [
       {
         label: "해체 전",
@@ -187,13 +183,12 @@ export const portfolio: PortfolioCase[] = [
     summary:
       "임대 종료나 리모델링을 앞둔 상가 내부의 마감재·설비를 철거하고 원상복구 전 상태로 정리하는 공종입니다.",
     customers: ["property"],
+    difficulty: "같은 건물의 다른 점포가 영업 중인 상태에서, 소음·분진 없이 비워내는 것",
     conditions: [
       { title: "주변", description: "같은 건물의 다른 점포는 정상 영업" },
       { title: "범위", description: "천장·벽체 마감재, 바닥재, 설비 철거" },
       { title: "요구", description: "작업 시간 협의, 공용부 보양" },
     ],
-    challenge:
-      "공용 복도와 엘리베이터를 함께 쓰는 건물이라 소음·분진과 폐기물 반출 동선이 이웃 점포에 영향을 주지 않도록 해야 했습니다.",
     steps: [
       { label: "01", title: "보양·작업 시간 협의", description: "공용부를 보양하고 건물 관리 측과 작업·반출 시간을 협의합니다." },
       { label: "02", title: "순차 철거", description: "천장 → 벽체 → 바닥 순으로 철거하며 분진 차단 조치를 유지합니다." },
@@ -209,16 +204,4 @@ export const portfolio: PortfolioCase[] = [
     verified: false,
     note: EXAMPLE_NOTE,
   },
-];
-
-/** 포트폴리오 하단 — 사례 외 대응 가능한 공종 (정성적 안내, 실적 수치 없음) */
-export const capabilities: { title: string; description: string }[] = [
-  { title: "건축물 철거", description: "주거·상업·업무 시설 전체 철거와 부지 정리" },
-  { title: "구조물 부분 해체", description: "공정에 맞춘 기존 구조물 일부 해체, 개구부 신설" },
-  { title: "철골·산업시설 해체", description: "공장동 철골, 설비 기초, 플랫폼·부대 구조물" },
-  { title: "내부 철거", description: "상가·사무실 마감재·설비 철거, 원상복구 전 정리" },
-  { title: "절단 해체", description: "콘크리트 커팅·와이어쏘를 활용한 보존 구간 분리, 대형 단면 절단" },
-  { title: "폐기물 처리", description: "분리·운반·처리와 현장 정리까지" },
-  { title: "인허가 지원", description: "필요한 현장에 한해 전문가 연계·신청 대행" },
-  { title: "공정 협력 시공", description: "건설사 현장의 철거·해체 공종 단위 협력" },
 ];

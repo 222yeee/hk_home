@@ -1,4 +1,5 @@
 import { ContactChannelList, getContactChannels } from "@/components/ContactActions";
+import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/sections/contact/ContactForm";
 import { company, contact } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
@@ -28,57 +29,24 @@ export default function ContactPage() {
   return (
     <>
       {/* CONTACT-01 */}
-      <section className="bg-surface">
-        <div className="container-site pb-14 pt-16 md:pb-20 md:pt-24">
-          <p className="eyebrow mb-5 text-accent">CONTACT</p>
-          <h1 className="text-display-sm font-bold md:text-display">견적문의</h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-            현장 상황에 맞춰 상담해 드립니다. 도면이나 정확한 면적을 몰라도 괜찮습니다. 알고 계신 만큼 알려주시면 필요한 정보를 함께 확인하겠습니다.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="문의"
+        title="견적문의"
+        lead="다른 곳에서 어렵다는 답을 들은 현장도 괜찮습니다. 아는 만큼만 알려주세요."
+      />
 
-      <section className="py-16 md:py-24">
-        <div className="container-site grid gap-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-          <aside className="space-y-14 lg:order-1">
-            {/* CONTACT-02 문의 채널 */}
-            <div>
-              <h2 className="text-xl font-bold">바로 상담하기</h2>
-              <div className="mt-6">
-                <ContactChannelList tone="dark" />
-              </div>
-              <p className="mt-5 text-sm text-muted">
-                이메일{" "}
-                <a href={`mailto:${contact.email}`} className="font-semibold text-ink underline underline-offset-4">
-                  {contact.email}
-                </a>
+      <section className="pb-20 md:pb-28">
+        <div className="container-site">
+        <div className="grid gap-16 border-t border-ink pt-14 md:pt-20 lg:grid-cols-12 lg:gap-16">
+          {/* CONTACT-03·04 양식 */}
+          <div className="lg:col-span-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 className="text-heading-sm font-bold">온라인 견적문의</h2>
+              <p className="text-sm text-muted">
+                <span className="text-accent-ink">*</span> 필수 항목 · 문의 내용은 회사 이메일로 전달됩니다.
               </p>
             </div>
-
-            {/* CONTACT-05 상담 이후 절차 */}
-            <div>
-              <h2 className="text-xl font-bold">문의 이후 진행</h2>
-              <ol className="mt-6 space-y-6">
-                {afterSteps.map((s, i) => (
-                  <li key={s.title} className="flex gap-4">
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-white">{i + 1}</span>
-                    <div>
-                      <p className="font-semibold">{s.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted">{s.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </aside>
-
-          {/* CONTACT-03·04 양식 */}
-          <div className="bg-surface px-5 py-8 sm:px-8 md:px-12 md:py-12 lg:order-2">
-            <h2 className="text-heading-sm font-bold">온라인 견적문의</h2>
-            <p className="mt-3 text-sm text-muted">
-              <span className="text-accent">*</span> 표시는 필수 항목입니다. 문의 내용은 회사 이메일로 전달됩니다.
-            </p>
-            <div className="mt-8">
+            <div className="mt-10">
               <ContactForm
                 fallbackContact={fallback.length ? fallback : null}
                 privacyNotice={
@@ -92,6 +60,39 @@ export default function ContactPage() {
               />
             </div>
           </div>
+
+          <aside className="space-y-12 max-lg:order-first lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:col-span-4 lg:self-start">
+            {/* CONTACT-02 문의 채널 */}
+            <div>
+              <h2 className="text-sm font-semibold text-muted">바로 상담하기</h2>
+              <div className="mt-4">
+                <ContactChannelList compact />
+              </div>
+              <p className="mt-4 text-sm text-muted">
+                이메일{" "}
+                <a href={`mailto:${contact.email}`} className="font-semibold text-ink underline underline-offset-4 hover:text-primary">
+                  {contact.email}
+                </a>
+              </p>
+            </div>
+
+            {/* CONTACT-05 상담 이후 절차 */}
+            <div className="bg-primary-ink p-7 text-white md:p-8">
+              <h2 className="text-sm font-semibold text-sky">문의 이후 진행</h2>
+              <ol className="mt-6">
+                {afterSteps.map((st, i) => (
+                  <li key={st.title} className="grid grid-cols-[2.25rem_1fr] border-t border-line-dark py-4">
+                    <span className="label pt-1 text-sky">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <p className="font-bold">{st.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-white/60">{st.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </aside>
+        </div>
         </div>
       </section>
     </>
